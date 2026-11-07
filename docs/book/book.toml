@@ -1,0 +1,17 @@
+[book]
+title = "seaorm-anchor"
+authors = ["Mike Schilling"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "../../target/book"
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output.html]
+# TODO(checkpoint 2): set the real repository URL.
+git-repository-url = "https://example.invalid/seaorm-anchor"
+edit-url-template = "https://example.invalid/seaorm-anchor/edit/main/docs/book/{path}"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]

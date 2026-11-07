@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18.6            # ADR 0006
+    container_name: seaorm-anchor-pg
+    environment:
+      POSTGRES_USER: anchor
+      POSTGRES_PASSWORD: anchor
+      POSTGRES_DB: maritime
+    ports:
+      - "${PGPORT:-5432}:5432"   # override if 5432 is taken
+    volumes:
+      - pgdata:/var/lib/postgresql   # 18+ images expect the parent dir
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anchor -d maritime"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

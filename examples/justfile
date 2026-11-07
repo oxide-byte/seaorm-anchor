@@ -1,0 +1,24 @@
+export DATABASE_URL := "postgres://anchor:anchor@localhost:" + env("PGPORT", "5432") + "/maritime"
+
+default:
+    @just --list
+
+db-up:
+    docker compose up -d --wait
+
+db-down:
+    docker compose down
+
+db-reset:
+    docker compose down -v
+    docker compose up -d --wait
+
+# Available once examples/maritime exists (Step 16).
+migrate:
+    cargo run -p maritime -- migrate
+
+seed: migrate
+    cargo run -p maritime -- seed
+
+run: db-up seed
+    cargo run -p maritime
