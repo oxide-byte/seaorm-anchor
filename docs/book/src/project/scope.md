@@ -693,9 +693,9 @@ services:
       POSTGRES_PASSWORD: anchor
       POSTGRES_DB: maritime
     ports:
-      - "5432:5432"
+      - "${PGPORT:-5432}:5432"   # override if 5432 is taken
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql   # 18+ images expect the parent directory
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U anchor -d maritime"]
       interval: 2s
@@ -709,7 +709,7 @@ volumes:
 `examples/justfile`:
 
 ```just
-export DATABASE_URL := "postgres://anchor:anchor@localhost:5432/maritime"
+export DATABASE_URL := "postgres://anchor:anchor@localhost:" + env("PGPORT", "5432") + "/maritime"
 
 default:
     @just --list
@@ -737,6 +737,8 @@ run: db-up seed
 Root `justfile` (sketch): `build`, `test` (unit and snapshot), `test-integration` (needs the examples database or testcontainers), `lint` (`cargo fmt --check` and `clippy -D warnings`), `db-up`/`db-down` (delegating to `examples/`), `docs-build`/`docs-serve`/`docs-test` (mdBook, see §7.3), and `check` (everything CI runs).
 
 Notes:
+- Postgres 18+ images keep data in a version subdirectory, so the volume mounts `/var/lib/postgresql`, not `.../data`. Mounting `.../data` makes the container exit on start.
+- Set `PGPORT` when 5432 is already in use. Compose and both justfiles honour it.
 - Minimum Postgres is 18 (ADR 0006). Examples and CI pin `postgres:18.6`, with a non-blocking CI job on `postgres:19rc1`. Move to the final 19 tag once it ships.
 - Because `btree_gist` is required for exclusion constraints (§6), the first migration runs `CREATE EXTENSION IF NOT EXISTS btree_gist`. If PG 19 features replace this, revisit §6.
 
