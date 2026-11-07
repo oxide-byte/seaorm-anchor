@@ -1,0 +1,17 @@
+[package]
+name = "seaorm-anchor"
+description = "Anchor Modeling (6NF, temporal) for SeaORM: facade crate."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+seaorm-anchor-model.workspace = true
+seaorm-anchor-postgres.workspace = true
+seaorm-anchor-orm.workspace = true
+seaorm-anchor-macros.workspace = true
+seaorm-anchor-migration.workspace = true

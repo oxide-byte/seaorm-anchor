@@ -1,0 +1,11 @@
+[package]
+name = "seaorm-anchor-orm"
+description = "Runtime layer over SeaORM for logical anchor entities."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+

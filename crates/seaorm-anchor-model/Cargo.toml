@@ -1,0 +1,11 @@
+[package]
+name = "seaorm-anchor-model"
+description = "Backend-agnostic Anchor Model metamodel and validation."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+

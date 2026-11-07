@@ -1,0 +1,9 @@
+#IDE
+.idea
+*.iml
+
+#Build
+/target
+
+# Config and work files
+*.local

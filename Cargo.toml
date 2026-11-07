@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+seaorm-anchor-model = { path = "crates/seaorm-anchor-model" }
+seaorm-anchor-postgres = { path = "crates/seaorm-anchor-postgres" }
+seaorm-anchor-orm = { path = "crates/seaorm-anchor-orm" }
+seaorm-anchor-macros = { path = "crates/seaorm-anchor-macros" }
+seaorm-anchor-migration = { path = "crates/seaorm-anchor-migration" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

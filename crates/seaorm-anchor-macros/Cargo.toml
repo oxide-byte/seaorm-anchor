@@ -1,0 +1,13 @@
+[package]
+name = "seaorm-anchor-macros"
+description = "Derive macros for seaorm-anchor."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+proc-macro = true

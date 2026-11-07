@@ -1,0 +1,11 @@
+[package]
+name = "seaorm-anchor-postgres"
+description = "Physical planning and DDL generation for PostgreSQL."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
