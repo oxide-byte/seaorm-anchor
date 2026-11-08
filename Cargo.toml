@@ -15,6 +15,12 @@ seaorm-anchor-orm = { path = "crates/seaorm-anchor-orm" }
 seaorm-anchor-macros = { path = "crates/seaorm-anchor-macros" }
 seaorm-anchor-migration = { path = "crates/seaorm-anchor-migration" }
 
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+thiserror = "2"
+proptest = "1"
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
