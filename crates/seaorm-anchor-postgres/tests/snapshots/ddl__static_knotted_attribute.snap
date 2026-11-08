@@ -1,0 +1,20 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&maritime(), &[\"tr_ger_trip_gear\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.tr_ger_trip_gear (
+    tr_id bigint not null,
+    gty_id smallint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_tr_ger_trip_gear primary key (tr_id),
+    constraint fk_tr_ger_trip_gear_tr_id foreign key (tr_id) references maritime.tr_trip (tr_id),
+    constraint fk_tr_ger_trip_gear_gty_id foreign key (gty_id) references maritime.gty_gear_type (gty_id)
+);
+
+create index ix_tr_ger_trip_gear_gty_id on maritime.tr_ger_trip_gear (gty_id);

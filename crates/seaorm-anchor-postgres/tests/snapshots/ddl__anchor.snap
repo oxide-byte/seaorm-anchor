@@ -1,0 +1,15 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&maritime(), &[\"vs_vessel\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.vs_vessel (
+    vs_id bigint generated always as identity,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vs_vessel primary key (vs_id)
+);

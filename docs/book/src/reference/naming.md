@@ -2,7 +2,7 @@
 
 Every physical name comes from a `NamingStrategy` in `seaorm-anchor-model`. The rules are in the
 [project scope, section 5.1](../project/scope.md), and the decision record is
-[ADR 0007](../../../design/adr/0007-naming-and-metadata.md). This page covers how the code applies them.
+[ADR 0007](../design/adr/0007-naming-and-metadata.md). This page covers how the code applies them.
 
 ## Presets
 

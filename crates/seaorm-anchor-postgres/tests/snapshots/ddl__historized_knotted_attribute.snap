@@ -1,0 +1,24 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&maritime(), &[\"vs_typ_vessel_vessel_type\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.vs_typ_vessel_vessel_type (
+    vs_id bigint not null,
+    vty_id smallint not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vs_typ_vessel_vessel_type primary key (vs_id, valid_during without overlaps),
+    constraint fk_vs_typ_vessel_vessel_type_vs_id foreign key (vs_id) references maritime.vs_vessel (vs_id),
+    constraint fk_vs_typ_vessel_vessel_type_vty_id foreign key (vty_id) references maritime.vty_vessel_type (vty_id),
+    constraint ck_vs_typ_vessel_vessel_type_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vs_typ_vessel_vessel_type_open on maritime.vs_typ_vessel_vessel_type (vs_id) where upper_inf(valid_during);
+
+create index ix_vs_typ_vessel_vessel_type_vty_id on maritime.vs_typ_vessel_vessel_type (vty_id) where upper_inf(valid_during);

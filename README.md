@@ -8,7 +8,9 @@
 
 You describe a domain as anchors, attributes, knots and ties. The framework generates the 6NF schema with built-in history, and you work with ordinary logical entities. A `Vessel` reads and writes like a plain SeaORM entity, while storage is split into one small table per attribute, each with its own valid-time history. Application code never needs to name an attribute or tie table.
 
-> **Status: pre-alpha.** The workspace and design decisions are in place. No functionality is implemented yet, and nothing is published.
+> **Status: experimental, pre-alpha.** This project is not production ready. APIs, generated schemas and naming rules can change without notice, and breaking changes should be expected until a stable release. Do not use it for data you cannot regenerate. Nothing is published yet.
+>
+> Implemented so far: the metamodel with validation, naming strategies, and Postgres DDL generation. The runtime layer, derive macros and migrations are not implemented yet.
 
 ## Planned features
 
@@ -34,7 +36,7 @@ Valid time is a `tstzrange` with `PRIMARY KEY (…, valid_during WITHOUT OVERLAP
 | `seaorm-anchor-macros` | Derive macros |
 | `seaorm-anchor-migration` | `sea-orm-migration` integration |
 
-All crates are currently empty skeletons.
+`seaorm-anchor-model` and `seaorm-anchor-postgres` have working code. The other crates are still empty skeletons.
 
 ## Development
 

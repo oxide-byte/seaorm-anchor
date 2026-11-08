@@ -76,6 +76,14 @@ pub trait NamingStrategy {
     fn index(&self, table: &str, columns: &[&str]) -> String {
         format!("ix_{table}_{}", columns.join("_"))
     }
+    /// Check constraint of `table` about `what` (`valid`).
+    fn check_constraint(&self, table: &str, what: &str) -> String {
+        format!("ck_{table}_{what}")
+    }
+    /// Unique constraint or unique index of `table` about `what` (`open`, `value`).
+    fn unique(&self, table: &str, what: &str) -> String {
+        format!("ux_{table}_{what}")
+    }
 }
 
 /// Role target as a lower-case mnemonic.
@@ -465,6 +473,16 @@ impl<'m, S: NamingStrategy> Namer<'m, S> {
     /// Index on `columns` of `table`.
     pub fn index(&self, table: &str, columns: &[&str]) -> String {
         shorten(&self.strategy.index(table, columns))
+    }
+
+    /// Check constraint of `table` about `what`.
+    pub fn check_constraint(&self, table: &str, what: &str) -> String {
+        shorten(&self.strategy.check_constraint(table, what))
+    }
+
+    /// Unique constraint or unique index of `table` about `what`.
+    pub fn unique(&self, table: &str, what: &str) -> String {
+        shorten(&self.strategy.unique(table, what))
     }
 
     fn build_catalog(&self) -> Vec<NamedObject> {

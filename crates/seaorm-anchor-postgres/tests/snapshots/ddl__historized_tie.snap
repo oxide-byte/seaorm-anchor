@@ -1,0 +1,24 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&maritime(), &[\"vs_is_home_port_of_hb\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.vs_is_home_port_of_hb (
+    vs_id bigint not null,
+    hb_id bigint not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vs_is_home_port_of_hb primary key (vs_id, valid_during without overlaps),
+    constraint fk_vs_is_home_port_of_hb_vs_id foreign key (vs_id) references maritime.vs_vessel (vs_id),
+    constraint fk_vs_is_home_port_of_hb_hb_id foreign key (hb_id) references maritime.hb_harbour (hb_id),
+    constraint ck_vs_is_home_port_of_hb_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vs_is_home_port_of_hb_open on maritime.vs_is_home_port_of_hb (vs_id) where upper_inf(valid_during);
+
+create index ix_vs_is_home_port_of_hb_hb_id on maritime.vs_is_home_port_of_hb (hb_id) where upper_inf(valid_during);

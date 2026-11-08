@@ -1,0 +1,370 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "plan(&maritime(), ReadableNaming).unwrap().to_sql()"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.gear_type (
+    gear_type_id smallint not null,
+    value text not null,
+    constraint pk_gear_type primary key (gear_type_id),
+    constraint ux_gear_type_value unique (value)
+);
+
+insert into maritime.gear_type (gear_type_id, value) values
+    (1, 'Trawl'),
+    (2, 'Longline'),
+    (3, 'Purse seine'),
+    (4, 'Pot'),
+    (5, 'Gillnet');
+
+create table maritime.vessel_type (
+    vessel_type_id smallint not null,
+    value text not null,
+    constraint pk_vessel_type primary key (vessel_type_id),
+    constraint ux_vessel_type_value unique (value)
+);
+
+insert into maritime.vessel_type (vessel_type_id, value) values
+    (1, 'Trawler'),
+    (2, 'Longliner'),
+    (3, 'Purse seiner'),
+    (4, 'Drifter'),
+    (5, 'Ferry'),
+    (6, 'Cargo'),
+    (7, 'Sailing');
+
+create table maritime.catch (
+    catch_id bigint generated always as identity,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_catch primary key (catch_id)
+);
+
+create table maritime.catch_weight_kg (
+    catch_id bigint not null,
+    value numeric not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_catch_weight_kg primary key (catch_id, valid_during without overlaps),
+    constraint fk_catch_weight_kg_catch_id foreign key (catch_id) references maritime.catch (catch_id),
+    constraint ck_catch_weight_kg_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_catch_weight_kg_open on maritime.catch_weight_kg (catch_id) where upper_inf(valid_during);
+
+create index ix_catch_weight_kg_value on maritime.catch_weight_kg (value) where upper_inf(valid_during);
+
+create table maritime.harbour (
+    harbour_id bigint generated always as identity,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_harbour primary key (harbour_id)
+);
+
+create table maritime.harbour_depth_m (
+    harbour_id bigint not null,
+    value numeric not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_harbour_depth_m primary key (harbour_id, valid_during without overlaps),
+    constraint fk_harbour_depth_m_harbour_id foreign key (harbour_id) references maritime.harbour (harbour_id),
+    constraint ck_harbour_depth_m_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_harbour_depth_m_open on maritime.harbour_depth_m (harbour_id) where upper_inf(valid_during);
+
+create index ix_harbour_depth_m_value on maritime.harbour_depth_m (value) where upper_inf(valid_during);
+
+create table maritime.harbour_locode (
+    harbour_id bigint not null,
+    value text not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_harbour_locode primary key (harbour_id),
+    constraint fk_harbour_locode_harbour_id foreign key (harbour_id) references maritime.harbour (harbour_id)
+);
+
+create index ix_harbour_locode_value on maritime.harbour_locode (value);
+
+create table maritime.harbour_name (
+    harbour_id bigint not null,
+    value text not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_harbour_name primary key (harbour_id, valid_during without overlaps),
+    constraint fk_harbour_name_harbour_id foreign key (harbour_id) references maritime.harbour (harbour_id),
+    constraint ck_harbour_name_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_harbour_name_open on maritime.harbour_name (harbour_id) where upper_inf(valid_during);
+
+create index ix_harbour_name_value on maritime.harbour_name (value) where upper_inf(valid_during);
+
+create table maritime.harbour_position (
+    harbour_id bigint not null,
+    value point not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_harbour_position primary key (harbour_id),
+    constraint fk_harbour_position_harbour_id foreign key (harbour_id) references maritime.harbour (harbour_id)
+);
+
+create table maritime.species (
+    species_id bigint generated always as identity,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_species primary key (species_id)
+);
+
+create table maritime.species_latin_name (
+    species_id bigint not null,
+    value text not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_species_latin_name primary key (species_id),
+    constraint fk_species_latin_name_species_id foreign key (species_id) references maritime.species (species_id)
+);
+
+create index ix_species_latin_name_value on maritime.species_latin_name (value);
+
+create table maritime.species_common_name (
+    species_id bigint not null,
+    value text not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_species_common_name primary key (species_id, valid_during without overlaps),
+    constraint fk_species_common_name_species_id foreign key (species_id) references maritime.species (species_id),
+    constraint ck_species_common_name_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_species_common_name_open on maritime.species_common_name (species_id) where upper_inf(valid_during);
+
+create index ix_species_common_name_value on maritime.species_common_name (value) where upper_inf(valid_during);
+
+create table maritime.trip (
+    trip_id bigint generated always as identity,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_trip primary key (trip_id)
+);
+
+create table maritime.trip_departed_at (
+    trip_id bigint not null,
+    value timestamptz not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_trip_departed_at primary key (trip_id),
+    constraint fk_trip_departed_at_trip_id foreign key (trip_id) references maritime.trip (trip_id)
+);
+
+create index ix_trip_departed_at_value on maritime.trip_departed_at (value);
+
+create table maritime.trip_gear (
+    trip_id bigint not null,
+    gear_type_id smallint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_trip_gear primary key (trip_id),
+    constraint fk_trip_gear_trip_id foreign key (trip_id) references maritime.trip (trip_id),
+    constraint fk_trip_gear_gear_type_id foreign key (gear_type_id) references maritime.gear_type (gear_type_id)
+);
+
+create index ix_trip_gear_gear_type_id on maritime.trip_gear (gear_type_id);
+
+create table maritime.trip_returned_at (
+    trip_id bigint not null,
+    value timestamptz not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_trip_returned_at primary key (trip_id),
+    constraint fk_trip_returned_at_trip_id foreign key (trip_id) references maritime.trip (trip_id)
+);
+
+create index ix_trip_returned_at_value on maritime.trip_returned_at (value);
+
+create table maritime.vessel (
+    vessel_id bigint generated always as identity,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel primary key (vessel_id)
+);
+
+create table maritime.vessel_year_built (
+    vessel_id bigint not null,
+    value smallint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_year_built primary key (vessel_id),
+    constraint fk_vessel_year_built_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id)
+);
+
+create index ix_vessel_year_built_value on maritime.vessel_year_built (value);
+
+create table maritime.vessel_flag (
+    vessel_id bigint not null,
+    value text not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_flag primary key (vessel_id, valid_during without overlaps),
+    constraint fk_vessel_flag_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id),
+    constraint ck_vessel_flag_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vessel_flag_open on maritime.vessel_flag (vessel_id) where upper_inf(valid_during);
+
+create index ix_vessel_flag_value on maritime.vessel_flag (value) where upper_inf(valid_during);
+
+create table maritime.vessel_imo_number (
+    vessel_id bigint not null,
+    value text not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_imo_number primary key (vessel_id),
+    constraint fk_vessel_imo_number_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id)
+);
+
+create index ix_vessel_imo_number_value on maritime.vessel_imo_number (value);
+
+create table maritime.vessel_length_m (
+    vessel_id bigint not null,
+    value numeric not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_length_m primary key (vessel_id, valid_during without overlaps),
+    constraint fk_vessel_length_m_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id),
+    constraint ck_vessel_length_m_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vessel_length_m_open on maritime.vessel_length_m (vessel_id) where upper_inf(valid_during);
+
+create index ix_vessel_length_m_value on maritime.vessel_length_m (value) where upper_inf(valid_during);
+
+create table maritime.vessel_name (
+    vessel_id bigint not null,
+    value text not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_name primary key (vessel_id, valid_during without overlaps),
+    constraint fk_vessel_name_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id),
+    constraint ck_vessel_name_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vessel_name_open on maritime.vessel_name (vessel_id) where upper_inf(valid_during);
+
+create index ix_vessel_name_value on maritime.vessel_name (value) where upper_inf(valid_during);
+
+create table maritime.vessel_vessel_type (
+    vessel_id bigint not null,
+    vessel_type_id smallint not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_vessel_type primary key (vessel_id, valid_during without overlaps),
+    constraint fk_vessel_vessel_type_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id),
+    constraint fk_vessel_vessel_type_vessel_type_id foreign key (vessel_type_id) references maritime.vessel_type (vessel_type_id),
+    constraint ck_vessel_vessel_type_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vessel_vessel_type_open on maritime.vessel_vessel_type (vessel_id) where upper_inf(valid_during);
+
+create index ix_vessel_vessel_type_vessel_type_id on maritime.vessel_vessel_type (vessel_type_id) where upper_inf(valid_during);
+
+create table maritime.catch_is_of_species (
+    catch_id bigint not null,
+    species_id bigint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_catch_is_of_species primary key (catch_id),
+    constraint fk_catch_is_of_species_catch_id foreign key (catch_id) references maritime.catch (catch_id),
+    constraint fk_catch_is_of_species_species_id foreign key (species_id) references maritime.species (species_id)
+);
+
+create index ix_catch_is_of_species_species_id on maritime.catch_is_of_species (species_id);
+
+create table maritime.catch_was_caught_on_trip (
+    catch_id bigint not null,
+    trip_id bigint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_catch_was_caught_on_trip primary key (catch_id),
+    constraint fk_catch_was_caught_on_trip_catch_id foreign key (catch_id) references maritime.catch (catch_id),
+    constraint fk_catch_was_caught_on_trip_trip_id foreign key (trip_id) references maritime.trip (trip_id)
+);
+
+create index ix_catch_was_caught_on_trip_trip_id on maritime.catch_was_caught_on_trip (trip_id);
+
+create table maritime.trip_landed_at_harbour (
+    trip_id bigint not null,
+    harbour_id bigint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_trip_landed_at_harbour primary key (trip_id),
+    constraint fk_trip_landed_at_harbour_trip_id foreign key (trip_id) references maritime.trip (trip_id),
+    constraint fk_trip_landed_at_harbour_harbour_id foreign key (harbour_id) references maritime.harbour (harbour_id)
+);
+
+create index ix_trip_landed_at_harbour_harbour_id on maritime.trip_landed_at_harbour (harbour_id);
+
+create table maritime.trip_was_made_by_vessel (
+    trip_id bigint not null,
+    vessel_id bigint not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_trip_was_made_by_vessel primary key (trip_id),
+    constraint fk_trip_was_made_by_vessel_trip_id foreign key (trip_id) references maritime.trip (trip_id),
+    constraint fk_trip_was_made_by_vessel_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id)
+);
+
+create index ix_trip_was_made_by_vessel_vessel_id on maritime.trip_was_made_by_vessel (vessel_id);
+
+create table maritime.vessel_is_home_port_of_harbour (
+    vessel_id bigint not null,
+    harbour_id bigint not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_vessel_is_home_port_of_harbour primary key (vessel_id, valid_during without overlaps),
+    constraint fk_vessel_is_home_port_of_harbour_vessel_id foreign key (vessel_id) references maritime.vessel (vessel_id),
+    constraint fk_vessel_is_home_port_of_harbour_harbour_id foreign key (harbour_id) references maritime.harbour (harbour_id),
+    constraint ck_vessel_is_home_port_of_harbour_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_vessel_is_home_port_of_harbour_open on maritime.vessel_is_home_port_of_harbour (vessel_id) where upper_inf(valid_during);
+
+create index ix_vessel_is_home_port_of_harbour_harbour_id on maritime.vessel_is_home_port_of_harbour (harbour_id) where upper_inf(valid_during);

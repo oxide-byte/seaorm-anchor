@@ -1,0 +1,23 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&maritime(), &[\"vty_vessel_type\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.vty_vessel_type (
+    vty_id smallint not null,
+    value text not null,
+    constraint pk_vty_vessel_type primary key (vty_id),
+    constraint ux_vty_vessel_type_value unique (value)
+);
+
+insert into maritime.vty_vessel_type (vty_id, value) values
+    (1, 'Trawler'),
+    (2, 'Longliner'),
+    (3, 'Purse seiner'),
+    (4, 'Drifter'),
+    (5, 'Ferry'),
+    (6, 'Cargo'),
+    (7, 'Sailing');

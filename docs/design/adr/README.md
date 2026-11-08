@@ -10,5 +10,6 @@
 | [0006](0006-postgres-version-and-image.md) | Postgres 18 minimum, `postgres:18.6` image | accepted |
 | [0007](0007-naming-and-metadata.md) | `Anchor` naming default, fixed `metadata_` set | accepted |
 | [0008](0008-strict-as-of-mode.md) | Lenient as-of by default, strict opt-in | accepted |
+| [0009](0009-physical-schema-rules.md) | Constraints, indexes and quoting of the physical schema | accepted |
 
 Status values: `proposed`, `accepted`, `superseded`.

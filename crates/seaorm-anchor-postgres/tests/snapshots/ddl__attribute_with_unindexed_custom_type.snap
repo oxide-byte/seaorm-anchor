@@ -1,0 +1,17 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&maritime(), &[\"hb_pos_harbour_position\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists maritime;
+
+create table maritime.hb_pos_harbour_position (
+    hb_id bigint not null,
+    value point not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_hb_pos_harbour_position primary key (hb_id),
+    constraint fk_hb_pos_harbour_position_hb_id foreign key (hb_id) references maritime.hb_harbour (hb_id)
+);

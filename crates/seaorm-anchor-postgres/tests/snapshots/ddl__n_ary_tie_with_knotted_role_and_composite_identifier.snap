@@ -1,0 +1,32 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "sql_of(&film(), &[\"ac_pr_ch_rat_was_cast\"])"
+---
+create extension if not exists btree_gist;
+
+create schema if not exists film;
+
+create table film.ac_pr_ch_rat_was_cast (
+    ac_id bigint not null,
+    pr_id bigint not null,
+    ch_id bigint not null,
+    rat_id smallint not null,
+    valid_during tstzrange not null,
+    metadata_batch bigint,
+    metadata_source text,
+    metadata_loaded_at timestamptz not null default now(),
+    constraint pk_ac_pr_ch_rat_was_cast primary key (ac_id, pr_id, valid_during without overlaps),
+    constraint fk_ac_pr_ch_rat_was_cast_ac_id foreign key (ac_id) references film.ac_actor (ac_id),
+    constraint fk_ac_pr_ch_rat_was_cast_pr_id foreign key (pr_id) references film.pr_production (pr_id),
+    constraint fk_ac_pr_ch_rat_was_cast_ch_id foreign key (ch_id) references film.ch_character (ch_id),
+    constraint fk_ac_pr_ch_rat_was_cast_rat_id foreign key (rat_id) references film.rat_rating (rat_id),
+    constraint ck_ac_pr_ch_rat_was_cast_valid check (not isempty(valid_during) and not lower_inf(valid_during))
+);
+
+create unique index ux_ac_pr_ch_rat_was_cast_open on film.ac_pr_ch_rat_was_cast (ac_id, pr_id) where upper_inf(valid_during);
+
+create index ix_ac_pr_ch_rat_was_cast_pr_id on film.ac_pr_ch_rat_was_cast (pr_id) where upper_inf(valid_during);
+
+create index ix_ac_pr_ch_rat_was_cast_ch_id on film.ac_pr_ch_rat_was_cast (ch_id) where upper_inf(valid_during);
+
+create index ix_ac_pr_ch_rat_was_cast_rat_id on film.ac_pr_ch_rat_was_cast (rat_id) where upper_inf(valid_during);
