@@ -8,8 +8,8 @@ The project is experimental. Nothing here is a promise, and any step can change 
 | 4 | Metamodel and validation | done |
 | 5 | Naming strategies | done |
 | 6 | Postgres DDL generation | done |
-| 7 | Integration test harness | done, awaiting review |
-| 8 | Views and functions: latest, point-in-time, difference | next |
+| 7 | Integration test harness | done |
+| 8 | Views and functions: latest, point-in-time, difference | done, awaiting review |
 | 9 | Runtime read path | planned |
 | 10 | Runtime write path and historization | planned |
 | 11 | Ties | planned |

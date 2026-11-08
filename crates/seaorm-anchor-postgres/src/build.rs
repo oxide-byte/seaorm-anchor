@@ -49,9 +49,9 @@ pub fn plan(model: &AnchorModel, strategy: impl NamingStrategy) -> Result<Plan, 
     for k in knots {
         tables.push(b.knot(k));
     }
-    let mut anchors: Vec<&Anchor> = model.anchors.iter().collect();
-    anchors.sort_by(|a, b| a.mnemonic.cmp(&b.mnemonic));
-    for a in anchors {
+    let mut sorted_anchors: Vec<&Anchor> = model.anchors.iter().collect();
+    sorted_anchors.sort_by(|a, b| a.mnemonic.cmp(&b.mnemonic));
+    for &a in &sorted_anchors {
         tables.push(b.anchor(a));
         let mut attrs: Vec<&Attribute> = a.attributes.iter().collect();
         attrs.sort_by(|x, y| x.mnemonic.cmp(&y.mnemonic));
@@ -63,6 +63,7 @@ pub fn plan(model: &AnchorModel, strategy: impl NamingStrategy) -> Result<Plan, 
     ties.sort_by(|a, b| a.name.cmp(&b.name));
     tables.extend(ties);
 
+    let reads = sorted_anchors.iter().map(|a| b.read_surface(a)).collect();
     let temporal = tables
         .iter()
         .any(|t| t.primary_key.without_overlaps.is_some());
@@ -74,6 +75,7 @@ pub fn plan(model: &AnchorModel, strategy: impl NamingStrategy) -> Result<Plan, 
             vec![]
         },
         tables,
+        reads,
     };
     plan.check_names()
         .into_iter()
@@ -258,6 +260,110 @@ impl<S: NamingStrategy> Builder<'_, S> {
             seed_rows: vec![],
             name,
         })
+    }
+
+    /// Latest view and functions of an anchor: attributes by mnemonic, then to-one ties.
+    fn read_surface(&self, a: &Anchor) -> ReadSurface {
+        let key = self.namer.anchor_key(a);
+        let mut columns = Vec::new();
+
+        let mut attrs: Vec<&Attribute> = a.attributes.iter().collect();
+        attrs.sort_by(|x, y| x.mnemonic.cmp(&y.mnemonic));
+        for at in attrs {
+            let table = self.namer.attribute_table(a, at);
+            let (ty, value_column, knot) = match &at.value {
+                AttributeValue::Data(ty) => (pg_type(ty), self.namer.value_column(), None),
+                AttributeValue::Knot(m) => {
+                    let k = self.model.knot(m).expect("validated model");
+                    (
+                        "text".to_owned(),
+                        self.namer.knot_key(k),
+                        Some(KnotLookup {
+                            table: self.namer.knot_table(k),
+                            key_column: self.namer.knot_key(k),
+                            value_column: self.namer.value_column(),
+                        }),
+                    )
+                }
+            };
+            let compare_as_text = matches!(
+                &at.value,
+                AttributeValue::Data(seaorm_anchor_model::DataType::Custom(_))
+            );
+            columns.push(ReadColumn {
+                compare_as_text,
+                name: self.namer.attribute_column(at),
+                ty,
+                source: ReadSource {
+                    table,
+                    key_column: key.clone(),
+                    value_column,
+                    historized: at.kind == AttributeKind::Historized,
+                    knot,
+                },
+            });
+        }
+
+        // A navigation is a column only if it is to-one: this anchor's role is the tie's
+        // only identifier, so each anchor row has at most one partner.
+        let mut navs: Vec<(String, ReadColumn)> = Vec::new();
+        for tie in &self.model.ties {
+            if tie.roles.len() != 2 {
+                continue;
+            }
+            for (i, role) in tie.roles.iter().enumerate() {
+                let (RoleTarget::Anchor(m), Some(nav)) = (&role.target, &role.navigates) else {
+                    continue;
+                };
+                let other = &tie.roles[1 - i];
+                if m != &a.mnemonic || !role.identifier || other.identifier {
+                    continue;
+                }
+                let table = self.namer.tie_table(tie);
+                navs.push((
+                    table.clone(),
+                    ReadColumn {
+                        compare_as_text: false,
+                        name: self.namer.navigation_column(nav),
+                        ty: match other.target {
+                            RoleTarget::Anchor(_) => ANCHOR_KEY_TYPE,
+                            RoleTarget::Knot(_) => KNOT_KEY_TYPE,
+                        }
+                        .into(),
+                        source: ReadSource {
+                            table,
+                            key_column: self.namer.role_column(tie, i),
+                            value_column: self.namer.role_column(tie, 1 - i),
+                            historized: tie.historized,
+                            knot: None,
+                        },
+                    },
+                ));
+            }
+        }
+        navs.sort_by(|x, y| x.0.cmp(&y.0).then(x.1.name.cmp(&y.1.name)));
+        columns.extend(navs.into_iter().map(|(_, c)| c));
+
+        let diff_columns = columns
+            .iter()
+            .map(|c| {
+                (
+                    self.namer.before_column(&c.name),
+                    self.namer.after_column(&c.name),
+                )
+            })
+            .collect();
+        ReadSurface {
+            anchor_table: self.namer.anchor_table(a),
+            key_type: ANCHOR_KEY_TYPE.into(),
+            view: self.namer.latest_view(a),
+            pit_function: self.namer.point_in_time_function(a),
+            diff_function: self.namer.difference_function(a),
+            valid_time_column: self.namer.valid_time_column(),
+            key_column: key,
+            columns,
+            diff_columns,
+        }
     }
 
     /// At most one open row per key.

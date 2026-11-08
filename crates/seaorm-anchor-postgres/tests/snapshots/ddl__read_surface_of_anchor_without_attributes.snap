@@ -1,0 +1,25 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "reads_of(&model, \"ab_thing\")"
+---
+create schema if not exists m;
+
+create view m.lab_thing as
+select a.ab_id
+from m.ab_thing a;
+
+create function m.pab_thing(ts timestamptz)
+returns table (ab_id bigint)
+language sql stable as $$
+select a.ab_id
+from m.ab_thing a
+$$;
+
+create function m.dab_thing(t1 timestamptz, t2 timestamptz)
+returns table (ab_id bigint)
+language sql stable as $$
+select b.ab_id
+from m.pab_thing($1) b
+join m.pab_thing($2) a on a.ab_id = b.ab_id
+where false
+$$;

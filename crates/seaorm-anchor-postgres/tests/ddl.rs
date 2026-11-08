@@ -7,8 +7,83 @@ use seaorm_anchor_postgres::{PlanError, TableKind, pg_type, plan};
 fn sql_of(model: &AnchorModel, tables: &[&str]) -> String {
     let mut p = plan(model, AnchorNaming).unwrap();
     p.tables.retain(|t| tables.contains(&t.name.as_str()));
+    p.reads.clear();
     assert_eq!(p.tables.len(), tables.len(), "unknown table in {tables:?}");
     p.to_sql()
+}
+
+/// The SQL of only the read surface (view and functions) of one anchor.
+fn reads_of(model: &AnchorModel, anchor_table: &str) -> String {
+    let mut p = plan(model, AnchorNaming).unwrap();
+    p.reads.retain(|r| r.anchor_table == anchor_table);
+    assert_eq!(p.reads.len(), 1, "unknown anchor table {anchor_table}");
+    p.tables.clear();
+    p.extensions.clear();
+    p.to_sql()
+}
+
+#[test]
+fn read_surface_of_vessel() {
+    insta::assert_snapshot!(reads_of(&maritime(), "vs_vessel"));
+}
+
+#[test]
+fn read_surface_with_static_only_attributes_and_knot() {
+    insta::assert_snapshot!(reads_of(&maritime(), "tr_trip"));
+}
+
+#[test]
+fn read_surface_of_anchor_without_attributes() {
+    let model = AnchorModel::builder("m")
+        .anchor(Anchor::builder("AB", "Thing"))
+        .build()
+        .unwrap();
+    insta::assert_snapshot!(reads_of(&model, "ab_thing"));
+}
+
+#[test]
+fn to_one_navigations_only() {
+    let p = plan(&maritime(), AnchorNaming).unwrap();
+    let cols = |t: &str| -> Vec<String> {
+        p.reads
+            .iter()
+            .find(|r| r.anchor_table == t)
+            .unwrap()
+            .columns
+            .iter()
+            .map(|c| c.name.clone())
+            .collect()
+    };
+    // Vessel has one home port. A harbour has many home fleet vessels, so no column.
+    assert!(cols("vs_vessel").contains(&"home_port_id".to_owned()));
+    assert!(!cols("hb_harbour").iter().any(|c| c.contains("home_fleet")));
+    // A trip has one vessel and one landing harbour, but many catches.
+    let trip = cols("tr_trip");
+    assert!(trip.contains(&"vessel_id".to_owned()));
+    assert!(trip.contains(&"landing_harbour_id".to_owned()));
+    assert!(!trip.iter().any(|c| c.contains("catches")));
+}
+
+#[test]
+fn view_column_clash_is_rejected() {
+    let model = AnchorModel::builder("m")
+        .anchor(Anchor::builder("AB", "Thing").attribute(Attribute::stat(
+            "NAM",
+            "other_id",
+            DataType::Text,
+        )))
+        .anchor(Anchor::builder("CD", "Other"))
+        .tie(
+            Tie::builder("has")
+                .role(Role::anchor("AB").identifier().navigates("other"))
+                .role(Role::anchor("CD")),
+        )
+        .build()
+        .unwrap();
+    assert!(matches!(
+        plan(&model, AnchorNaming),
+        Err(PlanError::Clash(_))
+    ));
 }
 
 #[test]

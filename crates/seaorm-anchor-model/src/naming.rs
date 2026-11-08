@@ -5,6 +5,7 @@
 //! up with the same name.
 use crate::anchor::Anchor;
 use crate::attribute::{Attribute, AttributeKind, AttributeValue};
+use crate::ident::Descriptor;
 use crate::knot::Knot;
 use crate::model::AnchorModel;
 use crate::tie::{Role, RoleTarget, Tie};
@@ -59,6 +60,23 @@ pub trait NamingStrategy {
     fn point_in_time_function(&self, anchor: &Anchor) -> String;
     /// Difference function of an anchor.
     fn difference_function(&self, anchor: &Anchor) -> String;
+
+    /// Column of an attribute in the read surface (view and functions). Also the logical field.
+    fn attribute_column(&self, attribute: &Attribute) -> String {
+        attribute.descriptor.snake_case()
+    }
+    /// Column holding the key a to-one tie navigation points at (`home_port_id`).
+    fn navigation_column(&self, navigation: &Descriptor) -> String {
+        format!("{}_id", navigation.snake_case())
+    }
+    /// Column of `column` in the difference function, as of its first time point.
+    fn before_column(&self, column: &str) -> String {
+        format!("{column}_before")
+    }
+    /// Column of `column` in the difference function, as of its second time point.
+    fn after_column(&self, column: &str) -> String {
+        format!("{column}_after")
+    }
 
     /// Primary key constraint of `table`.
     fn primary_key(&self, table: &str) -> String {
@@ -476,6 +494,26 @@ impl<'m, S: NamingStrategy> Namer<'m, S> {
     /// Index on `columns` of `table`.
     pub fn index(&self, table: &str, columns: &[&str]) -> String {
         shorten(&self.strategy.index(table, columns))
+    }
+
+    /// Column of an attribute in the read surface.
+    pub fn attribute_column(&self, attribute: &Attribute) -> String {
+        shorten(&self.strategy.attribute_column(attribute))
+    }
+
+    /// Column of a to-one navigation in the read surface.
+    pub fn navigation_column(&self, navigation: &Descriptor) -> String {
+        shorten(&self.strategy.navigation_column(navigation))
+    }
+
+    /// Difference-function column for the first time point.
+    pub fn before_column(&self, column: &str) -> String {
+        shorten(&self.strategy.before_column(column))
+    }
+
+    /// Difference-function column for the second time point.
+    pub fn after_column(&self, column: &str) -> String {
+        shorten(&self.strategy.after_column(column))
     }
 
     /// Check constraint of `table` about `what`.

@@ -11,5 +11,6 @@
 | [0007](0007-naming-and-metadata.md) | `Anchor` naming default, fixed `metadata_` set | accepted |
 | [0008](0008-strict-as-of-mode.md) | Lenient as-of by default, strict opt-in | accepted |
 | [0009](0009-physical-schema-rules.md) | Constraints, indexes and quoting of the physical schema | accepted |
+| [0010](0010-read-surface.md) | Latest, point-in-time and difference read surface | proposed |
 
 Status values: `proposed`, `accepted`, `superseded`.

@@ -368,3 +368,191 @@ create table maritime.vs_is_home_port_of_hb (
 create unique index ux_vs_is_home_port_of_hb_open on maritime.vs_is_home_port_of_hb (vs_id) where upper_inf(valid_during);
 
 create index ix_vs_is_home_port_of_hb_hb_id on maritime.vs_is_home_port_of_hb (hb_id) where upper_inf(valid_during);
+
+create view maritime.lct_catch as
+select a.ct_id,
+       t0.value as weight_kg,
+       t1.sp_id as species_id,
+       t2.tr_id as trip_id
+from maritime.ct_catch a
+left join maritime.ct_wgt_catch_weight_kg t0 on t0.ct_id = a.ct_id and upper_inf(t0.valid_during)
+left join maritime.ct_is_of_sp t1 on t1.ct_id = a.ct_id
+left join maritime.ct_was_caught_on_tr t2 on t2.ct_id = a.ct_id;
+
+create function maritime.pct_catch(ts timestamptz)
+returns table (ct_id bigint, weight_kg numeric, species_id bigint, trip_id bigint)
+language sql stable as $$
+select a.ct_id,
+       t0.value as weight_kg,
+       t1.sp_id as species_id,
+       t2.tr_id as trip_id
+from maritime.ct_catch a
+left join maritime.ct_wgt_catch_weight_kg t0 on t0.ct_id = a.ct_id and t0.valid_during @> $1
+left join maritime.ct_is_of_sp t1 on t1.ct_id = a.ct_id
+left join maritime.ct_was_caught_on_tr t2 on t2.ct_id = a.ct_id
+$$;
+
+create function maritime.dct_catch(t1 timestamptz, t2 timestamptz)
+returns table (ct_id bigint, weight_kg_before numeric, weight_kg_after numeric, species_id_before bigint, species_id_after bigint, trip_id_before bigint, trip_id_after bigint)
+language sql stable as $$
+select b.ct_id, b.weight_kg, a.weight_kg, b.species_id, a.species_id, b.trip_id, a.trip_id
+from maritime.pct_catch($1) b
+join maritime.pct_catch($2) a on a.ct_id = b.ct_id
+where (b.weight_kg, b.species_id, b.trip_id) is distinct from (a.weight_kg, a.species_id, a.trip_id)
+$$;
+
+create view maritime.lhb_harbour as
+select a.hb_id,
+       t0.value as depth_m,
+       t1.value as locode,
+       t2.value as name,
+       t3.value as "position"
+from maritime.hb_harbour a
+left join maritime.hb_dep_harbour_depth_m t0 on t0.hb_id = a.hb_id and upper_inf(t0.valid_during)
+left join maritime.hb_loc_harbour_locode t1 on t1.hb_id = a.hb_id
+left join maritime.hb_nam_harbour_name t2 on t2.hb_id = a.hb_id and upper_inf(t2.valid_during)
+left join maritime.hb_pos_harbour_position t3 on t3.hb_id = a.hb_id;
+
+create function maritime.phb_harbour(ts timestamptz)
+returns table (hb_id bigint, depth_m numeric, locode text, name text, "position" point)
+language sql stable as $$
+select a.hb_id,
+       t0.value as depth_m,
+       t1.value as locode,
+       t2.value as name,
+       t3.value as "position"
+from maritime.hb_harbour a
+left join maritime.hb_dep_harbour_depth_m t0 on t0.hb_id = a.hb_id and t0.valid_during @> $1
+left join maritime.hb_loc_harbour_locode t1 on t1.hb_id = a.hb_id
+left join maritime.hb_nam_harbour_name t2 on t2.hb_id = a.hb_id and t2.valid_during @> $1
+left join maritime.hb_pos_harbour_position t3 on t3.hb_id = a.hb_id
+$$;
+
+create function maritime.dhb_harbour(t1 timestamptz, t2 timestamptz)
+returns table (hb_id bigint, depth_m_before numeric, depth_m_after numeric, locode_before text, locode_after text, name_before text, name_after text, position_before point, position_after point)
+language sql stable as $$
+select b.hb_id, b.depth_m, a.depth_m, b.locode, a.locode, b.name, a.name, b."position", a."position"
+from maritime.phb_harbour($1) b
+join maritime.phb_harbour($2) a on a.hb_id = b.hb_id
+where (b.depth_m, b.locode, b.name, b."position"::text) is distinct from (a.depth_m, a.locode, a.name, a."position"::text)
+$$;
+
+create view maritime.lsp_species as
+select a.sp_id,
+       t0.value as latin_name,
+       t1.value as common_name
+from maritime.sp_species a
+left join maritime.sp_lat_species_latin_name t0 on t0.sp_id = a.sp_id
+left join maritime.sp_nam_species_common_name t1 on t1.sp_id = a.sp_id and upper_inf(t1.valid_during);
+
+create function maritime.psp_species(ts timestamptz)
+returns table (sp_id bigint, latin_name text, common_name text)
+language sql stable as $$
+select a.sp_id,
+       t0.value as latin_name,
+       t1.value as common_name
+from maritime.sp_species a
+left join maritime.sp_lat_species_latin_name t0 on t0.sp_id = a.sp_id
+left join maritime.sp_nam_species_common_name t1 on t1.sp_id = a.sp_id and t1.valid_during @> $1
+$$;
+
+create function maritime.dsp_species(t1 timestamptz, t2 timestamptz)
+returns table (sp_id bigint, latin_name_before text, latin_name_after text, common_name_before text, common_name_after text)
+language sql stable as $$
+select b.sp_id, b.latin_name, a.latin_name, b.common_name, a.common_name
+from maritime.psp_species($1) b
+join maritime.psp_species($2) a on a.sp_id = b.sp_id
+where (b.latin_name, b.common_name) is distinct from (a.latin_name, a.common_name)
+$$;
+
+create view maritime.ltr_trip as
+select a.tr_id,
+       t0.value as departed_at,
+       k1.value as gear,
+       t2.value as returned_at,
+       t3.hb_id as landing_harbour_id,
+       t4.vs_id as vessel_id
+from maritime.tr_trip a
+left join maritime.tr_dep_trip_departed_at t0 on t0.tr_id = a.tr_id
+left join maritime.tr_ger_trip_gear t1 on t1.tr_id = a.tr_id
+left join maritime.gty_gear_type k1 on k1.gty_id = t1.gty_id
+left join maritime.tr_ret_trip_returned_at t2 on t2.tr_id = a.tr_id
+left join maritime.tr_landed_at_hb t3 on t3.tr_id = a.tr_id
+left join maritime.tr_was_made_by_vs t4 on t4.tr_id = a.tr_id;
+
+create function maritime.ptr_trip(ts timestamptz)
+returns table (tr_id bigint, departed_at timestamptz, gear text, returned_at timestamptz, landing_harbour_id bigint, vessel_id bigint)
+language sql stable as $$
+select a.tr_id,
+       t0.value as departed_at,
+       k1.value as gear,
+       t2.value as returned_at,
+       t3.hb_id as landing_harbour_id,
+       t4.vs_id as vessel_id
+from maritime.tr_trip a
+left join maritime.tr_dep_trip_departed_at t0 on t0.tr_id = a.tr_id
+left join maritime.tr_ger_trip_gear t1 on t1.tr_id = a.tr_id
+left join maritime.gty_gear_type k1 on k1.gty_id = t1.gty_id
+left join maritime.tr_ret_trip_returned_at t2 on t2.tr_id = a.tr_id
+left join maritime.tr_landed_at_hb t3 on t3.tr_id = a.tr_id
+left join maritime.tr_was_made_by_vs t4 on t4.tr_id = a.tr_id
+$$;
+
+create function maritime.dtr_trip(t1 timestamptz, t2 timestamptz)
+returns table (tr_id bigint, departed_at_before timestamptz, departed_at_after timestamptz, gear_before text, gear_after text, returned_at_before timestamptz, returned_at_after timestamptz, landing_harbour_id_before bigint, landing_harbour_id_after bigint, vessel_id_before bigint, vessel_id_after bigint)
+language sql stable as $$
+select b.tr_id, b.departed_at, a.departed_at, b.gear, a.gear, b.returned_at, a.returned_at, b.landing_harbour_id, a.landing_harbour_id, b.vessel_id, a.vessel_id
+from maritime.ptr_trip($1) b
+join maritime.ptr_trip($2) a on a.tr_id = b.tr_id
+where (b.departed_at, b.gear, b.returned_at, b.landing_harbour_id, b.vessel_id) is distinct from (a.departed_at, a.gear, a.returned_at, a.landing_harbour_id, a.vessel_id)
+$$;
+
+create view maritime.lvs_vessel as
+select a.vs_id,
+       t0.value as year_built,
+       t1.value as flag,
+       t2.value as imo_number,
+       t3.value as length_m,
+       t4.value as name,
+       k5.value as vessel_type,
+       t6.hb_id as home_port_id
+from maritime.vs_vessel a
+left join maritime.vs_blt_vessel_year_built t0 on t0.vs_id = a.vs_id
+left join maritime.vs_flg_vessel_flag t1 on t1.vs_id = a.vs_id and upper_inf(t1.valid_during)
+left join maritime.vs_imo_vessel_imo_number t2 on t2.vs_id = a.vs_id
+left join maritime.vs_len_vessel_length_m t3 on t3.vs_id = a.vs_id and upper_inf(t3.valid_during)
+left join maritime.vs_nam_vessel_name t4 on t4.vs_id = a.vs_id and upper_inf(t4.valid_during)
+left join maritime.vs_typ_vessel_vessel_type t5 on t5.vs_id = a.vs_id and upper_inf(t5.valid_during)
+left join maritime.vty_vessel_type k5 on k5.vty_id = t5.vty_id
+left join maritime.vs_is_home_port_of_hb t6 on t6.vs_id = a.vs_id and upper_inf(t6.valid_during);
+
+create function maritime.pvs_vessel(ts timestamptz)
+returns table (vs_id bigint, year_built smallint, flag text, imo_number text, length_m numeric, name text, vessel_type text, home_port_id bigint)
+language sql stable as $$
+select a.vs_id,
+       t0.value as year_built,
+       t1.value as flag,
+       t2.value as imo_number,
+       t3.value as length_m,
+       t4.value as name,
+       k5.value as vessel_type,
+       t6.hb_id as home_port_id
+from maritime.vs_vessel a
+left join maritime.vs_blt_vessel_year_built t0 on t0.vs_id = a.vs_id
+left join maritime.vs_flg_vessel_flag t1 on t1.vs_id = a.vs_id and t1.valid_during @> $1
+left join maritime.vs_imo_vessel_imo_number t2 on t2.vs_id = a.vs_id
+left join maritime.vs_len_vessel_length_m t3 on t3.vs_id = a.vs_id and t3.valid_during @> $1
+left join maritime.vs_nam_vessel_name t4 on t4.vs_id = a.vs_id and t4.valid_during @> $1
+left join maritime.vs_typ_vessel_vessel_type t5 on t5.vs_id = a.vs_id and t5.valid_during @> $1
+left join maritime.vty_vessel_type k5 on k5.vty_id = t5.vty_id
+left join maritime.vs_is_home_port_of_hb t6 on t6.vs_id = a.vs_id and t6.valid_during @> $1
+$$;
+
+create function maritime.dvs_vessel(t1 timestamptz, t2 timestamptz)
+returns table (vs_id bigint, year_built_before smallint, year_built_after smallint, flag_before text, flag_after text, imo_number_before text, imo_number_after text, length_m_before numeric, length_m_after numeric, name_before text, name_after text, vessel_type_before text, vessel_type_after text, home_port_id_before bigint, home_port_id_after bigint)
+language sql stable as $$
+select b.vs_id, b.year_built, a.year_built, b.flag, a.flag, b.imo_number, a.imo_number, b.length_m, a.length_m, b.name, a.name, b.vessel_type, a.vessel_type, b.home_port_id, a.home_port_id
+from maritime.pvs_vessel($1) b
+join maritime.pvs_vessel($2) a on a.vs_id = b.vs_id
+where (b.year_built, b.flag, b.imo_number, b.length_m, b.name, b.vessel_type, b.home_port_id) is distinct from (a.year_built, a.flag, a.imo_number, a.length_m, a.name, a.vessel_type, a.home_port_id)
+$$;

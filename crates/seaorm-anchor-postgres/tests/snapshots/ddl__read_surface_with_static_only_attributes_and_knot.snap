@@ -1,0 +1,47 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "reads_of(&maritime(), \"tr_trip\")"
+---
+create schema if not exists maritime;
+
+create view maritime.ltr_trip as
+select a.tr_id,
+       t0.value as departed_at,
+       k1.value as gear,
+       t2.value as returned_at,
+       t3.hb_id as landing_harbour_id,
+       t4.vs_id as vessel_id
+from maritime.tr_trip a
+left join maritime.tr_dep_trip_departed_at t0 on t0.tr_id = a.tr_id
+left join maritime.tr_ger_trip_gear t1 on t1.tr_id = a.tr_id
+left join maritime.gty_gear_type k1 on k1.gty_id = t1.gty_id
+left join maritime.tr_ret_trip_returned_at t2 on t2.tr_id = a.tr_id
+left join maritime.tr_landed_at_hb t3 on t3.tr_id = a.tr_id
+left join maritime.tr_was_made_by_vs t4 on t4.tr_id = a.tr_id;
+
+create function maritime.ptr_trip(ts timestamptz)
+returns table (tr_id bigint, departed_at timestamptz, gear text, returned_at timestamptz, landing_harbour_id bigint, vessel_id bigint)
+language sql stable as $$
+select a.tr_id,
+       t0.value as departed_at,
+       k1.value as gear,
+       t2.value as returned_at,
+       t3.hb_id as landing_harbour_id,
+       t4.vs_id as vessel_id
+from maritime.tr_trip a
+left join maritime.tr_dep_trip_departed_at t0 on t0.tr_id = a.tr_id
+left join maritime.tr_ger_trip_gear t1 on t1.tr_id = a.tr_id
+left join maritime.gty_gear_type k1 on k1.gty_id = t1.gty_id
+left join maritime.tr_ret_trip_returned_at t2 on t2.tr_id = a.tr_id
+left join maritime.tr_landed_at_hb t3 on t3.tr_id = a.tr_id
+left join maritime.tr_was_made_by_vs t4 on t4.tr_id = a.tr_id
+$$;
+
+create function maritime.dtr_trip(t1 timestamptz, t2 timestamptz)
+returns table (tr_id bigint, departed_at_before timestamptz, departed_at_after timestamptz, gear_before text, gear_after text, returned_at_before timestamptz, returned_at_after timestamptz, landing_harbour_id_before bigint, landing_harbour_id_after bigint, vessel_id_before bigint, vessel_id_after bigint)
+language sql stable as $$
+select b.tr_id, b.departed_at, a.departed_at, b.gear, a.gear, b.returned_at, a.returned_at, b.landing_harbour_id, a.landing_harbour_id, b.vessel_id, a.vessel_id
+from maritime.ptr_trip($1) b
+join maritime.ptr_trip($2) a on a.tr_id = b.tr_id
+where (b.departed_at, b.gear, b.returned_at, b.landing_harbour_id, b.vessel_id) is distinct from (a.departed_at, a.gear, a.returned_at, a.landing_harbour_id, a.vessel_id)
+$$;

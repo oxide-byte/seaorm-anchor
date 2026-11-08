@@ -107,6 +107,73 @@ pub struct Table {
     pub seed_rows: Vec<Vec<String>>,
 }
 
+/// Where a read-surface column comes from: one attribute or tie table joined to the anchor.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReadSource {
+    /// Attribute or tie table.
+    pub table: String,
+    /// Column of `table` that joins to the anchor key.
+    pub key_column: String,
+    /// Column of `table` that holds the value (or the key of the other tie role).
+    pub value_column: String,
+    /// Whether `table` has `valid_during`.
+    pub historized: bool,
+    /// For a knotted attribute: the knot lookup that turns the key into a value.
+    pub knot: Option<KnotLookup>,
+}
+
+/// Resolve a knot key to its value.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KnotLookup {
+    /// Knot table.
+    pub table: String,
+    /// Key column of the knot table.
+    pub key_column: String,
+    /// Value column of the knot table.
+    pub value_column: String,
+}
+
+/// One column of an anchor's read surface.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReadColumn {
+    /// Column name in the view and functions.
+    pub name: String,
+    /// Postgres type of the column.
+    pub ty: String,
+    /// Where the value comes from.
+    pub source: ReadSource,
+    /// The type has no equality operator (a custom type such as `point`), so the difference
+    /// function compares the text form.
+    pub compare_as_text: bool,
+}
+
+/// The read surface of one anchor: latest view, point-in-time and difference functions.
+///
+/// One row per anchor row, a column per attribute and per to-one tie navigation, `NULL`
+/// where no value exists. "Latest" is the open row (`upper_inf(valid_during)`), a
+/// point in time is the row whose range contains it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ReadSurface {
+    /// Anchor table.
+    pub anchor_table: String,
+    /// Anchor key column.
+    pub key_column: String,
+    /// SQL type of the key.
+    pub key_type: String,
+    /// Name of the latest view.
+    pub view: String,
+    /// Name of the point-in-time function.
+    pub pit_function: String,
+    /// Name of the difference function.
+    pub diff_function: String,
+    /// Valid-time column in historized tables.
+    pub valid_time_column: String,
+    /// Columns after the key, attributes first, then navigations.
+    pub columns: Vec<ReadColumn>,
+    /// The difference function's `(before, after)` column names, one pair per entry of `columns`.
+    pub diff_columns: Vec<(String, String)>,
+}
+
 /// A complete physical plan for one model, in creation order.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Plan {
@@ -116,6 +183,8 @@ pub struct Plan {
     pub extensions: Vec<String>,
     /// Tables in dependency order: knots, anchors with their attributes, ties.
     pub tables: Vec<Table>,
+    /// One read surface per anchor, ordered by anchor mnemonic. Created after all tables.
+    pub reads: Vec<ReadSurface>,
 }
 
 /// A name used twice in the plan.
@@ -145,6 +214,7 @@ impl Plan {
     pub fn check_names(&self) -> Vec<NameClash> {
         let mut clashes = Vec::new();
         let mut seen: HashMap<String, String> = HashMap::new();
+        let mut functions: HashMap<&str, String> = HashMap::new();
         let mut add = |name: &str, user: String, clashes: &mut Vec<NameClash>| {
             if let Some(first) = seen.insert(name.to_owned(), user.clone()) {
                 clashes.push(NameClash {
@@ -155,6 +225,32 @@ impl Plan {
                 });
             }
         };
+        for r in &self.reads {
+            add(&r.view, format!("view of {}", r.anchor_table), &mut clashes);
+            let mut columns: HashSet<&str> = HashSet::new();
+            columns.insert(&r.key_column);
+            for c in &r.columns {
+                if !columns.insert(&c.name) {
+                    clashes.push(NameClash {
+                        what: format!("column of view {}", r.view),
+                        name: c.name.clone(),
+                        first: r.anchor_table.clone(),
+                        second: r.anchor_table.clone(),
+                    });
+                }
+            }
+            for f in [&r.pit_function, &r.diff_function] {
+                if let Some(first) = functions.insert(f, format!("function of {}", r.anchor_table))
+                {
+                    clashes.push(NameClash {
+                        what: "function".into(),
+                        name: f.clone(),
+                        first,
+                        second: format!("function of {}", r.anchor_table),
+                    });
+                }
+            }
+        }
         for t in &self.tables {
             add(&t.name, format!("table {}", t.name), &mut clashes);
             add(

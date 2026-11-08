@@ -1,0 +1,55 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: "reads_of(&maritime(), \"vs_vessel\")"
+---
+create schema if not exists maritime;
+
+create view maritime.lvs_vessel as
+select a.vs_id,
+       t0.value as year_built,
+       t1.value as flag,
+       t2.value as imo_number,
+       t3.value as length_m,
+       t4.value as name,
+       k5.value as vessel_type,
+       t6.hb_id as home_port_id
+from maritime.vs_vessel a
+left join maritime.vs_blt_vessel_year_built t0 on t0.vs_id = a.vs_id
+left join maritime.vs_flg_vessel_flag t1 on t1.vs_id = a.vs_id and upper_inf(t1.valid_during)
+left join maritime.vs_imo_vessel_imo_number t2 on t2.vs_id = a.vs_id
+left join maritime.vs_len_vessel_length_m t3 on t3.vs_id = a.vs_id and upper_inf(t3.valid_during)
+left join maritime.vs_nam_vessel_name t4 on t4.vs_id = a.vs_id and upper_inf(t4.valid_during)
+left join maritime.vs_typ_vessel_vessel_type t5 on t5.vs_id = a.vs_id and upper_inf(t5.valid_during)
+left join maritime.vty_vessel_type k5 on k5.vty_id = t5.vty_id
+left join maritime.vs_is_home_port_of_hb t6 on t6.vs_id = a.vs_id and upper_inf(t6.valid_during);
+
+create function maritime.pvs_vessel(ts timestamptz)
+returns table (vs_id bigint, year_built smallint, flag text, imo_number text, length_m numeric, name text, vessel_type text, home_port_id bigint)
+language sql stable as $$
+select a.vs_id,
+       t0.value as year_built,
+       t1.value as flag,
+       t2.value as imo_number,
+       t3.value as length_m,
+       t4.value as name,
+       k5.value as vessel_type,
+       t6.hb_id as home_port_id
+from maritime.vs_vessel a
+left join maritime.vs_blt_vessel_year_built t0 on t0.vs_id = a.vs_id
+left join maritime.vs_flg_vessel_flag t1 on t1.vs_id = a.vs_id and t1.valid_during @> $1
+left join maritime.vs_imo_vessel_imo_number t2 on t2.vs_id = a.vs_id
+left join maritime.vs_len_vessel_length_m t3 on t3.vs_id = a.vs_id and t3.valid_during @> $1
+left join maritime.vs_nam_vessel_name t4 on t4.vs_id = a.vs_id and t4.valid_during @> $1
+left join maritime.vs_typ_vessel_vessel_type t5 on t5.vs_id = a.vs_id and t5.valid_during @> $1
+left join maritime.vty_vessel_type k5 on k5.vty_id = t5.vty_id
+left join maritime.vs_is_home_port_of_hb t6 on t6.vs_id = a.vs_id and t6.valid_during @> $1
+$$;
+
+create function maritime.dvs_vessel(t1 timestamptz, t2 timestamptz)
+returns table (vs_id bigint, year_built_before smallint, year_built_after smallint, flag_before text, flag_after text, imo_number_before text, imo_number_after text, length_m_before numeric, length_m_after numeric, name_before text, name_after text, vessel_type_before text, vessel_type_after text, home_port_id_before bigint, home_port_id_after bigint)
+language sql stable as $$
+select b.vs_id, b.year_built, a.year_built, b.flag, a.flag, b.imo_number, a.imo_number, b.length_m, a.length_m, b.name, a.name, b.vessel_type, a.vessel_type, b.home_port_id, a.home_port_id
+from maritime.pvs_vessel($1) b
+join maritime.pvs_vessel($2) a on a.vs_id = b.vs_id
+where (b.year_built, b.flag, b.imo_number, b.length_m, b.name, b.vessel_type, b.home_port_id) is distinct from (a.year_built, a.flag, a.imo_number, a.length_m, a.name, a.vessel_type, a.home_port_id)
+$$;

@@ -43,3 +43,26 @@ Anchor keys are `bigint`, knot keys `smallint`, valid time `tstzrange`.
 Scalar attribute values get a B-tree index, partial on open rows when the attribute is historized.
 `jsonb`, `bytea` and custom types are not indexed. Ties get an index on every role column that the
 primary key does not lead with. Range predicates use the GiST index behind the temporal primary key.
+
+## Read surface
+
+Every anchor gets a view and two functions ([ADR 0010](../design/adr/0010-read-surface.md)):
+
+| Object | Example | Returns |
+|---|---|---|
+| Latest view | `lvs_vessel` | One row per vessel from the open rows |
+| Point in time | `pvs_vessel(ts)` | The same columns as of `ts` (ranges are `[from, to)`) |
+| Difference | `dvs_vessel(t1, t2)` | Vessels that changed, with `{column}_before` and `{column}_after` |
+
+Columns are the key, then each attribute by its snake_case descriptor (knotted attributes show the knot
+value), then to-one tie navigations as `{navigation}_id` (`home_port_id`). Anything not recorded is `NULL`,
+and every anchor appears. The functions are `stable` SQL functions with schema-qualified bodies.
+
+```sql
+select name, vessel_type, home_port_id from maritime.lvs_vessel where vs_id = 1;
+select * from maritime.pvs_vessel('1975-06-01') where vs_id = 1;
+select vs_id, name_before, name_after from maritime.dvs_vessel('1970-01-01', '1980-01-01');
+```
+
+The views join every attribute table. The runtime layer rewrites queries to join only the tables it
+needs, so the view is meant for SQL clients and as a fallback.
