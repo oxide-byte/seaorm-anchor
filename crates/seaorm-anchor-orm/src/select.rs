@@ -12,6 +12,8 @@ use seaorm_anchor_model::DataType;
 use seaorm_anchor_postgres::{ReadColumn, ReadType};
 use std::collections::BTreeSet;
 
+const OWNER_ALIAS: &str = "__owner";
+
 /// A read of one entity: which fields, which instances, in which order.
 ///
 /// Only the attribute tables behind the selected, filtered and ordered fields are joined.
@@ -24,6 +26,33 @@ pub struct Select<'c> {
     order: Vec<(String, Order)>,
     limit: Option<u64>,
     offset: Option<u64>,
+    related: Option<RelatedScope>,
+    linked: Linked,
+}
+
+/// Which instances own the ties a related query follows.
+#[derive(Clone, Debug)]
+pub(crate) enum Owners {
+    One(i64),
+    Many(Vec<i64>),
+}
+
+/// Restricts a query to instances linked, through one tie, to given owners.
+#[derive(Clone, Debug)]
+pub(crate) struct RelatedScope {
+    pub table: String,
+    pub owner_column: String,
+    pub partner_column: String,
+    pub historized: bool,
+    pub valid_column: String,
+    pub owners: Owners,
+}
+
+/// Which links of a historized tie a related query follows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Linked {
+    Latest,
+    At(crate::history::Instant),
 }
 
 /// The type a field has, for checking values.
@@ -42,7 +71,29 @@ impl<'c> Select<'c> {
             order: Vec::new(),
             limit: None,
             offset: None,
+            related: None,
+            linked: Linked::Latest,
         }
+    }
+
+    /// Follow the same links as `other` (current, or as of its `linked_at`).
+    pub(crate) fn linked_like(mut self, other: &Select<'_>) -> Self {
+        self.linked = other.linked;
+        self
+    }
+
+    pub(crate) fn related(mut self, scope: RelatedScope) -> Self {
+        self.related = Some(scope);
+        self
+    }
+
+    /// For a related query: follow the links that held at this instant instead of the
+    /// current ones. Only the tie is read as of then, the partners' own fields are current.
+    /// A static tie has no history, so it ignores this.
+    #[must_use]
+    pub fn linked_at(mut self, at: crate::history::Instant) -> Self {
+        self.linked = Linked::At(crate::history::to_micros(at));
+        self
     }
 
     /// Select only these fields (the default is all of them).
@@ -220,6 +271,44 @@ impl<'c> Select<'c> {
             }
         }
 
+        if let Some(scope) = &self.related {
+            let rt = |c: &str| (Alias::new("rt"), Alias::new(c));
+            let link_time = scope.historized.then(|| match self.linked {
+                Linked::Latest => Expr::cust(format!("upper_inf(rt.\"{}\")", scope.valid_column)),
+                Linked::At(t) => Expr::cust_with_expr(
+                    format!("rt.\"{}\" @> $1", scope.valid_column),
+                    Expr::val(t),
+                ),
+            });
+            let tie_table = (Alias::new(schema), Alias::new(&scope.table));
+            let key = Expr::col((Alias::new("a"), Alias::new(&surface.key_column)));
+            match &scope.owners {
+                Owners::One(id) => {
+                    let mut sub = Query::select();
+                    sub.column(rt(&scope.partner_column))
+                        .from_as(tie_table, Alias::new("rt"))
+                        .and_where(Expr::col(rt(&scope.owner_column)).eq(*id));
+                    if let Some(t) = link_time {
+                        sub.and_where(t);
+                    }
+                    q.and_where(key.in_subquery(sub));
+                }
+                Owners::Many(ids) => {
+                    let mut on = Cond::all()
+                        .add(
+                            Expr::col(rt(&scope.partner_column))
+                                .equals((Alias::new("a"), Alias::new(&surface.key_column))),
+                        )
+                        .add(Expr::col(rt(&scope.owner_column)).is_in(ids.clone()));
+                    if let Some(t) = link_time {
+                        on = on.add(t);
+                    }
+                    q.join_as(JoinType::InnerJoin, tie_table, Alias::new("rt"), on);
+                    q.expr_as(Expr::col(rt(&scope.owner_column)), Alias::new(OWNER_ALIAS));
+                }
+            }
+        }
+
         q.expr_as(self.expr(&idx_of, Kind::Key), Alias::new(ID_FIELD));
         for c in &selected {
             q.expr_as(self.expr(&idx_of, Kind::Column(c)), Alias::new(&c.name));
@@ -358,6 +447,24 @@ impl<'c> Select<'c> {
             .await
             .map_err(|e| self.db_error(e))?;
         rows.iter().map(|r| self.decode(r, &selected)).collect()
+    }
+
+    /// Run a related query that follows several owners, and return each row with its owner.
+    pub(crate) async fn all_through(
+        &self,
+        db: &impl ConnectionTrait,
+    ) -> Result<Vec<(i64, Row)>, ReadError> {
+        let (q, selected) = self.build()?;
+        let rows = db
+            .query_all_raw(self.statement(&q))
+            .await
+            .map_err(|e| self.db_error(e))?;
+        rows.iter()
+            .map(|r| {
+                let owner: i64 = r.try_get("", OWNER_ALIAS).map_err(|e| self.db_error(e))?;
+                Ok((owner, self.decode(r, &selected)?))
+            })
+            .collect()
     }
 
     /// Run the query and return the first row, if any.

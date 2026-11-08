@@ -22,6 +22,6 @@ mod types;
 pub use build::{PlanError, plan};
 pub use plan::{
     Check, Column, ForeignKey, Index, KnotLookup, NameClash, Plan, PrimaryKey, ReadColumn,
-    ReadSource, ReadSurface, ReadType, Table, TableKind, Unique,
+    ReadSource, ReadSurface, ReadType, Table, TableKind, TieRoleSurface, TieSurface, Unique,
 };
 pub use types::{ANCHOR_KEY_TYPE, KNOT_KEY_TYPE, VALID_TIME_TYPE, is_indexable, pg_type};

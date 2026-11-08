@@ -56,3 +56,9 @@ Writes validate against the model, lock the instance's anchor row, and apply the
 `history::plan_set`, a pure function that returns the table operations. Because it is pure, property tests
 check the rules against thousands of write sequences, and a database test checks that the real tables end
 up as the rules predict. See [Writing and history](../guide/writes.md).
+
+## Ties
+
+A `Tie` handle links and lists any tie by role name. A `Navigation` (the `navigates` option of a role) turns a
+binary tie into `find_related`, `link`, `unlink` and eager loading. A related query is an ordinary `Select` over
+the partner entity restricted by a subquery on the tie. See [Ties and relations](../guide/ties.md).

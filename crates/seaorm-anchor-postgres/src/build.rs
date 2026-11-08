@@ -63,6 +63,8 @@ pub fn plan(model: &AnchorModel, strategy: impl NamingStrategy) -> Result<Plan, 
     ties.sort_by(|a, b| a.name.cmp(&b.name));
     tables.extend(ties);
 
+    let mut tie_surfaces: Vec<TieSurface> = model.ties.iter().map(|t| b.tie_surface(t)).collect();
+    tie_surfaces.sort_by(|a, b| a.table.cmp(&b.table));
     let reads = sorted_anchors.iter().map(|a| b.read_surface(a)).collect();
     let temporal = tables
         .iter()
@@ -76,6 +78,7 @@ pub fn plan(model: &AnchorModel, strategy: impl NamingStrategy) -> Result<Plan, 
         },
         tables,
         reads,
+        ties: tie_surfaces,
     };
     plan.check_names()
         .into_iter()
@@ -260,6 +263,40 @@ impl<S: NamingStrategy> Builder<'_, S> {
             seed_rows: vec![],
             name,
         })
+    }
+
+    fn tie_surface(&self, tie: &Tie) -> TieSurface {
+        TieSurface {
+            tie: tie.descriptor.clone(),
+            table: self.namer.tie_table(tie),
+            historized: tie.historized,
+            valid_time_column: self.namer.valid_time_column(),
+            roles: tie
+                .roles
+                .iter()
+                .enumerate()
+                .map(|(i, r)| {
+                    let target = match &r.target {
+                        RoleTarget::Anchor(m) => {
+                            self.model.anchor(m).map(|a| a.descriptor.snake_case())
+                        }
+                        RoleTarget::Knot(m) => {
+                            self.model.knot(m).map(|k| k.descriptor.snake_case())
+                        }
+                    };
+                    TieRoleSurface {
+                        name: r.name.as_ref().map_or_else(
+                            || target.expect("validated model"),
+                            seaorm_anchor_model::Descriptor::snake_case,
+                        ),
+                        column: self.namer.role_column(tie, i),
+                        target: r.target.clone(),
+                        identifier: r.identifier,
+                        navigates: r.navigates.clone(),
+                    }
+                })
+                .collect(),
+        }
     }
 
     /// Latest view and functions of an anchor: attributes by mnemonic, then to-one ties.

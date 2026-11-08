@@ -11,9 +11,9 @@ The project is experimental. Nothing here is a promise, and any step can change 
 | 7 | Integration test harness | done |
 | 8 | Views and functions: latest, point-in-time, difference | done |
 | 9 | Runtime read path | done |
-| 10 | Runtime write path and historization | done, awaiting review |
-| 11 | Ties | planned |
-| 12 | Derive macros | planned |
+| 10 | Runtime write path and historization | done |
+| 11 | Ties | done |
+| 12 | Derive macros | in progress |
 | 13 | Temporal query API | planned |
 | 14 | Migrations and schema evolution | planned |
 | 15 | CLI (optional) | planned |

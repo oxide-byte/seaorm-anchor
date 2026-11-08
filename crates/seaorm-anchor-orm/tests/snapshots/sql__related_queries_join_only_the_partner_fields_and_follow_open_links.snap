@@ -1,0 +1,5 @@
+---
+source: crates/seaorm-anchor-orm/tests/sql.rs
+expression: q.sql().unwrap()
+---
+SELECT "a"."hb_id" AS "id", "t2"."value" AS "name" FROM "maritime"."hb_harbour" AS "a" LEFT JOIN "maritime"."hb_nam_harbour_name" AS "t2" ON "t2"."hb_id" = "a"."hb_id" AND (upper_inf(t2.valid_during)) WHERE "a"."hb_id" IN (SELECT "rt"."hb_id" FROM "maritime"."vs_is_home_port_of_hb" AS "rt" WHERE "rt"."vs_id" = 7 AND (upper_inf(rt."valid_during"))) ORDER BY "a"."hb_id" ASC

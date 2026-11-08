@@ -192,6 +192,36 @@ pub struct ReadSurface {
     pub diff_columns: Vec<(String, String)>,
 }
 
+/// One role of a tie, as the runtime sees it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TieRoleSurface {
+    /// The role's name: its explicit name, or the snake_case descriptor of its target.
+    pub name: String,
+    /// Column holding the role's key.
+    pub column: String,
+    /// The anchor or knot playing the role.
+    pub target: RoleTarget,
+    /// Identifier roles together make a tie row unique.
+    pub identifier: bool,
+    /// Navigation from the role's anchor to the other partners, if the role declares one.
+    pub navigates: Option<seaorm_anchor_model::Descriptor>,
+}
+
+/// A tie as the runtime sees it: its table and roles in declared order.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TieSurface {
+    /// The tie descriptor as written (`isHomePortOf`).
+    pub tie: seaorm_anchor_model::Descriptor,
+    /// Tie table.
+    pub table: String,
+    /// Whether the tie keeps history.
+    pub historized: bool,
+    /// Valid-time column, present when historized.
+    pub valid_time_column: String,
+    /// Roles in declared order.
+    pub roles: Vec<TieRoleSurface>,
+}
+
 /// A complete physical plan for one model, in creation order.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Plan {
@@ -203,6 +233,8 @@ pub struct Plan {
     pub tables: Vec<Table>,
     /// One read surface per anchor, ordered by anchor mnemonic. Created after all tables.
     pub reads: Vec<ReadSurface>,
+    /// One surface per tie, ordered by table name.
+    pub ties: Vec<TieSurface>,
 }
 
 /// A name used twice in the plan.

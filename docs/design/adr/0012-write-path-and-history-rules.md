@@ -1,6 +1,6 @@
 # ADR 0012: Write path, history rules and deletion
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-08
 - Scope reference: §3.1 items 5, 7 and 9, §6 write semantics, spike report §4 and §5
 

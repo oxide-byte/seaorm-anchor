@@ -281,3 +281,63 @@ fn a_field_called_id_is_reserved() {
     let err = Catalog::new(model, AnchorNaming).unwrap_err();
     assert!(err.to_string().contains("reserved"), "{err}");
 }
+
+#[test]
+fn related_queries_join_only_the_partner_fields_and_follow_open_links() {
+    let c = catalog();
+    let home = c.entity("Vessel").unwrap().navigation("home_port").unwrap();
+    let q = home.find_related(7).select(["name"]);
+    // The tie is a subquery, not a join, so reading one field is still one join.
+    assert_eq!(q.join_count().unwrap(), 1);
+    let sql = q.sql().unwrap();
+    assert!(sql.contains("upper_inf(rt.\"valid_during\")"), "{sql}");
+    assert!(sql.contains("IN (SELECT"), "{sql}");
+    assert!(
+        !sql.contains("vs_nam"),
+        "the owner's attributes are not read: {sql}"
+    );
+    insta::assert_snapshot!(q.sql().unwrap());
+}
+
+#[test]
+fn linked_at_asks_for_the_interval_containing_the_instant() {
+    use chrono::TimeZone;
+    let c = catalog();
+    let home = c.entity("Vessel").unwrap().navigation("home_port").unwrap();
+    let at = chrono::Utc.with_ymd_and_hms(1975, 1, 1, 0, 0, 0).unwrap();
+    let sql = home.find_related(7).linked_at(at).sql().unwrap();
+    assert!(sql.contains("@>") && sql.contains("1975-01-01"), "{sql}");
+    assert!(!sql.contains("upper_inf(rt"), "{sql}");
+    // A static tie has no history to ask about.
+    let trip = c.entity("Trip").unwrap().navigation("vessel").unwrap();
+    let sql = trip.find_related(1).linked_at(at).sql().unwrap();
+    assert!(!sql.contains("rt.\"valid_during"), "{sql}");
+}
+
+#[test]
+fn navigation_metadata() {
+    let c = catalog();
+    let cn: Vec<_> = c
+        .entity("Catch")
+        .unwrap()
+        .navigations()
+        .iter()
+        .map(|n| (n.name(), n.is_to_one(), n.partner().name()))
+        .collect();
+    assert_eq!(cn, [("species", true, "Species"), ("trip", true, "Trip")]);
+    let tn: Vec<_> = c
+        .entity("Trip")
+        .unwrap()
+        .navigations()
+        .iter()
+        .map(|n| (n.name(), n.is_to_one()))
+        .collect();
+    assert_eq!(
+        tn,
+        [
+            ("catches", false),
+            ("landing_harbour", true),
+            ("vessel", true)
+        ]
+    );
+}

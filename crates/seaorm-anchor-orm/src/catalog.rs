@@ -42,6 +42,26 @@ impl Catalog {
         &self.plan
     }
 
+    /// Every tie, ordered by table name.
+    pub fn ties(&self) -> Vec<crate::tie::Tie<'_>> {
+        self.plan
+            .ties
+            .iter()
+            .map(|surface| crate::tie::Tie::new(self, surface))
+            .collect()
+    }
+
+    /// A tie by descriptor (`isHomePortOf`) or its snake_case form (`is_home_port_of`).
+    pub fn tie(&self, name: &str) -> Result<crate::tie::Tie<'_>, ReadError> {
+        self.ties()
+            .into_iter()
+            .find(|t| t.name() == name || t.surface.tie.snake_case() == name)
+            .ok_or_else(|| ReadError::UnknownTie {
+                name: name.to_owned(),
+                known: self.ties().iter().map(|t| t.name().to_owned()).collect(),
+            })
+    }
+
     /// Every entity, in model order.
     pub fn entities(&self) -> Vec<Entity<'_>> {
         self.model
@@ -49,6 +69,14 @@ impl Catalog {
             .iter()
             .filter_map(|a| self.entity_of(a))
             .collect()
+    }
+
+    pub(crate) fn entity_by_mnemonic(
+        &self,
+        m: &seaorm_anchor_model::Mnemonic,
+    ) -> Option<Entity<'_>> {
+        let anchor = self.model.anchor(m)?;
+        self.entity_of(anchor)
     }
 
     fn entity_of<'c>(&'c self, anchor: &'c Anchor) -> Option<Entity<'c>> {
@@ -161,6 +189,29 @@ impl<'c> Entity<'c> {
             .iter()
             .find(|v| v.value == label)
             .map(|v| v.id)
+    }
+
+    /// The anchor mnemonic as a model type.
+    pub(crate) fn anchor_mnemonic(&self) -> &'c seaorm_anchor_model::Mnemonic {
+        &self.anchor.mnemonic
+    }
+
+    /// Navigations from this entity through binary ties, by name.
+    pub fn navigations(&self) -> Vec<crate::navigate::Navigation<'c>> {
+        crate::navigate::Navigation::of(*self)
+    }
+
+    /// A navigation by name (`home_port`, `trips`).
+    pub fn navigation(&self, name: &str) -> Result<crate::navigate::Navigation<'c>, ReadError> {
+        let all = self.navigations();
+        all.iter()
+            .find(|n| n.answers_to(name))
+            .copied()
+            .ok_or_else(|| ReadError::UnknownNavigation {
+                entity: self.name().to_owned(),
+                name: name.to_owned(),
+                known: all.iter().map(|n| n.name().to_owned()).collect(),
+            })
     }
 
     /// Start a write that creates an instance.

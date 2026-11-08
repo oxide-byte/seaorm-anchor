@@ -14,6 +14,9 @@
 //! fields keep a validity interval per value, and [`history`] holds the rules for backdated
 //! writes as pure functions.
 //!
+//! Ties are navigation ([`Navigation`], [`Select::with_related`]) or handled by role name
+//! ([`Tie`], [`Link`], [`Unlink`], [`TieQuery`]).
+//!
 //! ```ignore
 //! let catalog = Catalog::new(model, AnchorNaming)?;
 //! let vessels = catalog
@@ -30,15 +33,19 @@ mod coerce;
 mod error;
 mod filter;
 pub mod history;
+mod navigate;
 mod row;
 mod select;
+mod tie;
 mod value;
 mod write;
 
 pub use catalog::{Catalog, Entity, Field, ID_FIELD};
 pub use error::{CatalogError, ReadError, WriteError};
 pub use filter::{Filter, Op};
+pub use navigate::{Navigation, WithRelated};
 pub use row::{FromRow, KnotEnum, Row};
 pub use select::Select;
+pub use tie::{Link, LinkRow, RoleInfo, Tie, TieQuery, Unlink};
 pub use value::{FromValue, Value};
 pub use write::{Close, Insert, Purge, PurgeReport, Update, WriteReport};

@@ -30,11 +30,11 @@ pub struct PurgeReport {
     pub rows: u64,
 }
 
-fn now() -> Instant {
+pub(crate) fn now() -> Instant {
     to_micros(Utc::now())
 }
 
-fn sqlstate(err: &DbErr) -> Option<String> {
+pub(crate) fn sqlstate(err: &DbErr) -> Option<String> {
     match err {
         DbErr::Exec(RuntimeErr::SqlxError(e)) | DbErr::Query(RuntimeErr::SqlxError(e)) => e
             .as_database_error()
@@ -49,7 +49,7 @@ struct Ctx<'a, 'c, C> {
     db: &'a C,
 }
 
-fn stmt(sql: String, values: sea_orm::sea_query::Values) -> Statement {
+pub(crate) fn stmt(sql: String, values: sea_orm::sea_query::Values) -> Statement {
     Statement::from_sql_and_values(DatabaseBackend::Postgres, sql, values.0)
 }
 
@@ -344,13 +344,13 @@ fn resolve<'c>(
 }
 
 /// Run `f` in a transaction (a savepoint if `db` already is one).
-async fn in_transaction<C, T, F>(entity: &Entity<'_>, db: &C, f: F) -> Result<T, WriteError>
+pub(crate) async fn in_transaction<C, T, F>(name: &str, db: &C, f: F) -> Result<T, WriteError>
 where
     C: ConnectionTrait + TransactionTrait,
     F: AsyncFnOnce(&C::Transaction) -> Result<T, WriteError>,
 {
     let wrap = |source| WriteError::Database {
-        entity: entity.name().to_owned(),
+        entity: name.to_owned(),
         source,
     };
     let tx = db.begin().await.map_err(wrap)?;
@@ -426,7 +426,7 @@ impl<'c> Insert<'c> {
             });
         }
         let at = self.valid_from.unwrap_or_else(now);
-        in_transaction(&self.entity, db, async |tx| {
+        in_transaction(self.entity.name(), db, async |tx| {
             let ctx = Ctx {
                 entity: self.entity,
                 db: tx,
@@ -516,7 +516,7 @@ impl<'c> Update<'c> {
             resolved.push((c, v));
         }
         let at = self.valid_from.unwrap_or_else(now);
-        in_transaction(&self.entity, db, async |tx| {
+        in_transaction(self.entity.name(), db, async |tx| {
             let ctx = Ctx {
                 entity: self.entity,
                 db: tx,
@@ -569,7 +569,7 @@ impl<'c> Close<'c> {
         db: &(impl ConnectionTrait + TransactionTrait),
     ) -> Result<WriteReport, WriteError> {
         let at = self.valid_from.unwrap_or_else(now);
-        in_transaction(&self.entity, db, async |tx| {
+        in_transaction(self.entity.name(), db, async |tx| {
             let ctx = Ctx {
                 entity: self.entity,
                 db: tx,
@@ -616,7 +616,7 @@ impl<'c> Purge<'c> {
         &self,
         db: &(impl ConnectionTrait + TransactionTrait),
     ) -> Result<PurgeReport, WriteError> {
-        in_transaction(&self.entity, db, async |tx| {
+        in_transaction(self.entity.name(), db, async |tx| {
             let ctx = Ctx {
                 entity: self.entity,
                 db: tx,

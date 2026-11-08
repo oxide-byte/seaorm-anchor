@@ -30,6 +30,34 @@ pub enum ReadError {
         /// The entities that exist.
         known: Vec<String>,
     },
+    /// No tie has this name.
+    #[error("unknown tie {name:?}, known ties: {}", known.join(", "))]
+    UnknownTie {
+        /// What was asked for.
+        name: String,
+        /// The ties that exist.
+        known: Vec<String>,
+    },
+    /// The tie has no role with this name.
+    #[error("tie {tie} has no role {role:?}, its roles are: {}", known.join(", "))]
+    UnknownRole {
+        /// The tie.
+        tie: String,
+        /// What was asked for.
+        role: String,
+        /// The roles the tie has.
+        known: Vec<String>,
+    },
+    /// The entity has no navigation with this name.
+    #[error("{entity} has no navigation {name:?}, its navigations are: {}", known.join(", "))]
+    UnknownNavigation {
+        /// The entity.
+        entity: String,
+        /// What was asked for.
+        name: String,
+        /// The navigations the entity has.
+        known: Vec<String>,
+    },
     /// The entity has no such field.
     #[error("{entity} has no field {field:?}, its fields are: {}", known.join(", "))]
     UnknownField {
@@ -186,6 +214,28 @@ pub enum WriteError {
         entity: String,
         /// The field.
         field: String,
+    },
+    /// A link or unlink without a value for every role.
+    #[error("tie {tie} needs a value for each role, missing: {}", roles.join(", "))]
+    MissingRole {
+        /// The tie.
+        tie: String,
+        /// The roles that were not given.
+        roles: Vec<String>,
+    },
+    /// An unlink where the stored partner differs from the one given.
+    #[error("tie {tie}: these are not linked at that time: {detail}")]
+    NotLinked {
+        /// The tie.
+        tie: String,
+        /// What was found instead.
+        detail: String,
+    },
+    /// A static tie is written once, like a static field. It cannot change or be unlinked.
+    #[error("tie {tie} is static: a link cannot change or be removed")]
+    StaticTie {
+        /// The tie.
+        tie: String,
     },
     /// The database failed.
     #[error("writing {entity} failed: {source}")]
