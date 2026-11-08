@@ -37,6 +37,7 @@ mod navigate;
 mod row;
 mod select;
 mod tie;
+mod typed;
 mod value;
 mod write;
 
@@ -47,5 +48,6 @@ pub use navigate::{Navigation, WithRelated};
 pub use row::{FromRow, KnotEnum, Row};
 pub use select::Select;
 pub use tie::{Link, LinkRow, RoleInfo, Tie, TieQuery, Unlink};
+pub use typed::{AnchorId, Column, LogicalEntity, TypedSelect};
 pub use value::{FromValue, Value};
 pub use write::{Close, Insert, Purge, PurgeReport, Update, WriteReport};

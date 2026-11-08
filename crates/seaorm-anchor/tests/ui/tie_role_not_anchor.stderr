@@ -1,0 +1,25 @@
+error[E0277]: `NotAnAnchor` is not an anchor
+ --> tests/ui/tie_role_not_anchor.rs:7:21
+  |
+7 |     #[role(anchor = NotAnAnchor, identifier)]
+  |                     ^^^^^^^^^^^ not an anchor
+  |
+help: the trait `seaorm_anchor::prelude::AnchorDef` is not implemented for `NotAnAnchor`
+ --> tests/ui/tie_role_not_anchor.rs:3:1
+  |
+3 | struct NotAnAnchor;
+  | ^^^^^^^^^^^^^^^^^^
+  = note: derive `Anchor` for a struct with `#[anchor(mnemonic = "...")]`, or implement `AnchorDef`
+
+error[E0277]: `NotAnAnchor` is not an anchor
+ --> tests/ui/tie_role_not_anchor.rs:9:21
+  |
+9 |     #[role(anchor = NotAnAnchor)]
+  |                     ^^^^^^^^^^^ not an anchor
+  |
+help: the trait `seaorm_anchor::prelude::AnchorDef` is not implemented for `NotAnAnchor`
+ --> tests/ui/tie_role_not_anchor.rs:3:1
+  |
+3 | struct NotAnAnchor;
+  | ^^^^^^^^^^^^^^^^^^
+  = note: derive `Anchor` for a struct with `#[anchor(mnemonic = "...")]`, or implement `AnchorDef`

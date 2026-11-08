@@ -1,0 +1,72 @@
+error[E0277]: `NotAKnot` is not a knot
+ --> tests/ui/anchor_unknown_knot.rs:9:37
+  |
+9 |     #[attr(mnemonic = "TYP", knot = NotAKnot, historized)]
+  |                                     ^^^^^^^^ not a knot
+  |
+help: the trait `seaorm_anchor::prelude::KnotDef` is not implemented for `NotAKnot`
+ --> tests/ui/anchor_unknown_knot.rs:3:1
+  |
+3 | enum NotAKnot { A }
+  | ^^^^^^^^^^^^^
+  = note: derive `Knot` for an enum with `#[knot(mnemonic = "...")]`, or implement `KnotDef`
+
+error[E0277]: the trait bound `NotAKnot: KnotEnum` is not satisfied
+  --> tests/ui/anchor_unknown_knot.rs:10:18
+   |
+ 5 | #[derive(Anchor)]
+   |          ------ required by a bound introduced by this call
+...
+10 |     kind: Option<NotAKnot>,
+   |                  ^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `KnotEnum` is not implemented for `NotAKnot`
+  --> tests/ui/anchor_unknown_knot.rs:3:1
+   |
+ 3 | enum NotAKnot { A }
+   | ^^^^^^^^^^^^^
+note: required by a bound in `Row::knot`
+  --> $WORKSPACE/crates/seaorm-anchor-orm/src/row.rs
+   |
+   |     pub fn knot<T: KnotEnum>(&self, field: &str) -> Result<Option<T>, ReadError> {
+   |                    ^^^^^^^^ required by this bound in `Row::knot`
+
+error[E0277]: the trait bound `NotAKnot: Clone` is not satisfied
+ --> tests/ui/anchor_unknown_knot.rs:5:10
+  |
+5 | #[derive(Anchor)]
+  |          ^^^^^^ the trait `Clone` is not implemented for `NotAKnot`
+  |
+  = note: required for `Option<NotAKnot>` to implement `Clone`
+  = note: this error originates in the derive macro `Anchor` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider annotating `NotAKnot` with `#[derive(Clone)]`
+  |
+3 + #[derive(Clone)]
+4 | enum NotAKnot { A }
+  |
+
+error[E0277]: the trait bound `Value: From<NotAKnot>` is not satisfied
+ --> tests/ui/anchor_unknown_knot.rs:5:10
+  |
+5 | #[derive(Anchor)]
+  |          ^^^^^^ the trait `From<NotAKnot>` is not implemented for `Value`
+  |
+  = help: `Value` implements trait `From<T>`:
+            From<&str>
+            From<Option<T>>
+            From<String>
+            From<Vec<u8>>
+            From<bool>
+            From<chrono::datetime::DateTime<chrono::offset::utc::Utc>>
+            From<chrono::naive::date::NaiveDate>
+            From<f32>
+            From<f64>
+            From<i16>
+            From<i32>
+            From<i64>
+            From<rust_decimal::decimal::Decimal>
+            From<serde_json::value::Value>
+            From<uuid::Uuid>
+  = note: required for `NotAKnot` to implement `Into<Value>`
+  = note: required for `Value` to implement `From<Option<NotAKnot>>`
+  = note: this error originates in the derive macro `Anchor` (in Nightly builds, run with -Z macro-backtrace for more info)

@@ -1,0 +1,5 @@
+error: a knot needs a mnemonic: add `#[knot(mnemonic = "VTY")]`
+ --> tests/ui/knot_no_mnemonic.rs:4:6
+  |
+4 | enum Kind { A }
+  |      ^^^^

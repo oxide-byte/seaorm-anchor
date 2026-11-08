@@ -1,0 +1,5 @@
+error: invalid mnemonic "X": a mnemonic must be 2 to 5 characters, found 1
+ --> tests/ui/knot_bad_mnemonic.rs:4:19
+  |
+4 | #[knot(mnemonic = "X")]
+  |                   ^^^

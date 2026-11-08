@@ -1,0 +1,5 @@
+error: unknown option, expected `mnemonic`, `historized`, `static`, `knot`, `datatype` or `descriptor`
+ --> tests/ui/anchor_typo_option.rs:7:30
+  |
+7 |     #[attr(mnemonic = "NAM", histroized)]
+  |                              ^^^^^^^^^^

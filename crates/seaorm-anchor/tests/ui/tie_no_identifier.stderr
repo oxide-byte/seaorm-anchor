@@ -1,0 +1,5 @@
+error: a tie needs at least one `identifier` role, the side that makes a link unique
+ --> tests/ui/tie_no_identifier.rs:4:8
+  |
+4 | struct Link {
+  |        ^^^^

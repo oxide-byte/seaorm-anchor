@@ -1,0 +1,5 @@
+error: cannot tell the database type of this field, add `datatype = "..."` (text, bool, smallint, int, bigint, decimal, float, double, date, timestamp, uuid, json, bytes or custom(<type>)) or `knot = <Knot>`
+  --> tests/ui/anchor_unknown_type.rs:10:13
+   |
+10 |     length: Meters,
+   |             ^^^^^^

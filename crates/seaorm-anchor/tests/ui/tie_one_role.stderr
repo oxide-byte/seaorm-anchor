@@ -1,0 +1,5 @@
+error: a tie needs at least two roles
+ --> tests/ui/tie_one_role.rs:8:8
+  |
+8 | struct Link {
+  |        ^^^^

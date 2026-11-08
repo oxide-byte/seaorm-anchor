@@ -1,0 +1,5 @@
+error: add `#[attr(mnemonic = "...", historized)]` or `#[attr(mnemonic = "...", static)]` to `name`, or remove the field
+ --> tests/ui/anchor_unannotated_field.rs:7:5
+  |
+7 |     name: String,
+  |     ^^^^^^^^^^^^

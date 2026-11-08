@@ -108,6 +108,14 @@ pub enum ReadError {
         /// The field.
         field: String,
     },
+    /// A struct field that is not an `Option` has no stored value.
+    #[error("{entity}.{field} has no value, but the Rust field is not an Option")]
+    MissingValue {
+        /// The entity.
+        entity: String,
+        /// The field.
+        field: String,
+    },
     /// A row value was read that the query did not select.
     #[error("{entity}.{field} was not selected")]
     NotSelected {

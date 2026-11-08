@@ -1,0 +1,5 @@
+error: the mnemonic NAM is already used by `name`
+ --> tests/ui/anchor_duplicate_attribute_mnemonic.rs:9:23
+  |
+9 |     #[attr(mnemonic = "nam", static)]
+  |                       ^^^^^

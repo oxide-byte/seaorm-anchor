@@ -19,6 +19,7 @@
 mod anchor;
 mod attribute;
 mod datatype;
+mod defs;
 mod ident;
 mod knot;
 mod model;
@@ -33,6 +34,7 @@ pub mod fixtures;
 pub use anchor::{Anchor, AnchorBuilder};
 pub use attribute::{Attribute, AttributeBuilder, AttributeKind, AttributeValue};
 pub use datatype::DataType;
+pub use defs::{AnchorDef, KnotDef, TieDef};
 pub use ident::{Descriptor, IdentError, Mnemonic};
 pub use knot::{Knot, KnotBuilder, KnotValue};
 pub use model::{AnchorModel, ModelBuilder};

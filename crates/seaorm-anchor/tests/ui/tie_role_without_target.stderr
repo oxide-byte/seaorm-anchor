@@ -1,0 +1,5 @@
+error: a role needs `anchor = <Anchor>` or `knot = <Knot>`
+ --> tests/ui/tie_role_without_target.rs:5:5
+  |
+5 |     #[role(identifier)]
+  |     ^^^^^^^^^^^^^^^^^^^

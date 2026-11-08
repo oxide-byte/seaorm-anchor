@@ -1,0 +1,5 @@
+error: unknown datatype "number", expected one of: text, bool, smallint, int, bigint, decimal, decimal(precision,scale), float, double, date, timestamp, uuid, json, bytes, custom(<postgres type>)
+ --> tests/ui/anchor_bad_datatype.rs:7:53
+  |
+7 |     #[attr(mnemonic = "LEN", historized, datatype = "number")]
+  |                                                     ^^^^^^^^

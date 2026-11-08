@@ -1,0 +1,6 @@
+error: the label "Purse seiner" is already used by `PurseSeiner`, set another with `#[knot(label = "...")]`
+ --> tests/ui/knot_duplicate_label.rs:7:5
+  |
+7 | /     #[knot(label = "Purse seiner")]
+8 | |     Other,
+  | |_________^

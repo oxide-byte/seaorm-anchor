@@ -1,0 +1,5 @@
+error: choose `historized` (keeps history) or `static` (never changes)
+ --> tests/ui/anchor_missing_kind.rs:7:5
+  |
+7 |     #[attr(mnemonic = "NAM")]
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^

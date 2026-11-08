@@ -1,0 +1,5 @@
+error: `Anchor` can only be derived for a struct with named fields
+ --> tests/ui/anchor_on_enum.rs:5:6
+  |
+5 | enum Vessel { A }
+  |      ^^^^^^

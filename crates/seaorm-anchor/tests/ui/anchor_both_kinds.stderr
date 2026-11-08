@@ -1,0 +1,5 @@
+error: an attribute is either `historized` or `static`, not both
+ --> tests/ui/anchor_both_kinds.rs:7:5
+  |
+7 |     #[attr(mnemonic = "NAM", historized, static)]
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

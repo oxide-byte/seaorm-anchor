@@ -1,0 +1,5 @@
+error: an anchor needs a mnemonic: add `#[anchor(mnemonic = "VS")]`
+ --> tests/ui/anchor_no_mnemonic.rs:4:8
+  |
+4 | struct Vessel { id: AnchorId }
+  |        ^^^^^^

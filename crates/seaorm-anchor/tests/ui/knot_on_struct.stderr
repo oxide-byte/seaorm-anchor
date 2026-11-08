@@ -1,0 +1,5 @@
+error: `Knot` can only be derived for an enum, one variant per knot value
+ --> tests/ui/knot_on_struct.rs:5:8
+  |
+5 | struct Kind;
+  |        ^^^^
