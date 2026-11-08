@@ -75,10 +75,10 @@ pub fn plan(model: &AnchorModel, strategy: impl NamingStrategy) -> Result<Plan, 
         },
         tables,
     };
-    match plan.check_names().into_iter().next() {
-        Some(clash) => Err(PlanError::Clash(clash)),
-        None => Ok(plan),
-    }
+    plan.check_names()
+        .into_iter()
+        .next()
+        .map_or(Ok(plan), |clash| Err(PlanError::Clash(clash)))
 }
 
 struct Builder<'a, S> {

@@ -103,7 +103,7 @@ fn target_descriptor(model: &AnchorModel, role: &Role) -> String {
 
 /// Table name of a tie from its participants: binary `{a}_{tie}_{b}`, otherwise
 /// `{a}_{b}_..._{tie}`.
-fn tie_name(parts: Vec<String>, tie: &Tie) -> String {
+fn tie_name(parts: &[String], tie: &Tie) -> String {
     let snake = tie.descriptor.snake_case();
     if parts.len() == 2 {
         format!("{}_{snake}_{}", parts[0], parts[1])
@@ -149,7 +149,10 @@ impl NamingStrategy for AnchorNaming {
     }
 
     fn tie_table(&self, _model: &AnchorModel, tie: &Tie) -> String {
-        tie_name(tie.roles.iter().map(target_mnemonic).collect(), tie)
+        tie_name(
+            &tie.roles.iter().map(target_mnemonic).collect::<Vec<_>>(),
+            tie,
+        )
     }
 
     fn anchor_key(&self, a: &Anchor) -> String {
@@ -209,10 +212,10 @@ impl NamingStrategy for ReadableNaming {
 
     fn tie_table(&self, model: &AnchorModel, tie: &Tie) -> String {
         tie_name(
-            tie.roles
+            &tie.roles
                 .iter()
                 .map(|r| target_descriptor(model, r))
-                .collect(),
+                .collect::<Vec<_>>(),
             tie,
         )
     }

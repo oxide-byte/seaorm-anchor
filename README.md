@@ -45,10 +45,13 @@ Requirements: Rust 1.99.1 (pinned in `rust-toolchain.toml`), Docker, [`just`](ht
 ```bash
 just check          # fmt, clippy, tests, book build and test
 just db-up          # Postgres 18.6 via examples/docker-compose.yml
+just test-integration   # tests against the real database (needs db-up)
 just db-down
 PGPORT=55432 just db-up   # if port 5432 is already in use
 just docs-serve     # live-reloading book
 ```
+
+If `cargo` fails while installing the pinned toolchain (a half-installed `1.99.1`), run `rustup toolchain uninstall 1.99.1` and build again. `rust-toolchain.toml` uses the minimal profile, so no docs component is installed.
 
 The connection string is `postgres://anchor:anchor@localhost:${PGPORT:-5432}/maritime`.
 

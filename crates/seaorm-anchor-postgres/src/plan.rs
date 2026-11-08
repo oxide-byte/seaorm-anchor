@@ -1,5 +1,5 @@
 //! The physical plan: tables, columns, constraints and indexes as data, before any SQL text.
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 /// A column.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -168,13 +168,13 @@ impl Plan {
             for i in &t.indexes {
                 add(&i.name, format!("index on {}", t.name), &mut clashes);
             }
-            let mut local: HashMap<&str, ()> = HashMap::new();
+            let mut local: HashSet<&str> = HashSet::new();
             let names = std::iter::once(t.primary_key.name.as_str())
                 .chain(t.uniques.iter().map(|u| u.name.as_str()))
                 .chain(t.foreign_keys.iter().map(|f| f.name.as_str()))
                 .chain(t.checks.iter().map(|c| c.name.as_str()));
             for n in names {
-                if local.insert(n, ()).is_some() {
+                if !local.insert(n) {
                     clashes.push(NameClash {
                         what: format!("constraint on table {}", t.name),
                         name: n.to_owned(),

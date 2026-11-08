@@ -1,0 +1,15 @@
+[package]
+name = "seaorm-anchor-testing"
+description = "Real-database test support for the seaorm-anchor workspace. Not published."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+seaorm-anchor-model.workspace = true
+sea-orm = { version = "~2.0.4", features = ["sqlx-postgres", "runtime-tokio-rustls"] }
+tokio = { version = "1", features = ["rt", "sync"] }
+
+[lints]
+workspace = true

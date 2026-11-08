@@ -2018,7 +2018,18 @@ version = "0.1.0"
 dependencies = [
  "insta",
  "seaorm-anchor-model",
+ "seaorm-anchor-testing",
  "thiserror",
+ "tokio",
+]
+
+[[package]]
+name = "seaorm-anchor-testing"
+version = "0.1.0"
+dependencies = [
+ "sea-orm",
+ "seaorm-anchor-model",
+ "tokio",
 ]
 
 [[package]]

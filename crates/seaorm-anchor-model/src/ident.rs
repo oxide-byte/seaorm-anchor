@@ -67,7 +67,7 @@ impl TryFrom<String> for Mnemonic {
 }
 
 impl From<Mnemonic> for String {
-    fn from(m: Mnemonic) -> String {
+    fn from(m: Mnemonic) -> Self {
         m.0
     }
 }
@@ -125,7 +125,7 @@ impl Descriptor {
             }
             if c.is_ascii_uppercase() && i > 0 {
                 let prev = chars[i - 1];
-                let next_lower = chars.get(i + 1).is_some_and(|n| n.is_ascii_lowercase());
+                let next_lower = chars.get(i + 1).is_some_and(char::is_ascii_lowercase);
                 let boundary = prev.is_ascii_lowercase()
                     || prev.is_ascii_digit()
                     || (prev.is_ascii_uppercase() && next_lower);
@@ -147,7 +147,7 @@ impl TryFrom<String> for Descriptor {
 }
 
 impl From<Descriptor> for String {
-    fn from(d: Descriptor) -> String {
+    fn from(d: Descriptor) -> Self {
         d.0
     }
 }

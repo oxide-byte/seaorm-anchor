@@ -205,7 +205,7 @@ fn check_type(at: &str, ty: &DataType, errs: &mut Vec<ValidationError>) {
     match ty {
         DataType::Decimal { precision, scale } => {
             let reason = match (precision, scale) {
-                (Some(0), _) | (Some(39..), _) => Some("precision must be 1 to 38"),
+                (Some(0 | 39..), _) => Some("precision must be 1 to 38"),
                 (None, Some(_)) => Some("a scale needs a precision"),
                 (Some(p), Some(s)) if s > p => Some("scale cannot exceed precision"),
                 _ => None,

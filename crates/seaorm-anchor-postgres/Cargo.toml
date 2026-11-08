@@ -13,6 +13,8 @@ thiserror.workspace = true
 [dev-dependencies]
 seaorm-anchor-model = { workspace = true, features = ["fixtures"] }
 insta = "1.49.0"
+seaorm-anchor-testing = { path = "../seaorm-anchor-testing" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true
