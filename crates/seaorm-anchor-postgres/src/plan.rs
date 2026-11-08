@@ -154,6 +154,8 @@ pub struct ReadColumn {
     pub ty: String,
     /// What the column holds in model terms.
     pub read_type: ReadType,
+    /// The logical field is not optional: an instance cannot exist without it.
+    pub required: bool,
     /// Where the value comes from.
     pub source: ReadSource,
     /// The type has no equality operator (a custom type such as `point`), so the difference

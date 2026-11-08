@@ -7,7 +7,12 @@
 //!
 //! Missing values are [`Value::Null`] (`None` through the typed getters), knot values are
 //! read as labels and map to Rust enums through [`KnotEnum`], and errors name entities and
-//! fields ([`ReadError`]). Reads return the latest state. Time travel arrives in Step 13.
+//! fields ([`ReadError`], [`WriteError`]). Reads return the latest state, time travel arrives in
+//! Step 13.
+//!
+//! Writes ([`Insert`], [`Update`], [`Close`], [`Purge`]) are one transaction each. Historized
+//! fields keep a validity interval per value, and [`history`] holds the rules for backdated
+//! writes as pure functions.
 //!
 //! ```ignore
 //! let catalog = Catalog::new(model, AnchorNaming)?;
@@ -21,15 +26,19 @@
 //!     .await?;
 //! ```
 mod catalog;
+mod coerce;
 mod error;
 mod filter;
+pub mod history;
 mod row;
 mod select;
 mod value;
+mod write;
 
 pub use catalog::{Catalog, Entity, Field, ID_FIELD};
-pub use error::{CatalogError, ReadError};
+pub use error::{CatalogError, ReadError, WriteError};
 pub use filter::{Filter, Op};
 pub use row::{FromRow, KnotEnum, Row};
 pub use select::Select;
 pub use value::{FromValue, Value};
+pub use write::{Close, Insert, Purge, PurgeReport, Update, WriteReport};

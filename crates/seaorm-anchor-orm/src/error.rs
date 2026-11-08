@@ -117,3 +117,82 @@ pub enum ReadError {
         source: DbErr,
     },
 }
+
+/// Why a write failed. Messages name entities and fields, never tables. A failed write leaves
+/// no change behind: every operation runs in one transaction.
+#[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
+pub enum WriteError {
+    /// A field, value or knot label is not valid for the entity.
+    #[error(transparent)]
+    Field(#[from] ReadError),
+    /// The entity key is generated, it cannot be set.
+    #[error("{entity}.id is generated and cannot be set")]
+    KeyIsGenerated {
+        /// The entity.
+        entity: String,
+    },
+    /// An insert without values for required fields.
+    #[error("{entity} needs a value for: {}", fields.join(", "))]
+    MissingRequired {
+        /// The entity.
+        entity: String,
+        /// The required fields that were not given.
+        fields: Vec<String>,
+    },
+    /// Removing the value of a required field.
+    #[error("{entity}.{field} is required and cannot be cleared")]
+    ClearRequired {
+        /// The entity.
+        entity: String,
+        /// The field.
+        field: String,
+    },
+    /// A static field already has a different value, or its value was cleared. Static values
+    /// are written once.
+    #[error(
+        "{entity}.{field} is static: it already holds {current} and cannot change to {attempted}"
+    )]
+    StaticChange {
+        /// The entity.
+        entity: String,
+        /// The field.
+        field: String,
+        /// The value it holds.
+        current: String,
+        /// The value that was attempted, `nothing` for a clear.
+        attempted: String,
+    },
+    /// No instance with this key.
+    #[error("{entity} {id} does not exist")]
+    NotFound {
+        /// The entity.
+        entity: String,
+        /// The key.
+        id: i64,
+    },
+    /// A reference field points at an instance that does not exist.
+    #[error("{entity}.{field} refers to something that does not exist")]
+    ReferenceNotFound {
+        /// The entity.
+        entity: String,
+        /// The field.
+        field: String,
+    },
+    /// Another writer changed the same history at the same time and this write lost. Retry.
+    #[error("{entity}.{field} was changed concurrently, retry the write")]
+    Conflict {
+        /// The entity.
+        entity: String,
+        /// The field.
+        field: String,
+    },
+    /// The database failed.
+    #[error("writing {entity} failed: {source}")]
+    Database {
+        /// The entity.
+        entity: String,
+        /// The underlying error.
+        source: DbErr,
+    },
+}

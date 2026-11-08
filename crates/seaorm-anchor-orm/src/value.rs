@@ -71,6 +71,28 @@ impl Value {
     }
 }
 
+impl Value {
+    /// The value as a bound query parameter. `Null` becomes an untyped text `NULL`.
+    pub(crate) fn to_sea(&self) -> sea_orm::Value {
+        match self {
+            Self::Null => sea_orm::Value::String(None),
+            Self::Bool(v) => (*v).into(),
+            Self::SmallInt(v) => (*v).into(),
+            Self::Int(v) => (*v).into(),
+            Self::BigInt(v) => (*v).into(),
+            Self::Decimal(v) => (*v).into(),
+            Self::Float(v) => (*v).into(),
+            Self::Double(v) => (*v).into(),
+            Self::Text(v) => v.clone().into(),
+            Self::Date(v) => (*v).into(),
+            Self::Timestamp(v) => (*v).into(),
+            Self::Uuid(v) => (*v).into(),
+            Self::Json(v) => v.clone().into(),
+            Self::Bytes(v) => v.clone().into(),
+        }
+    }
+}
+
 macro_rules! from_value {
     ($($ty:ty => $variant:ident),* $(,)?) => {
         $(impl From<$ty> for Value {

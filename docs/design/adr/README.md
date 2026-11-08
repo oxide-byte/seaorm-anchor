@@ -13,5 +13,6 @@
 | [0009](0009-physical-schema-rules.md) | Constraints, indexes and quoting of the physical schema | accepted |
 | [0010](0010-read-surface.md) | Latest, point-in-time and difference read surface | accepted |
 | [0011](0011-runtime-read-path.md) | Query rewriting, logical rows and read semantics | accepted |
+| [0012](0012-write-path-and-history-rules.md) | Write path, interval rules and deletion | proposed |
 
 Status values: `proposed`, `accepted`, `superseded`.

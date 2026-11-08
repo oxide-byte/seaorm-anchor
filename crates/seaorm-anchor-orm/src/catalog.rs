@@ -144,6 +144,45 @@ impl<'c> Entity<'c> {
         self.find().filter(crate::Filter::eq(ID_FIELD, id))
     }
 
+    pub(crate) fn catalog(&self) -> &'c Catalog {
+        self.catalog
+    }
+
+    /// The key a knot stores for a label.
+    pub(crate) fn knot_key(
+        &self,
+        knot: &seaorm_anchor_model::Mnemonic,
+        label: &str,
+    ) -> Option<i16> {
+        self.catalog
+            .model
+            .knot(knot)?
+            .values
+            .iter()
+            .find(|v| v.value == label)
+            .map(|v| v.id)
+    }
+
+    /// Start a write that creates an instance.
+    pub fn insert(&self) -> crate::write::Insert<'c> {
+        crate::write::Insert::new(*self)
+    }
+
+    /// Start a write that changes the instance with this key.
+    pub fn update(&self, id: i64) -> crate::write::Update<'c> {
+        crate::write::Update::new(*self, id)
+    }
+
+    /// Start a write that ends the instance's history at a point in time.
+    pub fn close(&self, id: i64) -> crate::write::Close<'c> {
+        crate::write::Close::new(*self, id)
+    }
+
+    /// Start a write that removes the instance and all its history.
+    pub fn purge(&self, id: i64) -> crate::write::Purge<'c> {
+        crate::write::Purge::new(*self, id)
+    }
+
     pub(crate) fn schema(&self) -> &'c str {
         &self.catalog.plan.schema
     }

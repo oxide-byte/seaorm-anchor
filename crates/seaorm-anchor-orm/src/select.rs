@@ -1,4 +1,5 @@
 use crate::catalog::{Entity, ID_FIELD};
+use crate::coerce::{coerce_column, coerce_key};
 use crate::error::ReadError;
 use crate::filter::{Filter, Op};
 use crate::row::{FromRow, Row};
@@ -313,96 +314,17 @@ impl<'c> Select<'c> {
 
     /// Check `v` against the field's type and convert it for binding.
     fn coerce(&self, field: &str, kind: Kind<'_>, v: &Value) -> Result<sea_orm::Value, ReadError> {
-        let mismatch = |expected: &str| ReadError::TypeMismatch {
-            entity: self.entity_name(),
-            field: field.to_owned(),
-            expected: expected.to_owned(),
-            found: v.type_name(),
-        };
         if v.is_null() {
             return Err(ReadError::NullComparison {
                 entity: self.entity_name(),
                 field: field.to_owned(),
             });
         }
-        let int = |lo: i64, hi: i64, name: &str| match v.as_i64() {
-            Some(n) if (lo..=hi).contains(&n) => Ok(n),
-            _ => Err(mismatch(name)),
-        };
-        let Kind::Column(c) = kind else {
-            return Ok(int(i64::MIN, i64::MAX, "the entity key (a bigint)")?.into());
-        };
-        match &c.read_type {
-            ReadType::Knot(m) => {
-                let Value::Text(label) = v else {
-                    return Err(mismatch("a knot label (text)"));
-                };
-                let knot = self.entity.catalog_knot(m);
-                if !knot.contains(label) {
-                    return Err(ReadError::UnknownKnotValue {
-                        entity: self.entity_name(),
-                        field: field.to_owned(),
-                        value: label.clone(),
-                        allowed: knot,
-                    });
-                }
-                Ok(label.clone().into())
-            }
-            ReadType::Reference(t) => match t {
-                seaorm_anchor_model::RoleTarget::Anchor(_) => {
-                    Ok(int(i64::MIN, i64::MAX, "a reference (bigint)")?.into())
-                }
-                seaorm_anchor_model::RoleTarget::Knot(_) => Ok(i16::try_from(int(
-                    i16::MIN.into(),
-                    i16::MAX.into(),
-                    "a knot key (smallint)",
-                )?)
-                .expect("range checked")
-                .into()),
-            },
-            ReadType::Data(t) => self.coerce_data(t, v, &mismatch),
+        match kind {
+            Kind::Column(c) => coerce_column(&self.entity, field, c, v),
+            Kind::Key => coerce_key(&self.entity_name(), field, v),
         }
-    }
-
-    fn coerce_data(
-        &self,
-        t: &DataType,
-        v: &Value,
-        mismatch: &impl Fn(&str) -> ReadError,
-    ) -> Result<sea_orm::Value, ReadError> {
-        use rust_decimal::Decimal;
-        let range = |lo: i64, hi: i64, name: &str| match v.as_i64() {
-            Some(n) if (lo..=hi).contains(&n) => Ok(n),
-            _ => Err(mismatch(name)),
-        };
-        Ok(match (t, v) {
-            (DataType::Text | DataType::Custom(_), Value::Text(s)) => s.clone().into(),
-            (DataType::Bool, Value::Bool(b)) => (*b).into(),
-            (DataType::SmallInt, _) => {
-                i16::try_from(range(i16::MIN.into(), i16::MAX.into(), "a smallint")?)
-                    .expect("range checked")
-                    .into()
-            }
-            (DataType::Int, _) => {
-                i32::try_from(range(i32::MIN.into(), i32::MAX.into(), "an integer")?)
-                    .expect("range checked")
-                    .into()
-            }
-            (DataType::BigInt, _) => range(i64::MIN, i64::MAX, "a bigint")?.into(),
-            (DataType::Decimal { .. }, Value::Decimal(d)) => (*d).into(),
-            (DataType::Decimal { .. }, _) => {
-                Decimal::from(range(i64::MIN, i64::MAX, "a decimal")?).into()
-            }
-            (DataType::Float, Value::Float(f)) => (*f).into(),
-            (DataType::Double, Value::Double(f)) => (*f).into(),
-            (DataType::Double, Value::Float(f)) => f64::from(*f).into(),
-            (DataType::Date, Value::Date(d)) => (*d).into(),
-            (DataType::Timestamp, Value::Timestamp(t)) => (*t).into(),
-            (DataType::Uuid, Value::Uuid(u)) => (*u).into(),
-            (DataType::Json, Value::Json(j)) => j.clone().into(),
-            (DataType::Bytes, Value::Bytes(b)) => b.clone().into(),
-            _ => return Err(mismatch(&type_label(t))),
-        })
+        .map(|v| v.to_sea())
     }
 
     /// The statement as SQL text with its parameters inlined. For logging and tests.
@@ -490,7 +412,7 @@ impl<'c> Select<'c> {
         let id: i64 = r.try_get("", ID_FIELD).map_err(|e| self.db_error(e))?;
         let mut fields = Vec::with_capacity(selected.len());
         for c in selected {
-            let v = decode_value(r, c).map_err(|source| ReadError::Decode {
+            let v = decode_value(r, &c.name, &c.read_type).map_err(|source| ReadError::Decode {
                 entity: self.entity_name(),
                 field: c.name.clone(),
                 source,
@@ -505,33 +427,18 @@ impl<'c> Select<'c> {
     }
 }
 
-fn type_label(t: &DataType) -> String {
-    match t {
-        DataType::Text => "text".into(),
-        DataType::Bool => "a boolean".into(),
-        DataType::SmallInt => "a smallint".into(),
-        DataType::Int => "an integer".into(),
-        DataType::BigInt => "a bigint".into(),
-        DataType::Decimal { .. } => "a decimal".into(),
-        DataType::Float => "a float".into(),
-        DataType::Double => "a double".into(),
-        DataType::Date => "a date".into(),
-        DataType::Timestamp => "a timestamp".into(),
-        DataType::Uuid => "a uuid".into(),
-        DataType::Json => "json".into(),
-        DataType::Bytes => "bytes".into(),
-        DataType::Custom(_) => "text".into(),
-    }
-}
-
-fn decode_value(r: &QueryResult, c: &ReadColumn) -> Result<Value, sea_orm::DbErr> {
+pub(crate) fn decode_value(
+    r: &QueryResult,
+    alias: &str,
+    read_type: &ReadType,
+) -> Result<Value, sea_orm::DbErr> {
     macro_rules! get {
         ($ty:ty) => {
-            r.try_get::<Option<$ty>>("", &c.name)?
+            r.try_get::<Option<$ty>>("", alias)?
                 .map_or(Value::Null, Value::from)
         };
     }
-    Ok(match &c.read_type {
+    Ok(match read_type {
         ReadType::Knot(_) | ReadType::Data(DataType::Text | DataType::Custom(_)) => get!(String),
         ReadType::Data(DataType::Bool) => get!(bool),
         ReadType::Data(DataType::SmallInt) => get!(i16),

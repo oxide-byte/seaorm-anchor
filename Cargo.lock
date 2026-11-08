@@ -2014,6 +2014,7 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "insta",
+ "proptest",
  "rust_decimal",
  "sea-orm",
  "seaorm-anchor-model",

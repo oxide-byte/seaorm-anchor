@@ -10,7 +10,7 @@ You describe a domain as anchors, attributes, knots and ties. The framework gene
 
 > **Status: experimental, pre-alpha.** This project is not production ready. APIs, generated schemas and naming rules can change without notice, and breaking changes should be expected until a stable release. Do not use it for data you cannot regenerate. Nothing is published yet.
 >
-> Implemented so far: the metamodel with validation, naming strategies, Postgres DDL with latest, point-in-time and difference views, and a read-only runtime (filters, ordering, partial selection). Writes, ties, derive macros and migrations are not implemented yet.
+> Implemented so far: the metamodel with validation, naming strategies, Postgres DDL with latest, point-in-time and difference views, and a runtime for reads (filters, ordering, partial selection) and writes (historization, backdating, close and purge). Ties beyond to-one fields, derive macros, time travel and migrations are not implemented yet.
 
 ## Planned features
 
@@ -36,7 +36,7 @@ Valid time is a `tstzrange` with `PRIMARY KEY (…, valid_during WITHOUT OVERLAP
 | `seaorm-anchor-macros` | Derive macros |
 | `seaorm-anchor-migration` | `sea-orm-migration` integration |
 
-`seaorm-anchor-model`, `seaorm-anchor-postgres` and `seaorm-anchor-orm` (reads only) have working code. The other crates are still empty skeletons.
+`seaorm-anchor-model`, `seaorm-anchor-postgres` and `seaorm-anchor-orm` have working code. The other crates are still empty skeletons.
 
 ## Development
 

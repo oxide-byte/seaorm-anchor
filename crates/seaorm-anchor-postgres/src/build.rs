@@ -298,6 +298,7 @@ impl<S: NamingStrategy> Builder<'_, S> {
             );
             columns.push(ReadColumn {
                 compare_as_text,
+                required: at.required,
                 name: self.namer.attribute_column(at),
                 ty,
                 read_type,
@@ -331,6 +332,7 @@ impl<S: NamingStrategy> Builder<'_, S> {
                     table.clone(),
                     ReadColumn {
                         compare_as_text: false,
+                        required: false,
                         read_type: ReadType::Reference(other.target.clone()),
                         name: self.namer.navigation_column(nav),
                         ty: match other.target {

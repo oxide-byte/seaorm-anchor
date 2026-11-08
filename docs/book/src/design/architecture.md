@@ -10,7 +10,7 @@ flowchart LR
     M --> N[NamingStrategy]
     N --> P[Plan]
     P --> S[SQL script]
-    P --> R[Runtime reads]
+    P --> R[Runtime reads and writes]
 ```
 
 ## Crates
@@ -20,7 +20,7 @@ flowchart LR
 | `seaorm-anchor-model` | working | Metamodel, builders, validation, fingerprint, naming strategies |
 | `seaorm-anchor-postgres` | working | Physical plan and DDL for Postgres 18 or later |
 | `seaorm-anchor-testing` | working, not published | One isolated schema per test, for real-database tests |
-| `seaorm-anchor-orm` | reads working | Runtime reads over SeaORM, writes planned |
+| `seaorm-anchor-orm` | reads and writes working | Runtime reads, writes and history rules over SeaORM |
 | `seaorm-anchor-macros` | skeleton | Derive macros that build the model |
 | `seaorm-anchor-migration` | skeleton | `sea-orm-migration` integration |
 | `seaorm-anchor` | skeleton | Facade and prelude |
@@ -49,3 +49,10 @@ The plan is data so later steps (migrations, diffs) can compare plans instead of
 `Catalog` holds the model and its plan. A query names logical fields, and the runtime builds SQL that joins only
 the attribute tables those fields need, instead of querying the latest view. See
 [Reading and filtering](../guide/queries.md).
+
+## Writing
+
+Writes validate against the model, lock the instance's anchor row, and apply the interval rules in
+`history::plan_set`, a pure function that returns the table operations. Because it is pure, property tests
+check the rules against thousands of write sequences, and a database test checks that the real tables end
+up as the rules predict. See [Writing and history](../guide/writes.md).
