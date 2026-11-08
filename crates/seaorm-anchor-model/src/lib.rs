@@ -22,6 +22,7 @@ mod datatype;
 mod ident;
 mod knot;
 mod model;
+mod naming;
 mod tie;
 mod validate;
 mod version;
@@ -35,6 +36,10 @@ pub use datatype::DataType;
 pub use ident::{Descriptor, IdentError, Mnemonic};
 pub use knot::{Knot, KnotBuilder, KnotValue};
 pub use model::{AnchorModel, ModelBuilder};
+pub use naming::{
+    AnchorNaming, MAX_IDENTIFIER_BYTES, METADATA_COLUMNS, NamedObject, Namer, NamingError,
+    NamingErrors, NamingStrategy, ObjectKind, ReadableNaming, shorten,
+};
 pub use tie::{Role, RoleBuilder, RoleTarget, Tie, TieBuilder};
 pub use validate::{ValidationError, ValidationErrors};
 pub use version::Fingerprint;

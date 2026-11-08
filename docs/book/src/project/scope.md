@@ -201,7 +201,7 @@ pub struct CatchSpecies {
 ```text
 vs_vessel(vs_id)                                            -- anchor
 vs_nam_vessel_name(vs_id, value, valid_during, meta...)     -- historized attribute
-vs_typ_vessel_type(vs_id, vty_id, valid_during, meta...)    -- knotted + historized
+vs_typ_vessel_vessel_type(vs_id, vty_id, valid_during, meta...)    -- knotted + historized
 vs_flg_vessel_flag / vs_len_vessel_length(...)              -- historized
 vs_blt_vessel_year_built(vs_id, value, meta...)              -- static attribute
 vty_vessel_type(vty_id, value)                               -- knot, seeded from the enum
@@ -467,7 +467,7 @@ Goals: names are predictable (a developer can derive any table name from the mod
    |---|---|---|
    | Anchor | `{am}_{anchor}` | `vs_vessel` |
    | Attribute (static or historized) | `{am}_{atm}_{anchor}_{attr}` | `vs_nam_vessel_name` |
-   | Knotted attribute | `{am}_{atm}_{anchor}_{attr}` | `vs_typ_vessel_type` |
+   | Knotted attribute | `{am}_{atm}_{anchor}_{attr}` | `vs_typ_vessel_vessel_type` |
    | Knot | `{km}_{knot}` | `vty_vessel_type` |
    | Tie, binary | `{am1}_{tie}_{am2}` | `vs_is_home_port_of_hb` |
    | Tie, n-ary | `{am1}_{am2}_..._{tie}` (roles in declared order) | `ac_pr_ch_was_cast` |
@@ -501,7 +501,7 @@ Goals: names are predictable (a developer can derive any table name from the mod
 |---|---|
 | Anchor `Vessel` (`VS`) | `vs_vessel(vs_id, metadata_*)` |
 | Attribute `name`, historized (`NAM`) | `vs_nam_vessel_name(vs_id, value, valid_during, metadata_*)` |
-| Knotted attribute `vessel_type` (`TYP`, knot `VTY`) | `vs_typ_vessel_type(vs_id, vty_id, valid_during, metadata_*)` |
+| Knotted attribute `vessel_type` (`TYP`, knot `VTY`) | `vs_typ_vessel_vessel_type(vs_id, vty_id, valid_during, metadata_*)` |
 | Attribute `year_built`, static (`BLT`) | `vs_blt_vessel_year_built(vs_id, value, metadata_*)` |
 | Knot `VesselType` (`VTY`) | `vty_vessel_type(vty_id, value)` |
 | Tie `HomePort`, historized | `vs_is_home_port_of_hb(vs_id, hb_id, valid_during, metadata_*)` |

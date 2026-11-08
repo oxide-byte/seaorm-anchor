@@ -11,6 +11,11 @@ const FORMAT: &str = "seaorm-anchor-model/1";
 pub struct Fingerprint([u8; 32]);
 
 impl Fingerprint {
+    /// SHA-256 of `bytes`.
+    pub(crate) fn of(bytes: &[u8]) -> Self {
+        Self(Sha256::digest(bytes).into())
+    }
+
     /// The raw SHA-256 bytes.
     pub fn as_bytes(&self) -> &[u8; 32] {
         &self.0
