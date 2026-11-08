@@ -1,6 +1,6 @@
 # ADR 0010: Read surface of an anchor
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-08
 - Scope reference: §5.1 rule 4, §6, spike report open item on "latest"
 

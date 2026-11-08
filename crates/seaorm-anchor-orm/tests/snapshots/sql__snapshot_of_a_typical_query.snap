@@ -1,0 +1,5 @@
+---
+source: crates/seaorm-anchor-orm/tests/sql.rs
+expression: q.sql().unwrap()
+---
+SELECT "a"."vs_id" AS "id", "t4"."value" AS "name", "k5"."value" AS "vessel_type" FROM "maritime"."vs_vessel" AS "a" LEFT JOIN "maritime"."vs_blt_vessel_year_built" AS "t0" ON "t0"."vs_id" = "a"."vs_id" LEFT JOIN "maritime"."vs_nam_vessel_name" AS "t4" ON "t4"."vs_id" = "a"."vs_id" AND (upper_inf(t4.valid_during)) LEFT JOIN "maritime"."vs_typ_vessel_vessel_type" AS "t5" ON "t5"."vs_id" = "a"."vs_id" AND (upper_inf(t5.valid_during)) LEFT JOIN "maritime"."vty_vessel_type" AS "k5" ON "k5"."vty_id" = "t5"."vty_id" WHERE "k5"."value" = 'Trawler' AND "t0"."value" >= 1950 ORDER BY "t4"."value" ASC, "a"."vs_id" ASC LIMIT 20 OFFSET 40

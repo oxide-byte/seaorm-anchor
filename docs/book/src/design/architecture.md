@@ -10,7 +10,7 @@ flowchart LR
     M --> N[NamingStrategy]
     N --> P[Plan]
     P --> S[SQL script]
-    P --> R[Runtime layer, planned]
+    P --> R[Runtime reads]
 ```
 
 ## Crates
@@ -20,7 +20,7 @@ flowchart LR
 | `seaorm-anchor-model` | working | Metamodel, builders, validation, fingerprint, naming strategies |
 | `seaorm-anchor-postgres` | working | Physical plan and DDL for Postgres 18 or later |
 | `seaorm-anchor-testing` | working, not published | One isolated schema per test, for real-database tests |
-| `seaorm-anchor-orm` | skeleton | Runtime reads and writes over SeaORM |
+| `seaorm-anchor-orm` | reads working | Runtime reads over SeaORM, writes planned |
 | `seaorm-anchor-macros` | skeleton | Derive macros that build the model |
 | `seaorm-anchor-migration` | skeleton | `sea-orm-migration` integration |
 | `seaorm-anchor` | skeleton | Facade and prelude |
@@ -43,3 +43,9 @@ The plan is data so later steps (migrations, diffs) can compare plans instead of
 - Integration tests (`just test-integration`, needs `just db-up`) apply the SQL to Postgres and check
   that the constraints reject bad history. Each test gets its own schema, so they run in parallel, and
   a leftover schema from a crashed run is removed by `just db-reset`.
+
+## Reading
+
+`Catalog` holds the model and its plan. A query names logical fields, and the runtime builds SQL that joins only
+the attribute tables those fields need, instead of querying the latest view. See
+[Reading and filtering](../guide/queries.md).

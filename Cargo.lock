@@ -2011,6 +2011,19 @@ dependencies = [
 [[package]]
 name = "seaorm-anchor-orm"
 version = "0.1.0"
+dependencies = [
+ "chrono",
+ "insta",
+ "rust_decimal",
+ "sea-orm",
+ "seaorm-anchor-model",
+ "seaorm-anchor-postgres",
+ "seaorm-anchor-testing",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "uuid",
+]
 
 [[package]]
 name = "seaorm-anchor-postgres"

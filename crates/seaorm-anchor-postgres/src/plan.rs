@@ -1,4 +1,5 @@
 //! The physical plan: tables, columns, constraints and indexes as data, before any SQL text.
+use seaorm_anchor_model::{DataType, Mnemonic, RoleTarget};
 use std::collections::{HashMap, HashSet};
 
 /// A column.
@@ -133,6 +134,17 @@ pub struct KnotLookup {
     pub value_column: String,
 }
 
+/// What a read-surface column holds, in model terms.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ReadType {
+    /// A plain attribute value.
+    Data(DataType),
+    /// A knotted attribute, read as the knot's text value.
+    Knot(Mnemonic),
+    /// The key of the other role in a to-one tie.
+    Reference(RoleTarget),
+}
+
 /// One column of an anchor's read surface.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReadColumn {
@@ -140,6 +152,8 @@ pub struct ReadColumn {
     pub name: String,
     /// Postgres type of the column.
     pub ty: String,
+    /// What the column holds in model terms.
+    pub read_type: ReadType,
     /// Where the value comes from.
     pub source: ReadSource,
     /// The type has no equality operator (a custom type such as `point`), so the difference
@@ -154,6 +168,8 @@ pub struct ReadColumn {
 /// point in time is the row whose range contains it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReadSurface {
+    /// Mnemonic of the anchor.
+    pub anchor: Mnemonic,
     /// Anchor table.
     pub anchor_table: String,
     /// Anchor key column.

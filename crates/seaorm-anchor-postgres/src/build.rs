@@ -271,12 +271,18 @@ impl<S: NamingStrategy> Builder<'_, S> {
         attrs.sort_by(|x, y| x.mnemonic.cmp(&y.mnemonic));
         for at in attrs {
             let table = self.namer.attribute_table(a, at);
-            let (ty, value_column, knot) = match &at.value {
-                AttributeValue::Data(ty) => (pg_type(ty), self.namer.value_column(), None),
+            let (ty, read_type, value_column, knot) = match &at.value {
+                AttributeValue::Data(ty) => (
+                    pg_type(ty),
+                    ReadType::Data(ty.clone()),
+                    self.namer.value_column(),
+                    None,
+                ),
                 AttributeValue::Knot(m) => {
                     let k = self.model.knot(m).expect("validated model");
                     (
                         "text".to_owned(),
+                        ReadType::Knot(m.clone()),
                         self.namer.knot_key(k),
                         Some(KnotLookup {
                             table: self.namer.knot_table(k),
@@ -294,6 +300,7 @@ impl<S: NamingStrategy> Builder<'_, S> {
                 compare_as_text,
                 name: self.namer.attribute_column(at),
                 ty,
+                read_type,
                 source: ReadSource {
                     table,
                     key_column: key.clone(),
@@ -324,6 +331,7 @@ impl<S: NamingStrategy> Builder<'_, S> {
                     table.clone(),
                     ReadColumn {
                         compare_as_text: false,
+                        read_type: ReadType::Reference(other.target.clone()),
                         name: self.namer.navigation_column(nav),
                         ty: match other.target {
                             RoleTarget::Anchor(_) => ANCHOR_KEY_TYPE,
@@ -354,6 +362,7 @@ impl<S: NamingStrategy> Builder<'_, S> {
             })
             .collect();
         ReadSurface {
+            anchor: a.mnemonic.clone(),
             anchor_table: self.namer.anchor_table(a),
             key_type: ANCHOR_KEY_TYPE.into(),
             view: self.namer.latest_view(a),
