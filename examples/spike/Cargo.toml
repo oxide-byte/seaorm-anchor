@@ -1,0 +1,11 @@
+[package]
+name = "spike"
+description = "Throwaway Step 3 spike. Not published."
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+sea-orm = { version = "~2.0.4", features = ["sqlx-postgres", "runtime-tokio-rustls", "macros", "with-chrono"] }
+chrono = "0.4"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }

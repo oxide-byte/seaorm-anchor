@@ -27,5 +27,6 @@ Option 1: `valid_during tstzrange NOT NULL`, half-open `[from, to)`, with `PRIMA
 ## Consequences
 
 - Needs `btree_gist` and Postgres 18 or later.
-- `sea-query` 1.0.2 has `Value::Range` behind its `postgres-range` feature, but `sea-orm` 2.0.4 does not forward that feature. Needs checking in Step 3. A raw-SQL fallback may be needed for range predicates.
+- Ranges cannot be bound as typed values through `sea-query-sqlx` 0.9.1 (see ADR 0005). Range columns are carried as text with `select_as` and `save_as`, and ranges are built in SQL. Confirmed by the Step 3 spike.
+- Generated SQL must type its key literals (`::bigint`): an `int4` literal cannot use the `WITHOUT OVERLAPS` index.
 - The divergence from classic `valid_from`-only is documented in the book.
