@@ -1,0 +1,2355 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>seaorm-anchor</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4c4810fe.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-962e2cec.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">seaorm-anchor</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://example.invalid/seaorm-anchor" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p align="center"><img src="images/seaorm-anchor.svg" alt="seaorm-anchor logo" width="200"></p>
+
+<p>seaorm-anchor brings Anchor Modeling (sixth normal form with built-in history) to SeaORM and PostgreSQL. Applications use ordinary logical entities. The storage underneath is normalized and temporal.</p>
+<p><em>Stub. Expanded as the project grows.</em></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sixth-normal-form"><a class="header" href="#sixth-normal-form">Sixth normal form</a></h1>
+<p>A table is in sixth normal form (6NF) when it holds a key and at most one fact about it. Every column of a
+wide table such as <code>vessel(id, name, type, length, flag, year_built)</code> becomes a table of its own:</p>
+<pre><code class="language-text">vs_vessel                 vs_nam_vessel_name          vs_len_vessel_length_m
+vs_id                     vs_id   value               vs_id   value
+ 1                         1      Kestrel              1      48.2
+ 2                         1      Silver Dawn          2      31.0
+</code></pre>
+<p>The anchor table holds only the identity. Each attribute table holds one value per key (and, for an attribute with
+history, one row per interval). A property that is not known simply has no row, so there are no <code>NULL</code>s in storage.</p>
+<h2 id="what-it-buys"><a class="header" href="#what-it-buys">What it buys</a></h2>
+<ul>
+<li><strong>Independent history.</strong> A rename touches the name table. The type and length rows are not rewritten, and each
+attribute has its own timeline.</li>
+<li><strong>Additive change.</strong> A new attribute is a new table. Nothing existing is altered, so evolution is a matter of adding
+(<a href="#migrations-and-schema-evolution">Migrations</a>).</li>
+<li><strong>No null handling in storage.</strong> Absence is the absence of a row, and the runtime reads it as <code>None</code>.</li>
+<li><strong>Narrow tables.</strong> Each table is small and has one purpose, which keeps indexes small.</li>
+</ul>
+<h2 id="what-it-costs"><a class="header" href="#what-it-costs">What it costs</a></h2>
+<ul>
+<li><strong>Joins.</strong> Reading a whole entity joins one table per attribute. seaorm-anchor joins only the tables a query
+needs (<a href="#reading-and-filtering">Reading</a>), and the generated views join all of them
+(<a href="#performance">Performance</a>).</li>
+<li><strong>Many tables.</strong> The maritime example has 28.</li>
+<li><strong>Writes touch several tables.</strong> One logical insert is one anchor row plus a row per given attribute, in one
+transaction.</li>
+</ul>
+<p>The point of the framework is that the cost stays out of application code: you work with a <code>Vessel</code>, and the
+tables, joins and intervals are generated.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-anchor-model"><a class="header" href="#the-anchor-model">The Anchor Model</a></h1>
+<p><a href="https://www.anchormodeling.com">Anchor Modeling</a> is a way to model data in 6NF with history. It has four
+constructs.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Construct</th><th>Is</th><th>Example</th><th>Table</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Anchor</strong></td><td>The identity of a thing</td><td><code>Vessel</code></td><td><code>vs_vessel(vs_id)</code></td></tr>
+<tr><td><strong>Attribute</strong></td><td>One property of an anchor, with or without history</td><td><code>name</code>, <code>year_built</code></td><td><code>vs_nam_vessel_name(vs_id, value, valid_during)</code></td></tr>
+<tr><td><strong>Knot</strong></td><td>A small immutable lookup of values</td><td><code>VesselType</code></td><td><code>vty_vessel_type(vty_id, value)</code></td></tr>
+<tr><td><strong>Tie</strong></td><td>A relationship between anchors (and knots)</td><td><code>isHomePortOf</code></td><td><code>vs_is_home_port_of_hb(vs_id, hb_id, valid_during)</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>An attribute is <strong>historized</strong> if its value changes over time and the changes matter (a vessel’s name), and
+<strong>static</strong> if it never changes (the year it was built).</li>
+<li>An attribute can be <strong>knotted</strong>: it holds a key into a knot instead of a value (<code>vessel_type</code>).</li>
+<li>A tie’s <strong>identifier roles</strong> decide which side of a relationship is unique. A vessel has one home port at a time,
+so the vessel identifies the tie, while a harbour has many vessels.</li>
+<li>Every anchor, attribute and knot has a <strong>mnemonic</strong> (<code>VS</code>, <code>NAM</code>, <code>VTY</code>) that is part of the physical name and
+never changes, and a <strong>descriptor</strong> (<code>Vessel</code>, <code>name</code>).</li>
+</ul>
+<pre class="mermaid">flowchart LR
+    VS[Vessel VS] -- NAM historized --&gt; N[name]
+    VS -- TYP historized --&gt; K[(VesselType VTY)]
+    VS -- BLT static --&gt; B[year built]
+    VS -. isHomePortOf historized .-&gt; HB[Harbour HB]
+    TR[Trip TR] -. wasMadeBy .-&gt; VS
+    TR -. landedAt .-&gt; HB
+    CT[Catch CT] -. wasCaughtOn .-&gt; TR
+    CT -. isOf .-&gt; SP[Species SP]
+</pre>
+
+<p>In seaorm-anchor you describe these constructs in Rust (<a href="#defining-a-model-the-maritime-example">Defining a model</a>) and the
+framework generates the tables, views and constraints. The naming rules are in
+<a href="#naming-conventions">Naming conventions</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="temporal-modeling"><a class="header" href="#temporal-modeling">Temporal modeling</a></h1>
+<p>seaorm-anchor models <strong>valid time</strong>: when a fact is true in the world, as opposed to when it was recorded.</p>
+<ul>
+<li>Every row of a historized attribute or tie has a <code>valid_during tstzrange</code>, a half-open interval <code>[from, to)</code>. The
+value that is current has an open end.</li>
+<li>The database enforces that intervals of one key never overlap: the primary key is
+<code>(key, valid_during WITHOUT OVERLAPS)</code>, which needs Postgres 18 and <code>btree_gist</code>
+(<a href="design/adr/0001-valid-time-representation.html">ADR 0001</a>).</li>
+<li>A value holds from its start until the next change. Writing the same value again changes nothing, and equal
+neighbours merge (<a href="design/adr/0012-write-path-and-history-rules.html">ADR 0012</a>).</li>
+<li><strong>Each attribute has its own timeline.</strong> Renaming a vessel does not touch its type or length rows. A logical state
+is the combination of every field’s value at one instant.</li>
+</ul>
+<pre><code class="language-text">name    |-- Kestrel --------|-- Silver Dawn ----------------------------&gt;
+type    |-- Trawler ------------------------|-- Purse seiner ------------&gt;
+length  |-- 48.2 -------------------------- |-- 54.0 ---------------------&gt;
+        1958          1974          1981-09-20
+</code></pre>
+<h2 id="querying-time"><a class="header" href="#querying-time">Querying time</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Question</th><th>API</th></tr>
+</thead>
+<tbody>
+<tr><td>What is it now?</td><td><code>find()</code>, the latest state</td></tr>
+<tr><td>What was it at <code>t</code>?</td><td><code>.as_of(t)</code> (<a href="#time-travel-as_of-history-diff">Time travel</a>)</td></tr>
+<tr><td>What is its life story?</td><td><code>.history()</code>, one entry per stretch in which nothing changed</td></tr>
+<tr><td>What changed between <code>t1</code> and <code>t2</code>?</td><td><code>.changed_between(t1, t2)</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Reads default to the latest state. Past states return the same logical rows or structs, never raw history rows.</p>
+<h2 id="what-is-not-modelled"><a class="header" href="#what-is-not-modelled">What is not modelled</a></h2>
+<p>Valid time is the only time axis. <strong>Transaction time</strong> (when the database learned a fact, so that you can ask what
+you believed last year) is not supported in this version. A proposal is in
+<a href="design/adr/0018-bitemporal-transaction-time.html">ADR 0018</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="getting-started"><a class="header" href="#getting-started">Getting started</a></h1>
+<p>The complete example is <code>examples/maritime</code>: a model, its migrations, historical data and every scenario of this
+guide. This page walks through it. seaorm-anchor is experimental and not published, so depend on it by path or git.</p>
+<h2 id="1-a-database"><a class="header" href="#1-a-database">1. A database</a></h2>
+<p>Postgres 18 or later, with the <code>btree_gist</code> extension (the migration creates it). The repository ships one:</p>
+<pre><code class="language-bash">just db-up           # postgres:18.6 from examples/docker-compose.yml
+PGPORT=55432 just db-up   # if port 5432 is taken
+</code></pre>
+<h2 id="2-the-model"><a class="header" href="#2-the-model">2. The model</a></h2>
+<p>Describe knots, anchors and ties with the derive macros (<a href="#defining-a-model-the-maritime-example">Defining a model</a>). The example’s model is
+<code>examples/maritime/src/model.rs</code>:</p>
+<pre><code class="language-rust ignore">use chrono::{DateTime, Utc};
+use rust_decimal::Decimal;
+use seaorm_anchor::prelude::*;
+
+/// Kinds of vessel. A knot: a small immutable lookup, stored in its own table.
+#[derive(Knot, Clone, Copy, Debug, PartialEq)]
+#[knot(mnemonic = "VTY", descriptor = "VesselType")]
+pub enum VesselType {
+    Trawler,
+    Longliner,
+    PurseSeiner,
+    Drifter,
+    Ferry,
+    Cargo,
+    Sailing,
+}
+
+/// Kinds of fishing gear.
+#[derive(Knot, Clone, Copy, Debug, PartialEq)]
+#[knot(mnemonic = "GTY", descriptor = "GearType")]
+pub enum GearType {
+    Trawl,
+    Longline,
+    PurseSeine,
+    Pot,
+    Gillnet,
+}
+
+/// A vessel. Each field is its own table with its own history, except where it is `static`.
+#[derive(Anchor, Clone, Debug, PartialEq)]
+#[anchor(mnemonic = "VS", descriptor = "Vessel")]
+pub struct Vessel {
+    pub id: AnchorId,
+    #[attr(mnemonic = "NAM", historized)]
+    pub name: String,
+    #[attr(mnemonic = "TYP", knot = VesselType, historized)]
+    pub vessel_type: VesselType,
+    #[attr(mnemonic = "FLG", historized)]
+    pub flag: Option&lt;String&gt;,
+    #[attr(mnemonic = "LEN", historized)]
+    pub length_m: Option&lt;Decimal&gt;,
+    #[attr(mnemonic = "BLT", static)]
+    pub year_built: Option&lt;i16&gt;,
+    #[attr(mnemonic = "IMO", static)]
+    pub imo_number: Option&lt;String&gt;,
+}</code></pre>
+<h2 id="3-migrations"><a class="header" href="#3-migrations">3. Migrations</a></h2>
+<p>A list of model versions becomes <code>sea-orm-migration</code> migrations (<a href="#migrations-and-schema-evolution">Migrations</a>):</p>
+<pre><code class="language-rust ignore">use crate::model::model;
+use sea_orm_migration::prelude::*;
+use seaorm_anchor::migration::{ModelVersion, migrations};
+use seaorm_anchor::prelude::AnchorNaming;
+
+pub struct Migrator;
+
+#[async_trait::async_trait]
+impl MigratorTrait for Migrator {
+    fn migrations() -&gt; Vec&lt;Box&lt;dyn MigrationTrait&gt;&gt; {
+        migrations(
+            &amp;AnchorNaming,
+            vec![ModelVersion::new("m20261201_000001_maritime_v1", model())],
+        )
+        .expect("the model versions are valid")
+    }
+
+    fn migration_table_name() -&gt; DynIden {
+        Alias::new("seaql_migrations_maritime").into_iden()
+    }
+}</code></pre>
+<pre><code class="language-bash">cargo run -p maritime -- migrate     # creates the schema and records the model version
+</code></pre>
+<h2 id="4-write-history"><a class="header" href="#4-write-history">4. Write history</a></h2>
+<p>Writes go through the logical entity and take the date the fact became true (<a href="#writing-and-history">Writing</a>):</p>
+<pre><code class="language-rust ignore">let id = catalog.insert_entity(&amp;kestrel).valid_from(date(1958, 6, 14)).exec(&amp;db).await?;
+catalog.update_entity(id, &amp;renamed).valid_from(date(1974, 3, 1)).exec(&amp;db).await?;</code></pre>
+<pre><code class="language-bash">cargo run -p maritime -- seed
+</code></pre>
+<h2 id="5-read-filter-and-travel-in-time"><a class="header" href="#5-read-filter-and-travel-in-time">5. Read, filter, and travel in time</a></h2>
+<pre><code class="language-rust ignore">let old: Vec&lt;Vessel&gt; = catalog.find::&lt;Vessel&gt;().filter(vessel::Column::YearBuilt.lt(1980i16)).all(&amp;db).await?;
+let in_1975 = catalog.find_by_id::&lt;Vessel&gt;(id).as_of(date(1975, 1, 1)).one(&amp;db).await?;
+let story = catalog.find_by_id::&lt;Vessel&gt;(id).history().all(&amp;db).await?;</code></pre>
+<pre><code class="language-bash">cargo run -p maritime        # every scenario, printed
+</code></pre>
+<p>The output of the last command:</p>
+<pre><code class="language-text">== time travel
+in 1975: Silver Dawn Trawler 48.2 m
+1958-06-14 .. 1974-03-01  Kestrel      Trawler 48.2 m
+1974-03-01 .. 1981-09-20  Silver Dawn  Trawler 48.2 m
+1981-09-20 .. open        Silver Dawn  PurseSeiner 54.0 m
+</code></pre>
+<h2 id="next"><a class="header" href="#next">Next</a></h2>
+<p><a href="#reading-and-filtering">Reading and filtering</a>, <a href="#writing-and-history">Writing and history</a>, <a href="#time-travel-as_of-history-diff">Time travel</a>,
+<a href="#ties-and-relations">Ties</a>, and <a href="#command-line">the command line tool</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="defining-a-model-the-maritime-example"><a class="header" href="#defining-a-model-the-maritime-example">Defining a model: the maritime example</a></h1>
+<p>A model is described with derive macros, which are sugar over the builder API. Both produce the same model,
+and a test requires the same fingerprint, canonical form and DDL for the maritime example. The syntax is in
+<a href="design/adr/0014-derive-macro-syntax.html">ADR 0014</a>. Mnemonics are explicit and part of every physical name,
+descriptors default to the Rust name.</p>
+<pre><code class="language-rust ignore">use seaorm_anchor::prelude::*;
+
+// A knot: a small immutable lookup. Labels default to the variant name in sentence case.
+#[derive(Knot, Clone, Copy, Debug, PartialEq)]
+#[knot(mnemonic = "VTY", descriptor = "VesselType")]
+pub enum VesselType { Trawler, Longliner, PurseSeiner, Drifter, Ferry, Cargo, Sailing }
+
+// An anchor: one logical entity. Each field becomes its own attribute table.
+#[derive(Anchor, Clone, Debug, PartialEq)]
+#[anchor(mnemonic = "VS", descriptor = "Vessel")]
+pub struct Vessel {
+    pub id: AnchorId,
+
+    #[attr(mnemonic = "NAM", historized)]                    // vessels get renamed
+    pub name: String,
+
+    #[attr(mnemonic = "TYP", knot = VesselType, historized)] // converted
+    pub vessel_type: VesselType,
+
+    #[attr(mnemonic = "LEN", historized)]
+    pub length_m: Option&lt;Decimal&gt;,                           // Option: optional attribute
+
+    #[attr(mnemonic = "BLT", static)]                        // never changes
+    pub year_built: Option&lt;i16&gt;,
+}
+
+// A tie: a relationship, exposed as navigation on both sides.
+#[derive(Tie)]
+#[tie(descriptor = "isHomePortOf", historized)]
+pub struct HomePort {
+    #[role(anchor = Vessel, identifier, navigates = "home_port")]
+    pub vessel: AnchorId,
+    #[role(anchor = Harbour, navigates = "home_fleet")]
+    pub harbour: AnchorId,
+}
+
+let model = AnchorModel::builder("maritime")
+    .with_knot::&lt;VesselType&gt;()
+    .with_anchor::&lt;Vessel&gt;()
+    .with_anchor::&lt;Harbour&gt;()
+    .with_tie::&lt;HomePort&gt;()
+    .build()?;</code></pre>
+<p>Field types give the database type (<code>String</code>, <code>bool</code>, <code>i16</code>, <code>i32</code>, <code>i64</code>, <code>f32</code>, <code>f64</code>, <code>Decimal</code>, <code>NaiveDate</code>,
+<code>DateTime</code>, <code>Uuid</code>, <code>serde_json::Value</code>, <code>Vec&lt;u8&gt;</code>). Anything else needs <code>datatype = "..."</code>, for example
+<code>datatype = "custom(point)"</code>.</p>
+<h2 id="typed-reads-and-writes"><a class="header" href="#typed-reads-and-writes">Typed reads and writes</a></h2>
+<pre><code class="language-rust ignore">let catalog = Catalog::new(model, AnchorNaming)?;
+
+let id = catalog.insert_entity(&amp;vessel).valid_from(date(1958, 6, 14)).exec(&amp;db).await?;
+let trawlers: Vec&lt;Vessel&gt; = catalog
+    .find::&lt;Vessel&gt;()
+    .filter(vessel::Column::VesselType.eq(VesselType::Trawler))
+    .order_by_asc(vessel::Column::Name)
+    .all(&amp;db)
+    .await?;
+catalog.update_entity(id, &amp;Vessel { name: "Silver Dawn".into(), ..old }).valid_from(date(1974, 3, 1)).exec(&amp;db).await?;</code></pre>
+<p><code>vessel::Column</code> is generated, so a typo in a field name is a compile error. <code>update_entity</code> writes only the
+fields that changed. See <a href="#reading-and-filtering">Reading and filtering</a> and <a href="#writing-and-history">Writing and history</a> for the
+untyped API underneath.</p>
+<h2 id="without-macros"><a class="header" href="#without-macros">Without macros</a></h2>
+<p>The builder form needs no macros and is what migrations and tools use:</p>
+<pre><code class="language-rust ignore">use seaorm_anchor_model::*;
+
+let model = AnchorModel::builder("maritime")
+    .knot(Knot::builder("VTY", "VesselType").values(["Trawler", "Longliner", "Purse seiner"]))
+    .anchor(
+        Anchor::builder("VS", "Vessel")
+            .attribute(Attribute::historized("NAM", "name", DataType::Text).required())
+            .attribute(Attribute::historized_knot("TYP", "vessel_type", "VTY").required())
+            .attribute(Attribute::stat("BLT", "year_built", DataType::SmallInt)),
+    )
+    .build()?;</code></pre>
+<h2 id="compile-time-checks"><a class="header" href="#compile-time-checks">Compile-time checks</a></h2>
+<p>The derives report mistakes where they are written: a missing or malformed mnemonic, a duplicate attribute
+mnemonic, <code>historized</code> and <code>static</code> missing or both given, an unknown option, a field without <code>#[attr]</code>, a
+missing key, an unknown Rust type without <code>datatype</code>, a knot with no values, a tie without an identifier role.
+Using a type that is not a knot or an anchor reads <code>`NotAKnot` is not a knot</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="reading-and-filtering"><a class="header" href="#reading-and-filtering">Reading and filtering</a></h1>
+<p>Reads go through <code>seaorm-anchor-orm</code>. You work with an entity (<code>Vessel</code>) and its fields. You never name an
+attribute, knot or tie table, and you never write a join. The design is in
+<a href="design/adr/0011-runtime-read-path.html">ADR 0011</a>.</p>
+<pre><code class="language-rust ignore">use seaorm_anchor_orm::{Catalog, Filter, FromRow, KnotEnum, ReadError, Row};
+
+// Built once at startup, from the model and the naming strategy the database was created with.
+let catalog = Catalog::new(model, AnchorNaming)?;
+let vessel = catalog.entity("Vessel")?;
+
+// A struct says which fields it needs. Only those attribute tables are read.
+struct Vessel { id: i64, name: Option&lt;String&gt;, vessel_type: Option&lt;VesselType&gt; }
+
+impl FromRow for Vessel {
+    const FIELDS: &amp;'static [&amp;'static str] = &amp;["name", "vessel_type"];
+    fn from_row(row: &amp;Row) -&gt; Result&lt;Self, ReadError&gt; {
+        Ok(Self { id: row.id(), name: row.value("name")?, vessel_type: row.knot("vessel_type")? })
+    }
+}
+
+let trawlers: Vec&lt;Vessel&gt; = vessel
+    .find()
+    .filter(Filter::eq("vessel_type", "Trawler").and(Filter::gte("year_built", 1950i16)))
+    .order_by_asc("name")
+    .limit(20)
+    .all_as(&amp;db)
+    .await?;
+
+let one: Option&lt;Vessel&gt; = vessel.find_by_id(42).one_as(&amp;db).await?;
+let how_many = vessel.find().filter(Filter::is_null("vessel_type")).count(&amp;db).await?;</code></pre>
+<h2 id="what-you-get"><a class="header" href="#what-you-get">What you get</a></h2>
+<ul>
+<li><strong>Fields.</strong> Attributes appear under their snake_case descriptor (<code>year_built</code>), the key is <code>id</code>, and a to-one
+tie shows the partner’s key as <code>{navigation}_id</code> (<code>home_port_id</code>).</li>
+<li><strong>Absence is <code>None</code>.</strong> A vessel with no recorded length has <code>length_m: None</code>. A vessel that was renamed shows
+only its current name, and a former name does not match a filter.</li>
+<li><strong>Knots are enums.</strong> A knotted field is read as its label. Implement <code>KnotEnum</code> for your enum, or compare
+with the label in filters (<code>Filter::eq("vessel_type", "Trawler")</code>). A label the knot does not have is
+rejected with the list of valid ones.</li>
+<li><strong>Partial reads are cheap.</strong> A query joins one table per selected, filtered or ordered field (two for a
+knotted field), however many attributes the entity has. <code>Select::join_count()</code> and <code>Select::sql()</code> show it.</li>
+<li><strong>Stable order.</strong> Results end in <code>id</code> ascending, so paging is deterministic. Missing values sort last
+ascending and first descending.</li>
+<li><strong>Errors name entities and fields.</strong> <code>Vessel has no field "nme", its fields are: id, year_built, ...</code>, never a
+table name.</li>
+</ul>
+<h2 id="filters"><a class="header" href="#filters">Filters</a></h2>
+<p><code>eq</code>, <code>ne</code>, <code>lt</code>, <code>lte</code>, <code>gt</code>, <code>gte</code>, <code>between</code>, <code>is_in</code>, <code>like</code>, <code>is_null</code>, <code>is_not_null</code>, combined with
+<code>and</code>, <code>or</code> and <code>negate</code>. Values convert from Rust types (<code>&amp;str</code>, integers, <code>Decimal</code>, dates, <code>Uuid</code>). Integer
+literals fit any integer field if they are in range.</p>
+<p>Comparisons follow SQL, as in plain SeaORM. A vessel with no type matches neither <code>eq("vessel_type", "Trawler")</code>
+nor <code>ne("vessel_type", "Trawler")</code>. To include it, write
+<code>Filter::ne("vessel_type", "Trawler").or(Filter::is_null("vessel_type"))</code>.</p>
+<h2 id="not-yet"><a class="header" href="#not-yet">Not yet</a></h2>
+<p>Reads return the latest state. For <code>as_of</code>, <code>history</code> and <code>changed_between</code> see
+<a href="#time-travel-as_of-history-diff">Time travel</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="writing-and-history"><a class="header" href="#writing-and-history">Writing and history</a></h1>
+<p>Writes go through the same logical entity as reads and never name a table. Each write is one transaction.
+The rules are in <a href="design/adr/0012-write-path-and-history-rules.html">ADR 0012</a>.</p>
+<pre><code class="language-rust ignore">let vessel = catalog.entity("Vessel")?;
+
+// Insert: the anchor row plus a row per given field. Required fields must be given.
+let id = vessel.insert()
+    .set("name", "Kestrel")
+    .set("vessel_type", "Trawler")        // a knot label
+    .set("year_built", 1958)
+    .valid_from(date(1958, 6, 14))        // optional, default: now
+    .exec(&amp;db).await?;
+
+// Update: only changed fields are written. Historized fields close the old row and open a new one.
+let report = vessel.update(id)
+    .set("name", "Silver Dawn")
+    .clear("flag")
+    .valid_from(date(1974, 3, 1))
+    .exec(&amp;db).await?;
+// report.written, report.unchanged
+
+// End an instance's history, keeping the past and the static fields.
+vessel.close(id).valid_from(date(2000, 1, 1)).exec(&amp;db).await?;
+
+// Remove everything about an instance, history included. Cannot be undone.
+vessel.purge(id).exec(&amp;db).await?;</code></pre>
+<p>Pass a transaction instead of the connection to make the write part of a larger one.</p>
+<h2 id="history-rules"><a class="header" href="#history-rules">History rules</a></h2>
+<p>A value holds from its start until the next change. Examples with a name history <code>A [10,50)</code>, <code>B [50,∞)</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Write</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td><code>B</code> at 90</td><td>nothing, <code>B</code> already holds</td></tr>
+<tr><td><code>C</code> at 80</td><td><code>B [50,80)</code>, <code>C [80,∞)</code></td></tr>
+<tr><td><code>C</code> at 30</td><td><code>A [10,30)</code>, <code>C [30,50)</code>, <code>B [50,∞)</code>: ends where the next starts</td></tr>
+<tr><td><code>C</code> at 5</td><td><code>C [5,10)</code>, <code>A [10,50)</code>, <code>B [50,∞)</code>: before the first interval</td></tr>
+<tr><td><code>C</code> at 50</td><td><code>A [10,50)</code>, <code>C [50,∞)</code>: replaces the interval that starts there</td></tr>
+<tr><td><code>B</code> at 30</td><td><code>A [10,30)</code>, <code>B [30,∞)</code>: equal neighbours merge</td></tr>
+<tr><td>clear at 70</td><td><code>B [50,70)</code>, then a gap</td></tr>
+</tbody>
+</table>
+</div>
+<p>Ranges are half-open <code>[from, to)</code>, so a new value applies at the instant of the change. Writing the same
+value twice is the same as writing it once.</p>
+<h2 id="fields-and-errors"><a class="header" href="#fields-and-errors">Fields and errors</a></h2>
+<ul>
+<li><strong>Static fields</strong> are written once. The same value again is a no-op. A different value or a clear is
+rejected: <code>Vessel.year_built is static: it already holds 1958 and cannot change to 1960</code>.</li>
+<li><strong>Required fields</strong> cannot be left out of an insert or cleared.</li>
+<li><strong>Knot fields</strong> take a label, and an unknown label lists the valid ones.</li>
+<li><strong>To-one ties</strong> (<code>home_port_id</code>) are written like historized fields. A key that does not exist is
+<code>Vessel.home_port_id refers to something that does not exist</code>.</li>
+<li>A failed write leaves nothing behind, and errors name entities and fields, not tables.</li>
+</ul>
+<h2 id="concurrency"><a class="header" href="#concurrency">Concurrency</a></h2>
+<p>A write locks the instance’s anchor row, so writers of one instance take turns and all succeed. The
+database’s temporal primary key remains the backstop. A violation that still reaches you is a <code>Conflict</code>
+you can retry.</p>
+<h2 id="deleting"><a class="header" href="#deleting">Deleting</a></h2>
+<p>There is no <code>delete</code>. <code>close</code> ends the history from a point in time and keeps the past. <code>purge</code> removes
+everything and also the ties of other instances that point at it. A closed instance still shows up in
+reads with empty fields.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="time-travel-as_of-history-diff"><a class="header" href="#time-travel-as_of-history-diff">Time travel: as_of, history, diff</a></h1>
+<p>Reads return the latest state. Three modifiers ask about the past, and all return the same logical rows or
+structs, never raw history rows. The rules are in <a href="design/adr/0015-temporal-queries.html">ADR 0015</a>.</p>
+<pre><code class="language-rust ignore">// The vessel as it was in 1975: "Silver Dawn", still a trawler, 48.2 m.
+let in_1975: Option&lt;Vessel&gt; = catalog.find_by_id::&lt;Vessel&gt;(id).as_of(date(1975, 1, 1)).one(&amp;db).await?;
+
+// Its life story as logical states.
+let story: Vec&lt;Versioned&lt;Vessel&gt;&gt; = catalog.find_by_id::&lt;Vessel&gt;(id).history().all(&amp;db).await?;
+// 1958-06-14 .. 1974-03-01  Kestrel      Trawler      48.2 m
+// 1974-03-01 .. 1981-09-20  Silver Dawn  Trawler      48.2 m
+// 1981-09-20 .. open        Silver Dawn  PurseSeiner  54.0 m
+
+// What changed across the 1970s.
+let changes: Vec&lt;Change&lt;Vessel&gt;&gt; = catalog.find::&lt;Vessel&gt;().changed_between(date(1970, 1, 1), date(1980, 1, 1)).all(&amp;db).await?;
+
+// Which harbours were at least 8 m deep in 1990?
+let deep = harbours.find().as_of(date(1990, 1, 1)).filter(Filter::gte("depth_m", 8)).all(&amp;db).await?;</code></pre>
+<p>The untyped form is the same on <code>entity.find()</code>: <code>as_of</code>, <code>strict</code>, <code>history</code>, <code>changed_between</code>.</p>
+<h2 id="as_of"><a class="header" href="#as_of">as_of</a></h2>
+<p>Every historized field shows the value whose interval contains the instant, and navigation and eager loading read
+the partners and the links at that instant too. Static fields never change. Filters, ordering and counts all see
+the state at that time.</p>
+<ul>
+<li><strong>Before the first record</strong> the read is lenient: the instance is returned with missing fields. Add <code>.strict()</code>
+to get <code>Vessel 3 has no recorded history before 1958-06-14 (name), asked for 1950-01-01</code> instead.</li>
+<li><strong>After a close</strong> the fields are missing, in both modes.</li>
+<li>Instants have microsecond precision, like the database.</li>
+</ul>
+<h2 id="history"><a class="header" href="#history">history</a></h2>
+<p><code>history()</code> merges the intervals of the fields you read into states. A new state starts whenever any of them
+changes, and fields that change at the same instant make one state. Reading fewer fields gives fewer states:
+<code>select(["name"])</code> ignores the conversion in 1981.</p>
+<ul>
+<li>Stretches in which none of the read fields has a value are left out (before the first record, after a close).</li>
+<li>The filter is applied to each state, so <code>filter(name = "Kestrel").history()</code> returns only the Kestrel stretch.</li>
+<li>It needs at least one historized field, otherwise there is nothing to reconstruct.</li>
+<li>For many instances, filter on the key or page: it reads their whole histories.</li>
+</ul>
+<h2 id="changed_between"><a class="header" href="#changed_between">changed_between</a></h2>
+<p>Compares the state at two instants by value. Each <code>Change</code> has <code>before</code>, <code>after</code> (<code>None</code> if no historized field
+had a value then) and the list of changed fields. An instance is included if it matches the filter at either
+instant. A vessel registered inside the window has no <code>before</code>, a vessel closed inside it has no <code>after</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="ties-and-relations"><a class="header" href="#ties-and-relations">Ties and relations</a></h1>
+<p>A tie is a relationship between anchors, and sometimes knots. You use it as navigation or through its roles.
+You never name a tie table. The design is in <a href="design/adr/0013-ties-at-runtime.html">ADR 0013</a>.</p>
+<h2 id="navigation"><a class="header" href="#navigation">Navigation</a></h2>
+<p>A role’s <code>navigates</code> name gives an entity a way to reach its partners. <code>Vessel</code> has <code>home_port</code> and <code>trips</code>,
+<code>Harbour</code> has <code>home_fleet</code> and <code>landings</code>.</p>
+<pre><code class="language-rust ignore">let home = catalog.entity("Vessel")?.navigation("home_port")?;   // to-one
+let fleet = catalog.entity("Harbour")?.navigation("home_fleet")?; // to-many
+
+// Where is the vessel based now, and in 1975? The partner comes back as a query.
+let port = home.find_related(kestrel).one(&amp;db).await?;
+let then = home.find_related(kestrel).linked_at(date(1975, 1, 1)).one(&amp;db).await?;
+
+// Which vessels are based in Peterhead? Filters, ordering, paging and count compose.
+let vessels = fleet.find_related(peterhead).filter(Filter::eq("vessel_type", "Trawler")).all(&amp;db).await?;
+
+// Move the home port, with the move recorded at its historical date.
+home.link(kestrel, peterhead).valid_from(date(1979, 5, 2)).exec(&amp;db).await?;
+home.unlink(kestrel, peterhead).valid_from(date(1990, 1, 1)).exec(&amp;db).await?;</code></pre>
+<p>A navigation is <strong>to-one</strong> when the entity’s role is the tie’s only identifier. It is also readable as the
+field <code>home_port_id</code>.</p>
+<h2 id="eager-loading"><a class="header" href="#eager-loading">Eager loading</a></h2>
+<pre><code class="language-rust ignore">// Trips with their catches: two queries in total, however many trips.
+let trips: Vec&lt;(Row, Vec&lt;Row&gt;)&gt; = trip
+    .find()
+    .with_related(&amp;trip.navigation("catches")?)
+    .select_related(["weight_kg"])
+    .all(&amp;db)
+    .await?;</code></pre>
+<h2 id="what-a-link-means"><a class="header" href="#what-a-link-means">What a link means</a></h2>
+<p>A tie row is identified by its <strong>identifier roles</strong>, and the other roles are its value.</p>
+<ul>
+<li>Linking a vessel to a new harbour <strong>replaces</strong> its home port from that instant on, because the vessel
+identifies the row. A harbour can still have many vessels.</li>
+<li>Historized ties follow the same interval rules as attributes (<a href="#writing-and-history">Writing and history</a>): backdating,
+merging, and a no-op when the link already holds.</li>
+<li><strong>Static ties</strong> are written once. The same link again is a no-op. A different partner for the same
+identifier, or an unlink, is <code>tie wasMadeBy is static: a link cannot change or be removed</code>.</li>
+<li><code>unlink</code> ends the link at the start instant. If the identifier is linked to a different partner, it is
+<code>NotLinked</code>, and if nothing is linked then, nothing happens.</li>
+</ul>
+<h2 id="any-arity-the-tie-handle"><a class="header" href="#any-arity-the-tie-handle">Any arity: the tie handle</a></h2>
+<p>n-ary ties and knotted roles use the tie directly, with roles by name. Knot roles take and return labels.</p>
+<pre><code class="language-rust ignore">let cast = catalog.tie("wasCast")?;
+cast.link()
+    .role("actor", actor).role("production", film).role("character", hamlet).role("rating", "good")
+    .valid_from(date(1948, 1, 1))
+    .exec(&amp;db).await?;
+
+let current = cast.find().role("production", film).all(&amp;db).await?;          // current links
+let in_1950 = cast.find().role("actor", actor).linked_at(date(1950, 1, 1)).all(&amp;db).await?;
+let every_interval = cast.find().history().all(&amp;db).await?;                   // with from and to</code></pre>
+<h2 id="time"><a class="header" href="#time">Time</a></h2>
+<p><code>as_of</code> reads the whole query at a time, partners and links included
+(<a href="#time-travel-as_of-history-diff">Time travel</a>). <code>linked_at</code> reads only the tie as of a time and leaves the partners’
+fields current.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="migrations-and-schema-evolution"><a class="header" href="#migrations-and-schema-evolution">Migrations and schema evolution</a></h1>
+<p>Evolution is add-only, as in Anchor Modeling: a new model version adds anchors, attributes, knots, knot values
+and ties as new tables, and existing tables are never altered. The rules are in
+<a href="design/adr/0016-schema-evolution.html">ADR 0016</a>.</p>
+<pre><code class="language-rust ignore">use sea_orm_migration::prelude::*;
+use seaorm_anchor_migration::{migrations, Force, ModelVersion};
+
+pub struct Migrator;
+
+#[async_trait::async_trait]
+impl MigratorTrait for Migrator {
+    fn migrations() -&gt; Vec&lt;Box&lt;dyn MigrationTrait&gt;&gt; {
+        migrations(&amp;AnchorNaming, vec![
+            ModelVersion::new("m20261201_000001_maritime_v1", maritime_v1()),
+            ModelVersion::new("m20270115_000001_maritime_v2", maritime_v2()),
+            // A destructive change must say so:
+            ModelVersion::new("m20270301_000001_maritime_v3", maritime_v3()).force(Force::none().allow_drops()),
+        ]).expect("the model versions are valid")
+    }
+}</code></pre>
+<p>The first version creates everything, each next one is the difference to the previous. A model has a <code>version</code>
+that must increase. Problems are errors when the list is built, so a bad change never reaches a database.</p>
+<h2 id="what-happens-to-a-change"><a class="header" href="#what-happens-to-a-change">What happens to a change</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Change</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>New knot, knot value, anchor, attribute, tie</td><td>Automatic. New tables, seed rows and indexes, and the views of the affected anchors are replaced</td></tr>
+<tr><td><code>required</code> or navigation name changed</td><td>Automatic. Only views and functions change</td></tr>
+<tr><td>Remove an anchor, attribute, tie, knot, knot value</td><td>Needs <code>Force::allow_drops()</code> (or <code>allow_knot_value_edits()</code> for a value). Cannot be rolled back</td></tr>
+<tr><td>Edit a knot label</td><td>Needs <code>Force::allow_knot_value_edits()</code></td></tr>
+<tr><td>Static to historized, or back</td><td>Needs <code>Force::allow_historization_changes()</code>. Static to historized keeps each value from when it was loaded, the other way keeps only the current value</td></tr>
+<tr><td>Rename (descriptor changed)</td><td>Rejected: names are identity</td></tr>
+<tr><td>Attribute type changed</td><td>Rejected: add a new attribute and remove the old one</td></tr>
+<tr><td>Roles of a tie changed</td><td>Rejected</td></tr>
+<tr><td>Naming strategy changed</td><td>Rejected: it would rename every table</td></tr>
+</tbody>
+</table>
+</div>
+<p>The messages say what to do instead:</p>
+<pre><code class="language-text">these model changes cannot be migrated:
+  - renaming attribute Vessel.name to Vessel.title: names are identity, so this is a different object
+    and the old one stays. Keep the old name, or add the new object next to it and remove the old one
+    with an explicit force
+these model changes destroy or rewrite data and need an explicit force:
+  - removing attribute Vessel.flag (FLG): drops its table and all its history. It looks like a rename
+    to flag (FLX), and names are identity (allow with Force::allow_drops())
+</code></pre>
+<h2 id="seeing-a-migration"><a class="header" href="#seeing-a-migration">Seeing a migration</a></h2>
+<p><code>evolve(&amp;old, &amp;AnchorNaming, &amp;new, &amp;AnchorNaming, &amp;Force::none())</code> returns an <code>Evolution</code> whose <code>script()</code> is
+the SQL with a comment per step, and <code>down_sql()</code> is the way back, or an error naming the step that destroyed
+data.</p>
+<h2 id="what-the-database-records"><a class="header" href="#what-the-database-records">What the database records</a></h2>
+<p>Every migration records the model and the naming it deployed in <code>&lt;schema&gt;.anchor_model_history</code>.</p>
+<pre><code class="language-rust ignore">verify(&amp;db, &amp;model, &amp;AnchorNaming).await?;   // at startup: is the database what the code expects?
+let evolution = evolve_from_database(&amp;db, &amp;next_model, &amp;AnchorNaming, &amp;Force::none()).await?;</code></pre>
+<p><code>verify</code> reports a database that is behind or ahead of the code, or that was created with other names.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="escape-hatch-physical-tables"><a class="header" href="#escape-hatch-physical-tables">Escape hatch: physical tables</a></h1>
+<p>The generated tables are ordinary Postgres tables, so they can be used as plain SeaORM entities. This is
+<strong>opt-in and advanced</strong>: the normal API never needs it, and it does not apply the history rules.</p>
+<p>The names are the ones the naming strategy produces (<a href="#naming-conventions">Naming conventions</a>): the table
+<code>vs_nam_vessel_name</code> holds the names of vessels, with the columns <code>vs_id</code>, <code>value</code> and <code>valid_during</code>.
+<code>catalog.plan()</code> lists every table and column.</p>
+<pre><code class="language-rust ignore">pub mod vessel_name {
+    use super::*;
+
+    /// `valid_during` is carried as the text form of the range (`[from,to)`): `sea-query-sqlx`
+    /// 0.9.1 cannot bind range values, so the column is cast on select and on save.
+    #[derive(Clone, Debug, PartialEq, DeriveEntityModel)]
+    #[sea_orm(table_name = "vs_nam_vessel_name")]
+    pub struct Model {
+        #[sea_orm(primary_key, auto_increment = false)]
+        pub vs_id: i64,
+        pub value: String,
+        #[sea_orm(
+            primary_key,
+            auto_increment = false,
+            column_type = "custom(\"tstzrange\")",
+            select_as = "text",
+            save_as = "tstzrange"
+        )]
+        pub valid_during: String,
+    }
+
+    #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
+    pub enum Relation {}
+
+    impl ActiveModelBehavior for ActiveModel {}
+}</code></pre>
+<pre><code class="language-rust ignore">let rows = vessel_name::Entity::find()
+    .filter(vessel_name::Column::VsId.eq(kestrel))
+    .order_by_asc(vessel_name::Column::ValidDuring)
+    .all(&amp;db)
+    .await?;
+// vs_nam_vessel_name: Kestrel ["1958-06-14 00:00:00+00","1974-03-01 00:00:00+00")
+// vs_nam_vessel_name: Silver Dawn ["1974-03-01 00:00:00+00",)</code></pre>
+<p>Things to know:</p>
+<ul>
+<li><strong>Ranges are text.</strong> <code>sea-query-sqlx</code> 0.9.1 cannot bind a range value, so <code>valid_during</code> is mapped as a <code>String</code>
+with <code>select_as = "text"</code> and <code>save_as = "tstzrange"</code>.</li>
+<li><strong>Qualify the schema.</strong> Use <code>schema_name = "..."</code> on the entity, or put the schema on the connection’s
+<code>search_path</code> as the example does.</li>
+<li><strong>Reads are safe, writes are on your own.</strong> The database still rejects overlapping intervals, but the rules that
+merge equal neighbours, fill gaps and close the open row live in the runtime layer. Write through the logical API.</li>
+<li><strong>Views and functions</strong> (<code>lvs_vessel</code>, <code>pvs_vessel(ts)</code>, <code>dvs_vessel(t1, t2)</code>) can be mapped the same way for
+reporting tools (<a href="#generated-schema">Generated schema</a>).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="attribute-and-role-options"><a class="header" href="#attribute-and-role-options">Attribute and role options</a></h1>
+<p>The derive macros take the options below (<a href="design/adr/0014-derive-macro-syntax.html">ADR 0014</a>). The builder API
+has the same options as methods.</p>
+<h2 id="deriveknot-on-an-enum"><a class="header" href="#deriveknot-on-an-enum"><code>#[derive(Knot)]</code> on an enum</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Where</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>mnemonic = "VTY"</code></td><td><code>#[knot(...)]</code></td><td>Required. 2 to 5 ASCII letters or digits, starting with a letter. Part of the table name</td></tr>
+<tr><td><code>descriptor = "VesselType"</code></td><td><code>#[knot(...)]</code></td><td>Default: the type name</td></tr>
+<tr><td><code>label = "Purse seiner"</code></td><td>variant</td><td>The stored text. Default: the variant name in sentence case</td></tr>
+</tbody>
+</table>
+</div>
+<p>Ids are 1, 2, 3 in declaration order, so add new variants at the end.</p>
+<h2 id="deriveanchor-on-a-struct"><a class="header" href="#deriveanchor-on-a-struct"><code>#[derive(Anchor)]</code> on a struct</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Where</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>mnemonic = "VS"</code></td><td><code>#[anchor(...)]</code></td><td>Required</td></tr>
+<tr><td><code>descriptor = "Vessel"</code></td><td><code>#[anchor(...)]</code></td><td>Default: the type name</td></tr>
+<tr><td><code>id: AnchorId</code></td><td>field</td><td>The key. Required, never an attribute</td></tr>
+</tbody>
+</table>
+</div>
+<p>Per field, <code>#[attr(...)]</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>mnemonic = "NAM"</code></td><td>Required. Unique within the anchor</td></tr>
+<tr><td><code>historized</code> or <code>static</code></td><td>Exactly one. Historized keeps every value with its interval, static is written once</td></tr>
+<tr><td><code>knot = VesselType</code></td><td>The field holds a knot value. The Rust type is the knot enum</td></tr>
+<tr><td><code>datatype = "..."</code></td><td>The database type, when the Rust type does not decide it</td></tr>
+<tr><td><code>descriptor = "..."</code></td><td>The logical field name. Default: the field name</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>Option&lt;T&gt;</code> fields are optional attributes. Any other type is required: it must be given on insert and cannot be
+cleared.</p>
+<h3 id="rust-types-and-database-types"><a class="header" href="#rust-types-and-database-types">Rust types and database types</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Rust</th><th>Postgres</th><th><code>datatype</code></th></tr>
+</thead>
+<tbody>
+<tr><td><code>String</code></td><td><code>text</code></td><td><code>text</code></td></tr>
+<tr><td><code>bool</code></td><td><code>boolean</code></td><td><code>bool</code></td></tr>
+<tr><td><code>i16</code>, <code>i32</code>, <code>i64</code></td><td><code>smallint</code>, <code>integer</code>, <code>bigint</code></td><td><code>smallint</code>, <code>int</code>, <code>bigint</code></td></tr>
+<tr><td><code>Decimal</code></td><td><code>numeric</code></td><td><code>decimal</code>, <code>decimal(p,s)</code></td></tr>
+<tr><td><code>f32</code>, <code>f64</code></td><td><code>real</code>, <code>double precision</code></td><td><code>float</code>, <code>double</code></td></tr>
+<tr><td><code>NaiveDate</code></td><td><code>date</code></td><td><code>date</code></td></tr>
+<tr><td><code>DateTime&lt;Utc&gt;</code></td><td><code>timestamptz</code></td><td><code>timestamp</code></td></tr>
+<tr><td><code>Uuid</code></td><td><code>uuid</code></td><td><code>uuid</code></td></tr>
+<tr><td><code>serde_json::Value</code></td><td><code>jsonb</code></td><td><code>json</code></td></tr>
+<tr><td><code>Vec&lt;u8&gt;</code></td><td><code>bytea</code></td><td><code>bytes</code></td></tr>
+<tr><td>any, as <code>String</code></td><td>the named type, read as text</td><td><code>custom(point)</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="derivetie-on-a-struct"><a class="header" href="#derivetie-on-a-struct"><code>#[derive(Tie)]</code> on a struct</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Where</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>descriptor = "isHomePortOf"</code></td><td><code>#[tie(...)]</code></td><td>Default: the type name</td></tr>
+<tr><td><code>historized</code></td><td><code>#[tie(...)]</code></td><td>The tie keeps history. Default: static</td></tr>
+<tr><td><code>anchor = Vessel</code> or <code>knot = Kind</code></td><td><code>#[role(...)]</code></td><td>What plays the role. Exactly one</td></tr>
+<tr><td><code>identifier</code></td><td><code>#[role(...)]</code></td><td>Part of what makes a link unique. At least one, and an anchor</td></tr>
+<tr><td><code>navigates = "home_port"</code></td><td><code>#[role(...)]</code></td><td>A navigation on the role’s anchor to the other partners</td></tr>
+<tr><td><code>name = "parent"</code></td><td><code>#[role(...)]</code></td><td>Needed when the same anchor plays two roles</td></tr>
+</tbody>
+</table>
+</div>
+<p>A tie needs at least two roles. Role order is part of the table name.</p>
+<h2 id="columns"><a class="header" href="#columns">Columns</a></h2>
+<p><code>vessel::Column</code> is generated for each anchor, with a variant per field in <code>PascalCase</code> plus <code>Id</code>. A column has
+<code>eq</code>, <code>ne</code>, <code>lt</code>, <code>lte</code>, <code>gt</code>, <code>gte</code>, <code>between</code>, <code>is_in</code>, <code>is_null</code>, <code>is_not_null</code> and <code>like</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="generated-schema"><a class="header" href="#generated-schema">Generated schema</a></h1>
+<p><code>seaorm_anchor_postgres::plan(&amp;model, AnchorNaming)</code> returns a <code>Plan</code>: tables with columns,
+constraints and indexes as data. <code>Plan::to_sql()</code> renders it as one script, and <code>Plan::statements()</code>
+as separate statements. The rules are in <a href="design/adr/0009-physical-schema-rules.html">ADR 0009</a>.</p>
+<p>The output depends only on the model, not on declaration order. Knots and anchors are ordered by
+mnemonic, attributes by mnemonic within their anchor, and ties by table name. Every object is
+schema-qualified.</p>
+<h2 id="what-each-construct-becomes"><a class="header" href="#what-each-construct-becomes">What each construct becomes</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Construct</th><th>Table</th><th>Key</th><th>Extra</th></tr>
+</thead>
+<tbody>
+<tr><td>Knot</td><td><code>vty_vessel_type</code></td><td><code>vty_id smallint</code></td><td><code>unique (value)</code>, seeded rows, no metadata</td></tr>
+<tr><td>Anchor</td><td><code>vs_vessel</code></td><td><code>vs_id bigint generated always as identity</code></td><td>metadata columns</td></tr>
+<tr><td>Static attribute</td><td><code>vs_blt_vessel_year_built</code></td><td><code>primary key (vs_id)</code></td><td>index on <code>value</code></td></tr>
+<tr><td>Historized attribute</td><td><code>vs_nam_vessel_name</code></td><td><code>primary key (vs_id, valid_during without overlaps)</code></td><td><code>valid_during tstzrange</code>, check, one open row, partial index on <code>value</code></td></tr>
+<tr><td>Knotted attribute</td><td><code>vs_typ_vessel_vessel_type</code></td><td>as above</td><td><code>vty_id smallint</code> instead of <code>value</code></td></tr>
+<tr><td>Tie</td><td><code>vs_is_home_port_of_hb</code></td><td>identifier roles (plus <code>valid_during</code> when historized)</td><td>foreign key and index per role</td></tr>
+</tbody>
+</table>
+</div>
+<p>Historized tables need the <code>btree_gist</code> extension, which the script creates when it is needed.</p>
+<h2 id="type-mapping"><a class="header" href="#type-mapping">Type mapping</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model type</th><th>Postgres</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Text</code></td><td><code>text</code></td></tr>
+<tr><td><code>Bool</code></td><td><code>boolean</code></td></tr>
+<tr><td><code>SmallInt</code>, <code>Int</code>, <code>BigInt</code></td><td><code>smallint</code>, <code>integer</code>, <code>bigint</code></td></tr>
+<tr><td><code>Decimal</code></td><td><code>numeric</code>, <code>numeric(p)</code>, <code>numeric(p,s)</code></td></tr>
+<tr><td><code>Float</code>, <code>Double</code></td><td><code>real</code>, <code>double precision</code></td></tr>
+<tr><td><code>Date</code>, <code>Timestamp</code></td><td><code>date</code>, <code>timestamptz</code></td></tr>
+<tr><td><code>Uuid</code></td><td><code>uuid</code></td></tr>
+<tr><td><code>Json</code></td><td><code>jsonb</code></td></tr>
+<tr><td><code>Bytes</code></td><td><code>bytea</code></td></tr>
+<tr><td><code>Custom(t)</code></td><td><code>t</code>, verbatim</td></tr>
+</tbody>
+</table>
+</div>
+<p>Anchor keys are <code>bigint</code>, knot keys <code>smallint</code>, valid time <code>tstzrange</code>.</p>
+<h2 id="indexes"><a class="header" href="#indexes">Indexes</a></h2>
+<p>Scalar attribute values get a B-tree index, partial on open rows when the attribute is historized.
+<code>jsonb</code>, <code>bytea</code> and custom types are not indexed. Ties get an index on every role column that the
+primary key does not lead with. Range predicates use the GiST index behind the temporal primary key.</p>
+<h2 id="read-surface"><a class="header" href="#read-surface">Read surface</a></h2>
+<p>Every anchor gets a view and two functions (<a href="design/adr/0010-read-surface.html">ADR 0010</a>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Object</th><th>Example</th><th>Returns</th></tr>
+</thead>
+<tbody>
+<tr><td>Latest view</td><td><code>lvs_vessel</code></td><td>One row per vessel from the open rows</td></tr>
+<tr><td>Point in time</td><td><code>pvs_vessel(ts)</code></td><td>The same columns as of <code>ts</code> (ranges are <code>[from, to)</code>)</td></tr>
+<tr><td>Difference</td><td><code>dvs_vessel(t1, t2)</code></td><td>Vessels that changed, with <code>{column}_before</code> and <code>{column}_after</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Columns are the key, then each attribute by its snake_case descriptor (knotted attributes show the knot
+value), then to-one tie navigations as <code>{navigation}_id</code> (<code>home_port_id</code>). Anything not recorded is <code>NULL</code>,
+and every anchor appears. The functions are <code>stable</code> SQL functions with schema-qualified bodies.</p>
+<pre><code class="language-sql">select name, vessel_type, home_port_id from maritime.lvs_vessel where vs_id = 1;
+select * from maritime.pvs_vessel('1975-06-01') where vs_id = 1;
+select vs_id, name_before, name_after from maritime.dvs_vessel('1970-01-01', '1980-01-01');
+</code></pre>
+<p>The views join every attribute table. The runtime layer rewrites queries to join only the tables it
+needs, so the view is meant for SQL clients and as a fallback.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="naming-conventions"><a class="header" href="#naming-conventions">Naming conventions</a></h1>
+<p>Every physical name comes from a <code>NamingStrategy</code> in <code>seaorm-anchor-model</code>. The rules are in the
+<a href="#seaorm-anchor--project-scope-draft">project scope, section 5.1</a>, and the decision record is
+<a href="design/adr/0007-naming-and-metadata.html">ADR 0007</a>. This page covers how the code applies them.</p>
+<h2 id="presets"><a class="header" href="#presets">Presets</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Object</th><th><code>AnchorNaming</code> (default)</th><th><code>ReadableNaming</code></th></tr>
+</thead>
+<tbody>
+<tr><td>Anchor</td><td><code>vs_vessel</code></td><td><code>vessel</code></td></tr>
+<tr><td>Attribute</td><td><code>vs_nam_vessel_name</code></td><td><code>vessel_name</code></td></tr>
+<tr><td>Knotted attribute</td><td><code>vs_typ_vessel_vessel_type</code></td><td><code>vessel_vessel_type</code></td></tr>
+<tr><td>Knot</td><td><code>vty_vessel_type</code></td><td><code>vessel_type</code></td></tr>
+<tr><td>Binary tie</td><td><code>vs_is_home_port_of_hb</code></td><td><code>vessel_is_home_port_of_harbour</code></td></tr>
+<tr><td>N-ary tie</td><td><code>ac_pr_ch_was_cast</code></td><td><code>actor_production_character_was_cast</code></td></tr>
+<tr><td>Key column</td><td><code>vs_id</code></td><td><code>vessel_id</code></td></tr>
+<tr><td>Latest view, point-in-time, difference</td><td><code>lvs_vessel</code>, <code>pvs_vessel</code>, <code>dvs_vessel</code></td><td><code>vessel_latest</code>, <code>vessel_at</code>, <code>vessel_diff</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The knotted attribute follows the attribute pattern <code>{am}_{atm}_{anchor}_{attr}</code> literally, so an
+attribute called <code>vessel_type</code> on <code>Vessel</code> gives <code>vs_typ_vessel_vessel_type</code>. Name the attribute
+<code>type</code> to get <code>vs_typ_vessel_type</code>.</p>
+<p>Constraint names (<code>pk_</code>, <code>fk_</code>, <code>ex_</code>, <code>ix_</code>), the <code>value</code> and <code>valid_during</code> columns and the
+<code>metadata_batch</code>, <code>metadata_source</code>, <code>metadata_loaded_at</code> set are the same in both presets.</p>
+<h2 id="length-limit"><a class="header" href="#length-limit">Length limit</a></h2>
+<p>Postgres cuts identifiers at 63 bytes. <code>shorten</code> keeps names of up to 63 bytes as they are. A longer
+name is cut to 54 bytes and gets <code>_</code> plus the first 8 hex characters of the SHA-256 of the full name.
+Constraint names are built from the already shortened table name, then shortened again.</p>
+<h2 id="collisions"><a class="header" href="#collisions">Collisions</a></h2>
+<p><code>Namer::new(&amp;model, strategy)</code> names every object and returns an error listing each pair that would
+share a name. Tables, views and the constraints that create indexes share one namespace. Functions have
+their own. Foreign key names are scoped to their table. Two roles of one tie must also get different
+columns.</p>
+<h2 id="recording-the-strategy"><a class="header" href="#recording-the-strategy">Recording the strategy</a></h2>
+<p><code>Namer::fingerprint()</code> hashes the strategy id, the schema and every generated name. Store it next to
+<code>AnchorModel::fingerprint()</code>. If it differs while the model fingerprint is the same, the naming changed
+and physical objects would be renamed, which is a breaking change.</p>
+<p>To print every name for the maritime model: <code>cargo run -p seaorm-anchor-model --example names</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="query-api"><a class="header" href="#query-api">Query API</a></h1>
+<p>A reference of the runtime API in <code>seaorm-anchor-orm</code> (re-exported as <code>seaorm_anchor::orm</code>). The guides explain
+how it fits together.</p>
+<h2 id="catalog-and-entities"><a class="header" href="#catalog-and-entities">Catalog and entities</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>Catalog::new(model, naming)</code></td><td>Plan a model for use. Build it once</td></tr>
+<tr><td><code>catalog.entity("Vessel")</code></td><td>An <code>Entity</code>, by descriptor, snake_case or mnemonic</td></tr>
+<tr><td><code>catalog.tie("isHomePortOf")</code></td><td>A <code>Tie</code>, by descriptor or snake_case</td></tr>
+<tr><td><code>catalog.find::&lt;T&gt;()</code>, <code>find_by_id::&lt;T&gt;(id)</code></td><td>A typed query for a derived struct</td></tr>
+<tr><td><code>catalog.insert_entity(&amp;t)</code>, <code>update_entity(id, &amp;t)</code></td><td>A typed write</td></tr>
+<tr><td><code>entity.find()</code>, <code>find_by_id(id)</code></td><td>An untyped <code>Select</code></td></tr>
+<tr><td><code>entity.insert()</code>, <code>update(id)</code>, <code>close(id)</code>, <code>purge(id)</code></td><td>Writes</td></tr>
+<tr><td><code>entity.navigation("home_port")</code>, <code>navigations()</code></td><td>Navigations through binary ties</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="select"><a class="header" href="#select">Select</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>select([..])</code></td><td>Only these fields</td></tr>
+<tr><td><code>filter(Filter)</code></td><td>Combine with <code>and</code></td></tr>
+<tr><td><code>order_by_asc(f)</code>, <code>order_by_desc(f)</code>, <code>limit(n)</code>, <code>offset(n)</code></td><td>Order and page. Results always end in <code>id</code></td></tr>
+<tr><td><code>as_of(t)</code>, <code>strict()</code></td><td>The state at <code>t</code>. <code>strict</code> fails before the first record</td></tr>
+<tr><td><code>all(db)</code>, <code>one(db)</code>, <code>count(db)</code></td><td>Run</td></tr>
+<tr><td><code>all_as::&lt;T&gt;(db)</code>, <code>one_as::&lt;T&gt;(db)</code></td><td>Run for exactly the fields of a <code>FromRow</code> type</td></tr>
+<tr><td><code>history()</code>, <code>changed_between(t1, t2)</code></td><td>States over time, and what changed</td></tr>
+<tr><td><code>with_related(&amp;nav)</code></td><td>Load partners in one more query</td></tr>
+<tr><td><code>join_count()</code>, <code>sql()</code></td><td>Inspect</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="filter"><a class="header" href="#filter">Filter</a></h2>
+<p><code>eq</code>, <code>ne</code>, <code>lt</code>, <code>lte</code>, <code>gt</code>, <code>gte</code>, <code>between</code>, <code>is_in</code>, <code>is_null</code>, <code>is_not_null</code>, <code>like</code>, combined with <code>and</code>, <code>or</code>,
+<code>negate</code>. The key is the field <code>id</code>. A knot field is compared with its label. Comparisons follow SQL, so a missing
+value matches neither <code>eq</code> nor <code>ne</code>.</p>
+<h2 id="rows-and-values"><a class="header" href="#rows-and-values">Rows and values</a></h2>
+<p><code>Row::id()</code>, <code>Row::get(field)</code>, <code>Row::value::&lt;T&gt;(field)</code> (<code>None</code> for a missing value), <code>Row::knot::&lt;E&gt;(field)</code>.
+<code>Value</code> is <code>Null</code>, <code>Bool</code>, <code>SmallInt</code>, <code>Int</code>, <code>BigInt</code>, <code>Decimal</code>, <code>Float</code>, <code>Double</code>, <code>Text</code>, <code>Date</code>, <code>Timestamp</code>,
+<code>Uuid</code>, <code>Json</code> or <code>Bytes</code>. Knot values and custom types are read as <code>Text</code>.</p>
+<h2 id="writes"><a class="header" href="#writes">Writes</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>Insert::set(f, v)</code>, <code>valid_from(t)</code>, <code>exec(db)</code></td><td>Returns the new key</td></tr>
+<tr><td><code>Update::set(f, v)</code>, <code>clear(f)</code>, <code>valid_from(t)</code>, <code>exec(db)</code></td><td>Returns a <code>WriteReport</code> of written and unchanged fields</td></tr>
+<tr><td><code>Close::valid_from(t)</code>, <code>exec(db)</code></td><td>End the history from <code>t</code></td></tr>
+<tr><td><code>Purge::exec(db)</code></td><td>Physically remove an instance and its history</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="ties"><a class="header" href="#ties">Ties</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><code>tie.link()</code>, <code>unlink()</code></td><td><code>.role(name, value)</code>, <code>.valid_from(t)</code>, <code>.exec(db)</code></td></tr>
+<tr><td><code>tie.find()</code></td><td><code>.role(..)</code>, <code>.linked_at(t)</code>, <code>.history()</code>, <code>.all(db)</code></td></tr>
+<tr><td><code>nav.find_related(id)</code></td><td>A <code>Select</code> over the partner entity</td></tr>
+<tr><td><code>nav.link(id, partner)</code>, <code>nav.unlink(id, partner)</code></td><td>Link builders</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="errors"><a class="header" href="#errors">Errors</a></h2>
+<p><code>ReadError</code>, <code>WriteError</code> and <code>CatalogError</code> name entities and fields, never tables. They are
+<code>#[non_exhaustive]</code>, so match with a wildcard arm.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="command-line"><a class="header" href="#command-line">Command line</a></h1>
+<p><code>seaorm-anchor</code> (crate <code>seaorm-anchor-cli</code>) works on model snapshots, so it needs no access to your code. The
+design is in <a href="design/adr/0017-command-line-tool.html">ADR 0017</a>.</p>
+<p>Write a snapshot from Rust, for example in a test, and commit it next to your migrations:</p>
+<pre><code class="language-rust ignore">std::fs::write("model/maritime.v2.json", model.to_json())?;</code></pre>
+<h2 id="commands"><a class="header" href="#commands">Commands</a></h2>
+<pre><code class="language-text">seaorm-anchor example [--revision 1|2|3]
+seaorm-anchor generate MODEL [--naming anchor|readable] [-o FILE]
+seaorm-anchor diff OLD NEW [--allow-drops] [--allow-historization-changes] [--allow-knot-value-edits]
+                           [--naming N] [--new-naming N] [--sql [--down]]
+seaorm-anchor check MODEL [--naming N] [--database-url URL]
+</code></pre>
+<p><strong>generate</strong> prints the Postgres DDL of a model.</p>
+<p><strong>diff</strong> classifies each change between two versions and prints the migration, or explains why there is none.
+<code>--sql</code> prints only the statements, so you can pipe them into <code>psql</code>, and with <code>--down</code> the rollback.</p>
+<pre><code class="language-text">$ seaorm-anchor diff v1.json v2.json
+5 change(s):
+  - new value "Tug" (id 8) of knot VesselType
+  - new anchor Crew (CR) with 1 attribute(s)
+  ...
+-- model version 1 to 2
+
+-- drop the view and functions of vs_vessel
+...
+-- the migration can be rolled back
+</code></pre>
+<pre><code class="language-text">$ seaorm-anchor diff v1.json renamed.json
+these model changes cannot be migrated:
+  - renaming attribute Vessel.name to Vessel.title: names are identity, so this is a different object ...
+$ echo $?
+1
+</code></pre>
+<p><strong>check</strong> validates a model and the names it produces (collisions, the 63 byte limit) and prints its
+fingerprint. With <code>--database-url</code> it also checks that the database holds exactly this model with this naming.
+The database is never contacted unless you pass the flag.</p>
+<h2 id="exit-codes"><a class="header" href="#exit-codes">Exit codes</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Code</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>Success</td></tr>
+<tr><td>1</td><td>The model, the change or the database has a problem: invalid model, rejected change, a force that is missing, a database that does not match</td></tr>
+<tr><td>2</td><td>The command line or a file could not be used: bad arguments, unreadable file, no connection</td></tr>
+</tbody>
+</table>
+</div>
+<p>The tool applies nothing. Apply migrations with the application’s <code>Migrator</code>
+(<a href="#migrations-and-schema-evolution">Migrations</a>), or pipe <code>diff --sql</code> into your own process.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="performance"><a class="header" href="#performance">Performance</a></h1>
+<p>Measured with <code>cargo run --release -p seaorm-anchor-orm --example benchmark</code> on a laptop (Apple silicon), Postgres
+18.6 in a container, one client, warm cache.</p>
+<p><strong>Data</strong>: 100000 vessels, each with two names, two types, two home ports, a length (70 percent), a flag
+(50 percent) and a year. The <strong>baseline</strong> is one flat table with the current state only, indexed like the
+generated tables. It cannot answer a question about the past. All statements, including the baselines, are
+prepared with bound parameters. Numbers are relative cost, not capacity.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Operation</th><th>Variant</th><th style="text-align: right">p50 ms</th><th style="text-align: right">p95 ms</th></tr>
+</thead>
+<tbody>
+<tr><td>by key, all fields</td><td>flat table</td><td style="text-align: right">0.195</td><td style="text-align: right">0.247</td></tr>
+<tr><td>by key, all fields</td><td>latest view</td><td style="text-align: right">0.199</td><td style="text-align: right">0.476</td></tr>
+<tr><td>by key, all fields</td><td>logical API</td><td style="text-align: right">0.197</td><td style="text-align: right">0.442</td></tr>
+<tr><td>by name</td><td>flat table</td><td style="text-align: right">0.165</td><td style="text-align: right">0.293</td></tr>
+<tr><td>by name</td><td>latest view</td><td style="text-align: right">0.195</td><td style="text-align: right">0.905</td></tr>
+<tr><td>by name</td><td>logical API</td><td style="text-align: right">0.200</td><td style="text-align: right">0.927</td></tr>
+<tr><td>page of 50 by type and year</td><td>flat table</td><td style="text-align: right">6.245</td><td style="text-align: right">6.964</td></tr>
+<tr><td>page of 50 by type and year</td><td>latest view</td><td style="text-align: right">1.550</td><td style="text-align: right">1.754</td></tr>
+<tr><td>page of 50 by type and year</td><td>logical API</td><td style="text-align: right">1.756</td><td style="text-align: right">3.819</td></tr>
+<tr><td>50 names only, ordered by name</td><td>flat table</td><td style="text-align: right">0.218</td><td style="text-align: right">0.291</td></tr>
+<tr><td>50 names only, ordered by name</td><td>latest view</td><td style="text-align: right">77.108</td><td style="text-align: right">84.174</td></tr>
+<tr><td>50 names only, ordered by name</td><td>logical API</td><td style="text-align: right">16.007</td><td style="text-align: right">17.575</td></tr>
+<tr><td>count by type</td><td>flat table</td><td style="text-align: right">0.614</td><td style="text-align: right">0.704</td></tr>
+<tr><td>count by type</td><td>logical API</td><td style="text-align: right">4.780</td><td style="text-align: right">5.330</td></tr>
+<tr><td>insert a vessel (4 fields)</td><td>flat table</td><td style="text-align: right">0.551</td><td style="text-align: right">1.019</td></tr>
+<tr><td>insert a vessel (4 fields)</td><td>logical API</td><td style="text-align: right">1.275</td><td style="text-align: right">1.442</td></tr>
+<tr><td>rename a vessel</td><td>flat table</td><td style="text-align: right">0.518</td><td style="text-align: right">0.664</td></tr>
+<tr><td>rename a vessel (keeps history)</td><td>logical API</td><td style="text-align: right">0.910</td><td style="text-align: right">1.084</td></tr>
+<tr><td>state in 1995 by key</td><td>point-in-time function</td><td style="text-align: right">0.190</td><td style="text-align: right">0.452</td></tr>
+<tr><td>state in 1995 by key</td><td>logical API <code>as_of</code></td><td style="text-align: right">0.201</td><td style="text-align: right">0.425</td></tr>
+<tr><td>history of one vessel</td><td>logical API <code>history</code></td><td style="text-align: right">0.226</td><td style="text-align: right">0.349</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="reading-the-numbers"><a class="header" href="#reading-the-numbers">Reading the numbers</a></h2>
+<ul>
+<li><strong>Lookups by key or by current name cost the same</strong> as on a flat table, about 0.2 ms, because each attribute table
+is reached through its primary key or its partial value index.</li>
+<li><strong>Filtered pages are competitive</strong> (1.8 against 6.2 ms here, where the flat table scans), because the filter is
+answered by small tables.</li>
+<li><strong>Writes cost about twice as much</strong>: an insert is an anchor row plus a row per field in a transaction, and a rename
+that keeps history reads the field’s intervals and rewrites two rows.</li>
+<li><strong>Time travel costs nothing extra</strong> for one instance: <code>as_of</code> and <code>history</code> by key use the same indexes.</li>
+<li><strong>Reading only names</strong> through the logical API is 5x faster than through the latest view, because only the name
+table is joined.</li>
+</ul>
+<h2 id="known-limits"><a class="header" href="#known-limits">Known limits</a></h2>
+<ul>
+<li><strong>Ordering the whole table by a field</strong> (<code>50 names only</code>: 16 ms against 0.2 ms) needs the field of every instance
+before it can sort, because the anchor table drives the join. Filter first, or page by key.</li>
+<li><strong>Counting by a field</strong> is a join and an aggregate (4.8 ms against 0.6 ms). Keep the filter selective, or count
+with a key range.</li>
+<li><strong>A history over many instances</strong> reads whole interval tables. Filter on the key.</li>
+<li><strong>The latest view joins every attribute</strong>, which is why reads go through the rewriter and not the view.</li>
+</ul>
+<p>A bigger machine, a colder cache or more attributes change the absolute numbers. Run the example against your own
+model shape before relying on them.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="architecture"><a class="header" href="#architecture">Architecture</a></h1>
+<p>The model is the single source of truth. Everything else is generated from it
+(<a href="design/adr/0003-codegen-strategy.html">ADR 0003</a>).</p>
+<pre class="mermaid">flowchart LR
+    B[Builder or derive macros] --&gt; M[AnchorModel]
+    M --&gt;|validate| M
+    M --&gt; N[NamingStrategy]
+    N --&gt; P[Plan]
+    P --&gt; S[SQL script]
+    P --&gt; R[Runtime reads and writes]
+</pre>
+
+<h2 id="crates"><a class="header" href="#crates">Crates</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Crate</th><th>Status</th><th>Role</th></tr>
+</thead>
+<tbody>
+<tr><td><code>seaorm-anchor-model</code></td><td>working</td><td>Metamodel, builders, validation, fingerprint, naming strategies</td></tr>
+<tr><td><code>seaorm-anchor-postgres</code></td><td>working</td><td>Physical plan and DDL for Postgres 18 or later</td></tr>
+<tr><td><code>seaorm-anchor-testing</code></td><td>working, not published</td><td>One isolated schema per test, for real-database tests</td></tr>
+<tr><td><code>seaorm-anchor-orm</code></td><td>reads and writes working</td><td>Runtime reads, writes and history rules over SeaORM</td></tr>
+<tr><td><code>seaorm-anchor-macros</code></td><td>working</td><td><code>Knot</code>, <code>Anchor</code> and <code>Tie</code> derives that describe the model</td></tr>
+<tr><td><code>seaorm-anchor-migration</code></td><td>working</td><td>Model diff, evolution plan, <code>sea-orm-migration</code> integration</td></tr>
+<tr><td><code>seaorm-anchor-cli</code></td><td>working</td><td><code>generate</code>, <code>diff</code> and <code>check</code> on JSON model snapshots</td></tr>
+<tr><td><code>seaorm-anchor</code></td><td>working</td><td>Facade, prelude and re-exports</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="from-model-to-sql"><a class="header" href="#from-model-to-sql">From model to SQL</a></h2>
+<ol>
+<li><strong>Build and validate.</strong> <code>AnchorModel::builder</code> collects anchors, knots and ties and reports every
+problem at once. A valid model has a stable fingerprint (SHA-256) over its structure.</li>
+<li><strong>Name.</strong> <code>Namer</code> applies a <code>NamingStrategy</code> (<code>AnchorNaming</code> or <code>ReadableNaming</code>), shortens names
+over 63 bytes, and rejects collisions. See <a href="#naming-conventions">Naming conventions</a>.</li>
+<li><strong>Plan.</strong> <code>seaorm_anchor_postgres::plan</code> returns a <code>Plan</code>: tables, columns, constraints and indexes
+as data, in a stable order that does not depend on declaration order.</li>
+<li><strong>Render.</strong> <code>Plan::to_sql</code> or <code>Plan::statements</code>. See <a href="#generated-schema">Generated schema</a>.</li>
+</ol>
+<p>The plan is data so later steps (migrations, diffs) can compare plans instead of parsing SQL.</p>
+<h2 id="testing"><a class="header" href="#testing">Testing</a></h2>
+<ul>
+<li>Unit and snapshot tests (<code>just test</code>) cover the model, naming and the generated SQL (<code>insta</code>).</li>
+<li>Integration tests (<code>just test-integration</code>, needs <code>just db-up</code>) apply the SQL to Postgres and check
+that the constraints reject bad history. Each test gets its own schema, so they run in parallel, and
+a leftover schema from a crashed run is removed by <code>just db-reset</code>.</li>
+</ul>
+<h2 id="reading"><a class="header" href="#reading">Reading</a></h2>
+<p><code>Catalog</code> holds the model and its plan. A query names logical fields, and the runtime builds SQL that joins only
+the attribute tables those fields need, instead of querying the latest view. See
+<a href="#reading-and-filtering">Reading and filtering</a>.</p>
+<h2 id="writing"><a class="header" href="#writing">Writing</a></h2>
+<p>Writes validate against the model, lock the instance’s anchor row, and apply the interval rules in
+<code>history::plan_set</code>, a pure function that returns the table operations. Because it is pure, property tests
+check the rules against thousands of write sequences, and a database test checks that the real tables end
+up as the rules predict. See <a href="#writing-and-history">Writing and history</a>.</p>
+<h2 id="ties-1"><a class="header" href="#ties-1">Ties</a></h2>
+<p>A <code>Tie</code> handle links and lists any tie by role name. A <code>Navigation</code> (the <code>navigates</code> option of a role) turns a
+binary tie into <code>find_related</code>, <code>link</code>, <code>unlink</code> and eager loading. A related query is an ordinary <code>Select</code> over
+the partner entity restricted by a subquery on the tie. See <a href="#ties-and-relations">Ties and relations</a>.</p>
+<h2 id="time-travel"><a class="header" href="#time-travel">Time travel</a></h2>
+<p><code>as_of</code> swaps “the open row” for “the row containing the instant” in every join of a query. <code>history</code> joins a
+subquery of all interval boundaries of the fields read, and each stretch between two boundaries is a state.
+<code>changed_between</code> compares the states at two instants. See <a href="#time-travel-as_of-history-diff">Time travel</a>.</p>
+<h2 id="derive-macros"><a class="header" href="#derive-macros">Derive macros</a></h2>
+<p>The derives are sugar over the builder: they implement <code>KnotDef</code>, <code>AnchorDef</code> and <code>TieDef</code>, which return the
+same builders. A test requires the macro form of the maritime model to have the same fingerprint, canonical form
+and DDL as the builder form. They also generate <code>FromRow</code>, a column module and <code>LogicalEntity</code> for typed reads
+and writes. See <a href="#defining-a-model-the-maritime-example">Defining a model</a>.</p>
+<h2 id="evolution"><a class="header" href="#evolution">Evolution</a></h2>
+<p><code>diff</code> compares two model versions and classifies each change (additive, derived, forced, rejected). <code>evolve</code>
+turns them into steps built from the two physical plans: drop the changed views, drop removed tables, create new
+ones, rewrite historization, edit knot values, recreate the views, record the version. <code>AnchorMigration</code> runs the
+steps inside a <code>sea-orm-migration</code> <code>Migrator</code>. See <a href="#migrations-and-schema-evolution">Migrations</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="architecture-decision-records"><a class="header" href="#architecture-decision-records">Architecture Decision Records</a></h1>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>ADR</th><th>Decision</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="design/adr/0001-valid-time-representation.html">0001</a></td><td>Valid time as <code>tstzrange</code> with <code>WITHOUT OVERLAPS</code></td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0002-model-definition.html">0002</a></td><td>Builder-based metamodel core, derive macros as sugar</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0003-codegen-strategy.html">0003</a></td><td>Derive macros for logical types, SQL from metamodel</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0004-id-strategy.html">0004</a></td><td><code>bigint identity</code> keys, UUIDv7 later</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0005-seaorm-version.html">0005</a></td><td>SeaORM 2.0.x</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0006-postgres-version-and-image.html">0006</a></td><td>Postgres 18 minimum, <code>postgres:18.6</code> image</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0007-naming-and-metadata.html">0007</a></td><td><code>Anchor</code> naming default, fixed <code>metadata_</code> set</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0008-strict-as-of-mode.html">0008</a></td><td>Lenient as-of by default, strict opt-in</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0009-physical-schema-rules.html">0009</a></td><td>Constraints, indexes and quoting of the physical schema</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0010-read-surface.html">0010</a></td><td>Latest, point-in-time and difference read surface</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0011-runtime-read-path.html">0011</a></td><td>Query rewriting, logical rows and read semantics</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0012-write-path-and-history-rules.html">0012</a></td><td>Write path, interval rules and deletion</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0013-ties-at-runtime.html">0013</a></td><td>Link semantics, navigation and eager loading</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0014-derive-macro-syntax.html">0014</a></td><td>Syntax and generated code of the derive macros</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0015-temporal-queries.html">0015</a></td><td>as_of, strict, history and changed_between</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0016-schema-evolution.html">0016</a></td><td>Add-only evolution, forced changes and migrations</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0017-command-line-tool.html">0017</a></td><td>JSON snapshots, commands and exit codes of the CLI</td><td>accepted</td></tr>
+<tr><td><a href="design/adr/0018-bitemporal-transaction-time.html">0018</a></td><td>Transaction time: out of 0.1, design options</td><td>proposed</td></tr>
+</tbody>
+</table>
+</div>
+<p>Status values: <code>proposed</code>, <code>accepted</code>, <code>superseded</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="seaorm-anchor--project-scope-draft"><a class="header" href="#seaorm-anchor--project-scope-draft">seaorm-anchor — Project Scope (DRAFT)</a></h1>
+<p>Status: draft v0.1 · Owner: Mike Schilling · Date: 2026-11-07</p>
+<h2 id="1-vision"><a class="header" href="#1-vision">1. Vision</a></h2>
+<p>A Rust framework that extends <a href="https://www.sea-ql.org/SeaORM/">SeaORM</a> with first-class support for <strong>Anchor Modeling</strong> and <strong>sixth normal form (6NF)</strong> schemas. Developers describe a domain as a conceptual Anchor model (anchors, attributes, ties, knots). The framework generates and manages the 6NF physical schema, and exposes a normal, ergonomic SeaORM-style API over it, including <strong>bitemporal/temporal</strong> queries.</p>
+<p>First target: <strong>PostgreSQL</strong> with native temporal fields (<code>timestamptz</code>, <code>tstzrange</code>, range types, exclusion constraints).</p>
+<h2 id="2-background"><a class="header" href="#2-background">2. Background</a></h2>
+<ul>
+<li><strong>6NF</strong>: every table holds a primary key plus at most one non-key attribute (plus temporal columns). This eliminates update anomalies and null storage, and makes history tracking uniform.</li>
+<li><strong>Anchor Model</strong> (Rönnbäck et al.) constructs:
+<ul>
+<li><strong>Anchor</strong>: entity identity (surrogate key only), e.g. <code>VS_Vessel</code>.</li>
+<li><strong>Attribute</strong>: one table per property, <code>(anchor_id, value [, valid_from], metadata)</code>; may be <em>static</em> or <em>historized</em>.</li>
+<li><strong>Tie</strong>: relationship between 2+ anchors (and optionally knots), static or historized.</li>
+<li><strong>Knot</strong>: small, immutable lookup/enumeration type (e.g. vessel type), referenced by attributes/ties.</li>
+<li><strong>Metadata</strong>: per-row provenance (e.g. <code>metadata_&lt;name&gt;</code> batch/source id).</li>
+</ul>
+</li>
+<li>Conventional Anchor practice generates <strong>views</strong> over the 6NF tables: <em>latest</em> view, <em>point-in-time</em> function, <em>difference</em> function, plus <em>insert/update triggers</em> (<code>im_</code>, <code>lt_</code>, <code>pt_</code>, <code>dt_</code>). We can reproduce these natively in Postgres.</li>
+<li><strong>SeaORM</strong> is entity-per-table with <code>Model</code>/<code>ActiveModel</code>/<code>Entity</code>, relations, a query builder (<code>Select</code>), and a migration system (<code>sea-orm-migration</code>, <code>sea-schema</code>, <code>sea-query</code>). It has no concept of one logical entity spread across many tables.</li>
+</ul>
+<h2 id="3-goals"><a class="header" href="#3-goals">3. Goals</a></h2>
+<ol>
+<li><strong>Declarative Anchor model</strong> in Rust (derive macros and/or a builder DSL) as the single source of truth.</li>
+<li><strong>Schema generation</strong>: 6NF tables, knots, ties, constraints, indexes, for Postgres, delivered as <code>sea-orm-migration</code> migrations.</li>
+<li><strong>Logical entity API</strong>: treat an anchor plus its attributes as one logical record (read, create, update) while persisting across many tables, in transactions.</li>
+<li><strong>Temporal semantics</strong>: valid-time (historized attributes/ties) and optionally transaction/record-time (bitemporal), with as-of and range queries.</li>
+<li><strong>SeaORM interop</strong>: the generated physical tables are ordinary SeaORM entities. Users can drop down to <code>sea-query</code>/<code>Entity</code> at any point.</li>
+<li><strong>Schema evolution</strong>: Anchor modeling’s non-destructive evolution (add-only; never alter existing tables) expressed as diffs between model versions.</li>
+</ol>
+<h3 id="31-central-design-principle-normalization-transparency"><a class="header" href="#31-central-design-principle-normalization-transparency">3.1 Central Design Principle: Normalization Transparency</a></h3>
+<p>The 6NF decomposition is a <strong>storage concern only</strong>. A developer using the framework works with one logical entity per anchor, as if the data lived in a single denormalized table. Attribute tables, knot tables, tie tables, and temporal bookkeeping are never visible in application code.</p>
+<p>Requirements:</p>
+<ol>
+<li><strong>One struct per logical entity.</strong> <code>Vessel { id, name, vessel_type, length_m, year_built, ... }</code>. Attributes are plain fields. There are no child models, no per-attribute entities, and no join handling in user code.</li>
+<li><strong>Knots are values, not relations.</strong> A knotted attribute is an ordinary Rust enum/value field (<code>vessel_type: VesselType</code>). The knot FK and lookup join are internal.</li>
+<li><strong>Ties are navigations.</strong> Relationships are exposed as ordinary related-entity access (<code>vessel.home_port()</code>, <code>find_related</code>), not as tie-table rows with role columns.</li>
+<li><strong>Reads look like SeaORM reads.</strong> <code>Vessel::find().filter(vessel::Column::Name.eq("x")).all(db)</code> resolves to the required attribute-table joins/lateral subqueries automatically. Filtering, ordering, and projection work on logical columns.</li>
+<li><strong>Writes look like SeaORM writes.</strong> <code>insert</code>/<code>update</code>/<code>delete</code> on an <code>ActiveModel</code> fans out to the anchor, attribute, and tie tables in one transaction. Only changed attributes are written.</li>
+<li><strong>Partial models are free.</strong> Selecting a subset of fields only touches the attribute tables for those fields.</li>
+<li><strong>Temporal behavior is opt-in and uniform.</strong> Default calls return the <em>latest</em> state. History is accessed by an explicit modifier (<code>.as_of(ts)</code>, <code>.history()</code>) and returns the same logical struct, never raw history rows. Historization on write (close old row, open new row) is automatic.</li>
+<li><strong>Absence is <code>Option</code>.</strong> Because 6NF stores no nulls, a missing attribute row maps to <code>None</code> automatically. The developer never deals with missing child rows.</li>
+<li><strong>Errors speak the logical model.</strong> Constraint violations and validation failures reference entity and field names, not physical tables.</li>
+<li><strong>Escape hatch, not the default.</strong> The physical tables remain reachable as plain SeaORM entities (goal 5), but this is an advanced, explicitly opted-into path. The normal API never requires it.</li>
+</ol>
+<p>Implications for the architecture: the <code>orm</code> crate needs a query-rewriting layer (logical column to physical join plan), a write planner (diff of <code>ActiveModel</code> to per-table operations), and generated per-entity views to keep read plans simple. This is the main technical risk (see §10) and should be proven in M0.</p>
+<p>Acceptance test for the principle: an application module can be written with no reference to any attribute, knot, or tie table, and no <code>JoinType</code> or manual <code>Relation</code> for attribute data.</p>
+<pre class="mermaid">flowchart LR
+    subgraph APP["Application code"]
+        S["Vessel struct&lt;br/&gt;one logical entity"]
+    end
+    subgraph FW["seaorm-anchor runtime"]
+        QR["Query rewriter&lt;br/&gt;logical column to join plan"]
+        WP["Write planner&lt;br/&gt;ActiveModel diff to per-table ops"]
+        TM["Temporal layer&lt;br/&gt;latest, as_of, history"]
+    end
+    subgraph PG["PostgreSQL, 6NF storage"]
+        V["Generated views and functions"]
+        T["Anchor, attribute, knot&lt;br/&gt;and tie tables"]
+    end
+    S --&gt;|find, filter| QR
+    S --&gt;|insert, update, link| WP
+    S --&gt;|as_of, history| TM
+    QR --&gt; V
+    TM --&gt; V
+    V --&gt; T
+    WP --&gt; T
+</pre>
+
+<h3 id="32-developer-experience-samples-illustrative-api-not-final"><a class="header" href="#32-developer-experience-samples-illustrative-api-not-final">3.2 Developer Experience Samples (illustrative, API not final)</a></h3>
+<p>The running example is a maritime history and fisheries dataset: vessels that get renamed, converted and re-homed over decades, harbours that get dredged, and catches landed by fishing trips. It suits Anchor modeling because almost every interesting fact about a vessel or harbour changes over time, while some facts (year built, IMO number) never do.</p>
+<p>All names and syntax are provisional and depend on the open questions in §11.</p>
+<h4 id="a-defining-the-model"><a class="header" href="#a-defining-the-model">a) Defining the model</a></h4>
+<pre><code class="language-rust ignore">use seaorm_anchor::prelude::*;
+
+// Knots: small immutable lookups, stored in their own tables, seeded from the enums.
+#[derive(Knot, Clone, Copy, Debug, PartialEq)]
+#[knot(mnemonic = "VTY", descriptor = "VesselType")]
+pub enum VesselType { Trawler, Longliner, PurseSeiner, Drifter, Ferry, Cargo, Sailing }
+
+#[derive(Knot, Clone, Copy, Debug, PartialEq)]
+#[knot(mnemonic = "GTY", descriptor = "GearType")]
+pub enum GearType { Trawl, Longline, PurseSeine, Pot, Gillnet }
+
+// Anchor: one logical entity. Each field becomes its own 6NF attribute table.
+#[derive(Anchor, Clone, Debug)]
+#[anchor(mnemonic = "VS", descriptor = "Vessel")]
+pub struct Vessel {
+    pub id: AnchorId,
+
+    #[attr(mnemonic = "NAM", historized)]                   // vessels get renamed
+    pub name: String,
+
+    #[attr(mnemonic = "TYP", knot = VesselType, historized)] // vessels get converted
+    pub vessel_type: VesselType,
+
+    #[attr(mnemonic = "FLG", historized)]                   // vessels get reflagged
+    pub flag: Option&lt;String&gt;,
+
+    #[attr(mnemonic = "LEN", historized)]                   // vessels get lengthened
+    pub length_m: Option&lt;Decimal&gt;,
+
+    #[attr(mnemonic = "BLT", r#static)]                     // never changes: no history
+    pub year_built: Option&lt;i16&gt;,
+
+    #[attr(mnemonic = "IMO", r#static)]
+    pub imo_number: Option&lt;String&gt;,
+}
+
+#[derive(Anchor, Clone, Debug)]
+#[anchor(mnemonic = "HB", descriptor = "Harbour")]
+pub struct Harbour {
+    pub id: AnchorId,
+
+    #[attr(mnemonic = "NAM", historized)]
+    pub name: String,
+
+    #[attr(mnemonic = "LOC", r#static)]                     // UN/LOCODE, e.g. "GBGRY"
+    pub locode: Option&lt;String&gt;,
+
+    #[attr(mnemonic = "DEP", historized)]                   // dredging changes depth
+    pub depth_m: Option&lt;Decimal&gt;,
+
+    #[attr(mnemonic = "POS", r#static)]
+    pub position: Option&lt;GeoPoint&gt;,
+}
+
+#[derive(Anchor, Clone, Debug)]
+#[anchor(mnemonic = "SP", descriptor = "Species")]
+pub struct Species {
+    pub id: AnchorId,
+    #[attr(mnemonic = "NAM", historized)] pub common_name: String,   // names drift over time
+    #[attr(mnemonic = "LAT", r#static)]   pub latin_name: Option&lt;String&gt;,
+}
+
+#[derive(Anchor, Clone, Debug)]
+#[anchor(mnemonic = "TR", descriptor = "Trip")]
+pub struct Trip {
+    pub id: AnchorId,
+    #[attr(mnemonic = "DEP", r#static)]                       pub departed_at: DateTime,
+    #[attr(mnemonic = "RET", r#static)]                       pub returned_at: Option&lt;DateTime&gt;,
+    #[attr(mnemonic = "GER", knot = GearType, r#static)]      pub gear: Option&lt;GearType&gt;,
+}
+
+#[derive(Anchor, Clone, Debug)]
+#[anchor(mnemonic = "CT", descriptor = "Catch")]
+pub struct Catch {
+    pub id: AnchorId,
+    #[attr(mnemonic = "WGT", historized)]                     // landing weights get corrected
+    pub weight_kg: Decimal,
+}
+
+// Ties: relationships between anchors, exposed as navigation on both sides.
+#[derive(Tie)]
+#[tie(descriptor = "isHomePortOf", historized)]               // vessels change home port
+pub struct HomePort {
+    #[role(anchor = Vessel,  identifier, navigates = "home_port")]
+    pub vessel: AnchorId,
+    #[role(anchor = Harbour, navigates = "home_fleet")]
+    pub harbour: AnchorId,
+}
+
+#[derive(Tie)] #[tie(descriptor = "wasMadeBy")]               // static: a trip never changes vessel
+pub struct TripVessel {
+    #[role(anchor = Trip,   identifier, navigates = "vessel")] pub trip: AnchorId,
+    #[role(anchor = Vessel, navigates = "trips")]              pub vessel: AnchorId,
+}
+
+#[derive(Tie)] #[tie(descriptor = "landedAt")]
+pub struct TripLanding {
+    #[role(anchor = Trip,    identifier, navigates = "landing_harbour")] pub trip: AnchorId,
+    #[role(anchor = Harbour, navigates = "landings")]                    pub harbour: AnchorId,
+}
+
+#[derive(Tie)] #[tie(descriptor = "wasCaughtOn")]
+pub struct CatchTrip {
+    #[role(anchor = Catch, identifier, navigates = "trip")]    pub catch: AnchorId,
+    #[role(anchor = Trip,  navigates = "catches")]             pub trip: AnchorId,
+}
+
+#[derive(Tie)] #[tie(descriptor = "isOf")]
+pub struct CatchSpecies {
+    #[role(anchor = Catch,   identifier, navigates = "species")] pub catch: AnchorId,
+    #[role(anchor = Species, navigates = "catches")]             pub species: AnchorId,
+}</code></pre>
+<h4 id="b-what-the-framework-generates-hidden-from-the-developer"><a class="header" href="#b-what-the-framework-generates-hidden-from-the-developer">b) What the framework generates (hidden from the developer)</a></h4>
+<pre><code class="language-text">vs_vessel(vs_id)                                            -- anchor
+vs_nam_vessel_name(vs_id, value, valid_during, meta...)     -- historized attribute
+vs_typ_vessel_vessel_type(vs_id, vty_id, valid_during, meta...)    -- knotted + historized
+vs_flg_vessel_flag / vs_len_vessel_length(...)              -- historized
+vs_blt_vessel_year_built(vs_id, value, meta...)              -- static attribute
+vty_vessel_type(vty_id, value)                               -- knot, seeded from the enum
+hb_harbour / hb_nam_harbour_name / hb_dep_harbour_depth ...
+tr_trip / ct_catch / sp_species ...
+vs_is_home_port_of_hb(vs_id, hb_id, valid_during)              -- historized tie
+tr_was_made_by_vs, tr_landed_at_hb, ct_was_caught_on_tr, ct_is_of_sp   -- static ties
+
+lvs_vessel          -- view: latest state, one row per vessel (used for reads)
+pvs_vessel(ts)      -- function: point-in-time state
+dvs_vessel(t1, t2)  -- function: differences between two points
+</code></pre>
+<p>The developer never writes or sees any of these names.</p>
+<pre class="mermaid">erDiagram
+    VS_VESSEL {
+        bigint vs_id PK
+    }
+    VS_NAM_VESSEL_NAME {
+        bigint vs_id FK
+        text value
+        tstzrange valid_during
+    }
+    VS_TYP_VESSEL_TYPE {
+        bigint vs_id FK
+        smallint vty_id FK
+        tstzrange valid_during
+    }
+    VS_BLT_VESSEL_YEAR_BUILT {
+        bigint vs_id PK
+        smallint value
+    }
+    VTY_VESSEL_TYPE {
+        smallint vty_id PK
+        text value
+    }
+    VS_IS_HOME_PORT_OF_HB {
+        bigint vs_id FK
+        bigint hb_id FK
+        tstzrange valid_during
+    }
+    HB_HARBOUR {
+        bigint hb_id PK
+    }
+    HB_DEP_HARBOUR_DEPTH {
+        bigint hb_id FK
+        numeric value
+        tstzrange valid_during
+    }
+    VS_VESSEL ||--o{ VS_NAM_VESSEL_NAME : "name history"
+    VS_VESSEL ||--o{ VS_TYP_VESSEL_TYPE : "type history"
+    VS_VESSEL ||--o| VS_BLT_VESSEL_YEAR_BUILT : "static"
+    VTY_VESSEL_TYPE ||--o{ VS_TYP_VESSEL_TYPE : "classifies"
+    VS_VESSEL ||--o{ VS_IS_HOME_PORT_OF_HB : "home port history"
+    HB_HARBOUR ||--o{ VS_IS_HOME_PORT_OF_HB : "home of"
+    HB_HARBOUR ||--o{ HB_DEP_HARBOUR_DEPTH : "depth history"
+</pre>
+
+<p>Other attributes (flag, length, locode, and so on) follow the same pattern and are omitted for readability.</p>
+<h4 id="c-create-including-backdated-history"><a class="header" href="#c-create-including-backdated-history">c) Create, including backdated history</a></h4>
+<pre><code class="language-rust ignore">// Load a vessel as it was first registered. Valid time is set explicitly,
+// because this is historical data, not something that happened "now".
+let kestrel = vessel::ActiveModel {
+    name: Set("Kestrel".into()),
+    vessel_type: Set(VesselType::Trawler),
+    flag: Set(Some("GB".into())),
+    length_m: Set(Some(dec!(48.2))),
+    year_built: Set(Some(1958)),
+    ..Default::default()
+}
+.valid_from(date(1958, 6, 14))
+.insert(&amp;db)
+.await?;
+// One transaction: 1 anchor row + 5 attribute rows. imo_number is None, so no row is written.</code></pre>
+<h4 id="d-read-and-filter"><a class="header" href="#d-read-and-filter">d) Read and filter</a></h4>
+<pre><code class="language-rust ignore">// Plain SeaORM style. Resolves to the latest-state view with the joins it needs.
+let trawlers: Vec&lt;Vessel&gt; = Vessel::find()
+    .filter(vessel::Column::VesselType.eq(VesselType::Trawler))
+    .filter(vessel::Column::LengthM.gt(40))
+    .order_by_asc(vessel::Column::Name)
+    .all(&amp;db)
+    .await?;
+
+// Partial select: only touches the harbour name and depth attribute tables.
+let depths: Vec&lt;(String, Option&lt;Decimal&gt;)&gt; = Harbour::find()
+    .select_only()
+    .column(harbour::Column::Name)
+    .column(harbour::Column::DepthM)
+    .into_tuple()
+    .all(&amp;db)
+    .await?;</code></pre>
+<h4 id="e-update-history-is-automatic"><a class="header" href="#e-update-history-is-automatic">e) Update (history is automatic)</a></h4>
+<pre><code class="language-rust ignore">// 1974: the vessel is sold and renamed. Only the name table is touched.
+let mut v: vessel::ActiveModel = kestrel.into();
+v.name = Set("Silver Dawn".into());
+v.update(&amp;db).valid_from(date(1974, 3, 1)).await?;
+
+// 1981: converted from trawler to purse seiner and lengthened. Two tables, one transaction.
+v.vessel_type = Set(VesselType::PurseSeiner);
+v.length_m = Set(Some(dec!(54.0)));
+v.update(&amp;db).valid_from(date(1981, 9, 20)).await?;
+
+// Re-asserting an unchanged value writes nothing.</code></pre>
+<h4 id="f-temporal-queries-same-struct-explicit-modifier"><a class="header" href="#f-temporal-queries-same-struct-explicit-modifier">f) Temporal queries (same struct, explicit modifier)</a></h4>
+<pre><code class="language-rust ignore">// The vessel as it was in 1975. Returns the same `Vessel` type, with the name
+// "Silver Dawn", type Trawler, and length 48.2.
+let in_1975: Option&lt;Vessel&gt; = Vessel::find_by_id(id)
+    .as_of(date(1975, 1, 1))
+    .one(&amp;db)
+    .await?;
+
+// Full life story as a sequence of logical states.
+let timeline: Vec&lt;Versioned&lt;Vessel&gt;&gt; = Vessel::find_by_id(id).history().all(&amp;db).await?;
+for s in &amp;timeline {
+    println!("{} .. {:?}  {:&lt;12} {:?} {:?} m",
+        s.valid_from, s.valid_to, s.value.name, s.value.vessel_type, s.value.length_m);
+}
+// 1958-06-14 .. 1974-03-01  Kestrel      Trawler      48.2 m
+// 1974-03-01 .. 1981-09-20  Silver Dawn  Trawler      48.2 m
+// 1981-09-20 .. open        Silver Dawn  PurseSeiner  54.0 m
+
+// What changed across the 1970s, per vessel.
+let changes: Vec&lt;Change&lt;Vessel&gt;&gt; = Vessel::find()
+    .changed_between(date(1970, 1, 1), date(1980, 1, 1))
+    .all(&amp;db)
+    .await?;
+
+// Which harbours had a draught of at least 8 m in 1990 (after the dredging)?
+let deep: Vec&lt;Harbour&gt; = Harbour::find()
+    .as_of(date(1990, 1, 1))
+    .filter(harbour::Column::DepthM.gte(8))
+    .all(&amp;db)
+    .await?;</code></pre>
+<h4 id="g-ties-as-ordinary-relations"><a class="header" href="#g-ties-as-ordinary-relations">g) Ties as ordinary relations</a></h4>
+<pre><code class="language-rust ignore">// Where was the vessel based in 1975? No tie table is mentioned.
+let port: Option&lt;Harbour&gt; = silver_dawn
+    .find_related(Harbour)
+    .as_of(date(1975, 1, 1))
+    .one(&amp;db)
+    .await?;
+
+// Move the home port, with the move recorded at its historical date.
+silver_dawn.link::&lt;HomePort&gt;(&amp;peterhead).valid_from(date(1979, 5, 2)).await?;
+
+// Eager loading, like SeaORM `find_with_related`: trips with their catches.
+let trips: Vec&lt;(Trip, Vec&lt;Catch&gt;)&gt; = Trip::find()
+    .find_with_related(Catch)
+    .all(&amp;db)
+    .await?;
+
+// Aggregate on logical columns: total landed cod per harbour for one year.
+let totals: Vec&lt;(String, Decimal)&gt; = Catch::find()
+    .filter(catch::Column::Species.eq("Atlantic cod"))
+    .filter(catch::Column::TripLanding.between(date(1965, 1, 1), date(1965, 12, 31)))
+    .group_by(catch::Column::LandingHarbourName)
+    .select_only()
+    .column(catch::Column::LandingHarbourName)
+    .column_as(catch::Column::WeightKg.sum(), "total_kg")
+    .into_tuple()
+    .all(&amp;db)
+    .await?;</code></pre>
+<h4 id="h-transactions-and-escape-hatch"><a class="header" href="#h-transactions-and-escape-hatch">h) Transactions and escape hatch</a></h4>
+<pre><code class="language-rust ignore">// Record a trip, its landing, and its catches atomically.
+db.transaction(|txn| Box::pin(async move {
+    let trip = trip::ActiveModel {
+        departed_at: Set(ts("1965-02-03T04:30:00Z")),
+        returned_at: Set(Some(ts("1965-02-17T18:00:00Z"))),
+        gear: Set(Some(GearType::Trawl)),
+        ..Default::default()
+    }.insert(txn).await?;
+
+    trip.link::&lt;TripVessel&gt;(&amp;kestrel).await?;
+    trip.link::&lt;TripLanding&gt;(&amp;grimsby).await?;
+
+    for (species, kg) in [(&amp;cod, dec!(18400)), (&amp;haddock, dec!(6200))] {
+        let c = catch::ActiveModel { weight_kg: Set(kg), ..Default::default() }
+            .insert(txn).await?;
+        c.link::&lt;CatchTrip&gt;(&amp;trip).await?;
+        c.link::&lt;CatchSpecies&gt;(species).await?;
+    }
+    Ok::&lt;_, DbErr&gt;(())
+})).await?;
+
+// Advanced and opt-in only: drop to the physical attribute table.
+use seaorm_anchor::physical::vessel_name;
+let rows = vessel_name::Entity::find().all(&amp;db).await?;</code></pre>
+<h4 id="talking-points"><a class="header" href="#talking-points">Talking points</a></h4>
+<ul>
+<li>The same <code>Vessel</code> struct a developer would write for a flat table gets 6NF storage, per-attribute history and constraints, with no normalization visible in application code.</li>
+<li>Renaming a ship touches one small table. Nothing else is rewritten, and every earlier state stays queryable.</li>
+<li>Historical research data (backdated valid time) and live operational data use the same API.</li>
+</ul>
+<h2 id="4-non-goals-v0x"><a class="header" href="#4-non-goals-v0x">4. Non-Goals (v0.x)</a></h2>
+<ul>
+<li>Backends other than PostgreSQL (MySQL/SQLite deferred; keep the abstraction clean).</li>
+<li>A graphical modeling tool or XML import. (Anchor’s XML format may be an import later.)</li>
+<li>Replacing SeaORM or forking it. We depend on it and extend it.</li>
+<li>Distributed/temporal-table-as-a-service features, CDC, or data-vault style loaders.</li>
+<li>Query optimization beyond sane indexes and generated views.</li>
+</ul>
+<h2 id="5-core-concepts--rust-mapping-proposed"><a class="header" href="#5-core-concepts--rust-mapping-proposed">5. Core Concepts → Rust Mapping (proposed)</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Anchor concept</th><th>Rust representation</th><th>Physical (Postgres)</th></tr>
+</thead>
+<tbody>
+<tr><td>Anchor</td><td><code>#[derive(Anchor)] struct Vessel</code> with mnemonic <code>VS</code></td><td><code>vs_vessel(vs_id bigint identity PK, metadata_*)</code></td></tr>
+<tr><td>Attribute</td><td>field annotated <code>#[attr(historized)]</code></td><td><code>vs_nam_vessel_name(vs_id FK, value, valid_during tstzrange, metadata_*)</code></td></tr>
+<tr><td>Static attribute</td><td><code>#[attr(static)]</code></td><td><code>(vs_id PK/FK, value, metadata_*)</code></td></tr>
+<tr><td>Knot</td><td><code>#[derive(Knot)] enum VesselType</code></td><td><code>vty_vessel_type(vty_id smallint PK, value, ...)</code> seeded from enum</td></tr>
+<tr><td>Tie</td><td><code>#[derive(Tie)] struct HomePort</code> with role fields</td><td><code>vs_is_home_port_of_hb(vs_id, hb_id, valid_during)</code> with composite key</td></tr>
+<tr><td>Knotted attribute/tie</td><td>field typed by a knot</td><td>FK to knot table</td></tr>
+</tbody>
+</table>
+</div>
+<p>Naming follows Anchor conventions (mnemonics + descriptors), normalized to lowercase snake_case for Postgres. The full rules are in §5.1.</p>
+<h3 id="51-naming-convention-for-tables-and-other-objects"><a class="header" href="#51-naming-convention-for-tables-and-other-objects">5.1 Naming Convention for Tables and Other Objects</a></h3>
+<p>Goals: names are predictable (a developer can derive any table name from the model), sortable (related tables group together), valid unquoted in Postgres, and stable (a name never changes once released, because evolution is add-only).</p>
+<p><strong>Building blocks</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Part</th><th>Meaning</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td><code>{am}</code></td><td>Anchor mnemonic, 2 letters by convention</td><td><code>vs</code> (Vessel)</td></tr>
+<tr><td><code>{atm}</code></td><td>Attribute mnemonic, 3 letters, unique within its anchor</td><td><code>nam</code> (name)</td></tr>
+<tr><td><code>{km}</code></td><td>Knot mnemonic, 3 letters</td><td><code>vty</code> (VesselType)</td></tr>
+<tr><td><code>{anchor}</code></td><td>Anchor descriptor, snake_case</td><td><code>vessel</code></td></tr>
+<tr><td><code>{attr}</code></td><td>Attribute descriptor, snake_case</td><td><code>name</code></td></tr>
+<tr><td><code>{knot}</code></td><td>Knot descriptor, snake_case</td><td><code>vessel_type</code></td></tr>
+<tr><td><code>{tie}</code></td><td>Tie descriptor, snake_case</td><td><code>is_home_port_of</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rules</strong></p>
+<ol>
+<li>
+<p><strong>Case and characters.</strong> Everything is lowercase <code>snake_case</code>, ASCII, unquoted. Descriptors written in Rust or model files in Anchor style (<code>isHomePortOf</code>, <code>VesselType</code>) are converted (<code>is_home_port_of</code>, <code>vessel_type</code>). This avoids Postgres case-folding surprises, where unquoted <code>isHomePortOf</code> silently becomes <code>ishomeportof</code>.</p>
+</li>
+<li>
+<p><strong>Tables by construct.</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Construct</th><th>Pattern</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td>Anchor</td><td><code>{am}_{anchor}</code></td><td><code>vs_vessel</code></td></tr>
+<tr><td>Attribute (static or historized)</td><td><code>{am}_{atm}_{anchor}_{attr}</code></td><td><code>vs_nam_vessel_name</code></td></tr>
+<tr><td>Knotted attribute</td><td><code>{am}_{atm}_{anchor}_{attr}</code></td><td><code>vs_typ_vessel_vessel_type</code></td></tr>
+<tr><td>Knot</td><td><code>{km}_{knot}</code></td><td><code>vty_vessel_type</code></td></tr>
+<tr><td>Tie, binary</td><td><code>{am1}_{tie}_{am2}</code></td><td><code>vs_is_home_port_of_hb</code></td></tr>
+<tr><td>Tie, n-ary</td><td><code>{am1}_{am2}_..._{tie}</code> (roles in declared order)</td><td><code>ac_pr_ch_was_cast</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The anchor mnemonic comes first, so every table of an entity sorts together (<code>vs_vessel</code>, <code>vs_blt_...</code>, <code>vs_flg_...</code>, <code>vs_len_...</code>).</p>
+</li>
+<li>
+<p><strong>Columns.</strong></p>
+<ul>
+<li>Anchor key: <code>{am}_id</code> (<code>vs_id</code>). Knot key: <code>{km}_id</code> (<code>vty_id</code>).</li>
+<li>Attribute value column: <code>value</code>. Knotted attributes store <code>{km}_id</code> instead of <code>value</code>.</li>
+<li>Tie role columns: <code>{am}_id</code>. If one anchor plays two roles in the same tie, the role name is appended: <code>vs_id_parent</code>, <code>vs_id_child</code>. Knotted roles use <code>{km}_id</code>.</li>
+<li>Valid time: <code>valid_during</code> (<code>tstzrange</code>). Transaction time, once supported: <code>recorded_during</code>.</li>
+<li>Metadata: <code>metadata_</code> prefix (<code>metadata_batch</code>, <code>metadata_source</code>, <code>metadata_loaded_at</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Generated views and functions.</strong> Latest view <code>l{am}_{anchor}</code> (<code>lvs_vessel</code>), point-in-time function <code>p{am}_{anchor}(ts)</code>, difference function <code>d{am}_{anchor}(t1, t2)</code>. The prefix letters follow classic Anchor tooling.</p>
+</li>
+<li>
+<p><strong>Constraints and indexes</strong> (deterministic, so migrations can drop them by name):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Object</th><th>Pattern</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td>Primary key</td><td><code>pk_{table}</code></td><td><code>pk_vs_vessel</code></td></tr>
+<tr><td>Foreign key</td><td><code>fk_{table}_{column}</code></td><td><code>fk_vs_nam_vessel_name_vs_id</code></td></tr>
+<tr><td>Exclusion (no overlapping history)</td><td><code>ex_{table}_valid</code></td><td><code>ex_vs_nam_vessel_name_valid</code></td></tr>
+<tr><td>Index</td><td><code>ix_{table}_{columns}</code></td><td><code>ix_vs_nam_vessel_name_value</code></td></tr>
+</tbody>
+</table>
+</div>
+</li>
+<li>
+<p><strong>Length limit.</strong> Postgres truncates identifiers at 63 bytes. A name longer than that is shortened deterministically (truncate, then append <code>_</code> and 8 hex characters of a hash of the full name). Model validation fails if two names collide after shortening.</p>
+</li>
+<li>
+<p><strong>Schema.</strong> All generated objects go in one Postgres schema, set in the model (<code>schema = "maritime"</code>). Names are not prefixed with the schema or model name.</p>
+</li>
+<li>
+<p><strong>Mnemonics are explicit, descriptors are derived.</strong> Mnemonics are never inferred, because they are part of the physical name and must not shift when someone renames a field. Descriptors default to the Rust name converted to snake_case and can be overridden (<code>descriptor = "..."</code>).</p>
+</li>
+<li>
+<p><strong>Names are identity.</strong> Changing a mnemonic or descriptor is a different object, not a rename. Under add-only evolution (§3, goal 6) it creates new tables, and the old ones stay until an explicit, forced migration removes them.</p>
+</li>
+<li>
+<p><strong>Rust side.</strong> Logical fields keep ordinary Rust names (<code>vessel.name</code>, <code>vessel.vessel_type</code>). Tie navigations come from the <code>navigates</code> role option (<code>vessel.home_port()</code>, <code>harbour.home_fleet()</code>). None of the physical names appear in application code (§3.1).</p>
+</li>
+</ol>
+<p><strong>Worked example (maritime model)</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model object</th><th>Physical name(s)</th></tr>
+</thead>
+<tbody>
+<tr><td>Anchor <code>Vessel</code> (<code>VS</code>)</td><td><code>vs_vessel(vs_id, metadata_*)</code></td></tr>
+<tr><td>Attribute <code>name</code>, historized (<code>NAM</code>)</td><td><code>vs_nam_vessel_name(vs_id, value, valid_during, metadata_*)</code></td></tr>
+<tr><td>Knotted attribute <code>vessel_type</code> (<code>TYP</code>, knot <code>VTY</code>)</td><td><code>vs_typ_vessel_vessel_type(vs_id, vty_id, valid_during, metadata_*)</code></td></tr>
+<tr><td>Attribute <code>year_built</code>, static (<code>BLT</code>)</td><td><code>vs_blt_vessel_year_built(vs_id, value, metadata_*)</code></td></tr>
+<tr><td>Knot <code>VesselType</code> (<code>VTY</code>)</td><td><code>vty_vessel_type(vty_id, value)</code></td></tr>
+<tr><td>Tie <code>HomePort</code>, historized</td><td><code>vs_is_home_port_of_hb(vs_id, hb_id, valid_during, metadata_*)</code></td></tr>
+<tr><td>Tie <code>CatchSpecies</code>, static</td><td><code>ct_is_of_sp(ct_id, sp_id, metadata_*)</code></td></tr>
+<tr><td>Latest view / point-in-time / diff</td><td><code>lvs_vessel</code>, <code>pvs_vessel(ts)</code>, <code>dvs_vessel(t1, t2)</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Configurability.</strong> Naming is a <code>NamingStrategy</code> trait in the model crate. Presets: <code>Anchor</code> (the rules above, the default), <code>Readable</code> (no mnemonics: <code>vessel</code>, <code>vessel_name</code>, <code>vessel_type</code>, <code>vessel_home_port_harbour</code>), and custom. Whatever strategy is chosen is recorded with the model version, so a later switch is detected and treated as a breaking change.</p>
+<h2 id="6-temporal-design-postgresql"><a class="header" href="#6-temporal-design-postgresql">6. Temporal Design (PostgreSQL)</a></h2>
+<ul>
+<li><strong>Valid time</strong>: <code>valid_during tstzrange</code> per historized attribute/tie row (alternative: <code>valid_from timestamptz</code> as in classic Anchor, with end derived via <code>lead()</code>). <em>Decision needed — see §11.</em></li>
+<li><strong>Integrity</strong>: <code>EXCLUDE USING gist (anchor_id WITH =, valid_during WITH &amp;&amp;)</code> prevents overlapping history per anchor. Requires <code>btree_gist</code>.</li>
+<li><strong>Transaction time (optional, phase 3)</strong>: <code>recorded_during tstzrange</code> / system-period; bitemporal queries on both axes.</li>
+<li><strong>Query surface</strong>:
+<ul>
+<li><code>as_of(ts)</code> → point-in-time view (Anchor “PIT”).</li>
+<li><code>between(t1, t2)</code> → history within range.</li>
+<li><code>latest()</code> → current rows (<code>upper_inf(valid_during)</code>).</li>
+<li><code>diff(t1, t2)</code> → changes between two points.</li>
+</ul>
+</li>
+<li><strong>Write semantics for historized attributes</strong>: updating closes the open row at <code>now()</code> (or a supplied valid time) and inserts a new row; idempotent re-assertion of same value is a no-op (Anchor’s “restatement” handling, configurable).</li>
+<li><strong>Postgres-native pieces</strong>: range types, GiST indexes, generated views/functions (<code>l&lt;Anchor&gt;</code>, <code>p&lt;Anchor&gt;(ts)</code>, <code>d&lt;Anchor&gt;(t1,t2)</code>), optional triggers for view-based writes.</li>
+</ul>
+<p>Example: how the vessel from §3.2 looks across the attribute tables. Each attribute keeps its own independent history, so a rename never rewrites the type or length rows.</p>
+<pre class="mermaid">gantt
+    title Vessel history by attribute
+    dateFormat YYYY-MM-DD
+    axisFormat %Y
+    section Name
+    Kestrel                 :n1, 1958-06-14, 1974-03-01
+    Silver Dawn             :n2, 1974-03-01, 2000-01-01
+    section Type
+    Trawler                 :t1, 1958-06-14, 1981-09-20
+    Purse seiner            :t2, 1981-09-20, 2000-01-01
+    section Length
+    48.2 m                  :l1, 1958-06-14, 1981-09-20
+    54.0 m                  :l2, 1981-09-20, 2000-01-01
+    section Home port
+    Grimsby                 :h1, 1958-06-14, 1979-05-02
+    Peterhead               :h2, 1979-05-02, 2000-01-01
+</pre>
+
+<p>Write path for a historized attribute update (<code>vessel.name = "Silver Dawn"</code> effective 1974-03-01):</p>
+<pre class="mermaid">sequenceDiagram
+    participant Dev as Application
+    participant WP as Write planner
+    participant PG as PostgreSQL
+    Dev-&gt;&gt;WP: update(vessel) with valid_from 1974-03-01
+    WP-&gt;&gt;WP: diff against current state, only name changed
+    WP-&gt;&gt;PG: BEGIN
+    WP-&gt;&gt;PG: close open row in vs_nam_vessel_name at 1974-03-01
+    WP-&gt;&gt;PG: insert new row valid from 1974-03-01 to infinity
+    PG--&gt;&gt;WP: exclusion constraint satisfied, no overlap
+    WP-&gt;&gt;PG: COMMIT
+    WP--&gt;&gt;Dev: updated Vessel
+</pre>
+
+<h2 id="7-architecture"><a class="header" href="#7-architecture">7. Architecture</a></h2>
+<p>Cargo workspace (names tentative):</p>
+<ul>
+<li><code>seaorm-anchor</code> — facade crate, re-exports.</li>
+<li><code>seaorm-anchor-model</code> — metamodel: <code>AnchorModel</code>, <code>Anchor</code>, <code>Attribute</code>, <code>Tie</code>, <code>Knot</code>, validation, versioning, naming strategies. Backend-agnostic, no DB dependency.</li>
+<li><code>seaorm-anchor-macros</code> — derive macros producing the metamodel and the SeaORM entities.</li>
+<li><code>seaorm-anchor-postgres</code> — Postgres DDL generation (via <code>sea-query</code> + raw where needed), views/functions, temporal constraints, type mapping.</li>
+<li><code>seaorm-anchor-migration</code> — integration with <code>sea-orm-migration</code>; model-diff → migration steps.</li>
+<li><code>seaorm-anchor-orm</code> — runtime: logical entity loader/saver, temporal query builders, transactions, joins across attribute tables.</li>
+<li><code>seaorm-anchor-cli</code> (later) — <code>generate</code>, <code>diff</code>, <code>check</code> commands.</li>
+</ul>
+<p>Data flow: Rust model → metamodel (validated) → physical plan (per backend) → migrations + SeaORM entities → runtime API.</p>
+<pre class="mermaid">flowchart LR
+    M["Rust model&lt;br/&gt;derive macros or builder"] --&gt; MM["Metamodel&lt;br/&gt;validated"]
+    MM --&gt; PP["Physical plan&lt;br/&gt;per backend"]
+    PP --&gt; MIG["Migrations&lt;br/&gt;sea-orm-migration"]
+    PP --&gt; ENT["Generated SeaORM&lt;br/&gt;entities and views"]
+    ENT --&gt; RT["Runtime API&lt;br/&gt;logical entities"]
+    MIG --&gt; DB[("PostgreSQL")]
+    RT --&gt; DB
+</pre>
+
+<h3 id="71-repository-layout-proposed"><a class="header" href="#71-repository-layout-proposed">7.1 Repository Layout (proposed)</a></h3>
+<p>The repo currently holds a single <code>seaorm-anchor</code> crate. It becomes a Cargo workspace at M0/M1, with the existing crate turned into the facade.</p>
+<pre><code class="language-text">seaorm-anchor/
+├── Cargo.toml                      # [workspace], shared deps and lints
+├── rust-toolchain.toml
+├── justfile                        # project tasks: build, test, lint, db-up, db-down, examples
+├── .gitignore
+├── scope.local/
+│   └── project_scope.md            # this document
+├── docs/
+│   ├── book/                       # the documentation, an mdBook (see §7.3)
+│   │   ├── book.toml
+│   │   ├── theme/                  # optional CSS and mermaid init
+│   │   └── src/
+│   │       ├── SUMMARY.md
+│   │       ├── introduction.md
+│   │       ├── concepts/           # 6NF, Anchor Model, temporal modeling primer
+│   │       ├── guide/              # tutorial using the maritime example
+│   │       ├── reference/          # attributes, knots, ties, query API, migrations
+│   │       ├── design/             # architecture and ADRs
+│   │       └── project/            # scope, roadmap (this document's successor)
+│   └── presentation/               # slides and demo notes
+├── crates/
+│   ├── seaorm-anchor/              # facade: prelude, re-exports
+│   │   └── src/lib.rs
+│   ├── seaorm-anchor-model/        # backend-agnostic metamodel
+│   │   └── src/
+│   │       ├── anchor.rs
+│   │       ├── attribute.rs
+│   │       ├── knot.rs
+│   │       ├── tie.rs
+│   │       ├── naming.rs           # mnemonic/descriptor naming strategies
+│   │       ├── validate.rs
+│   │       └── version.rs          # model versions and diffs
+│   ├── seaorm-anchor-macros/       # proc-macros: Anchor, Knot, Tie, attr, role
+│   │   └── src/
+│   ├── seaorm-anchor-postgres/     # physical planning and DDL for Postgres
+│   │   └── src/
+│   │       ├── plan.rs             # metamodel → physical plan
+│   │       ├── ddl.rs              # tables, constraints, indexes
+│   │       ├── views.rs            # latest / point-in-time / diff views and functions
+│   │       ├── types.rs            # type mapping, tstzrange support
+│   │       └── sql/                # SQL templates (if used)
+│   ├── seaorm-anchor-orm/          # runtime layer over SeaORM
+│   │   └── src/
+│   │       ├── entity.rs           # logical Entity / Model / ActiveModel
+│   │       ├── select.rs           # query rewriting: logical → physical
+│   │       ├── write.rs            # write planner: ActiveModel diff → per-table ops
+│   │       ├── temporal.rs         # as_of / history / changed_between
+│   │       ├── tie.rs              # relations and find_related
+│   │       └── physical.rs         # opt-in escape hatch to physical entities
+│   ├── seaorm-anchor-migration/    # sea-orm-migration integration
+│   │   └── src/                    # model diff → migration steps
+│   └── seaorm-anchor-cli/          # (later) generate, diff, check
+│       └── src/main.rs
+├── examples/
+│   ├── justfile                    # example tasks: db-up, db-down, migrate, seed, run
+│   ├── docker-compose.yml          # PostgreSQL 19 RC1 for the examples
+│   ├── maritime/                   # the vessels/harbours/fishing sample from §3.2
+│   │   ├── Cargo.toml
+│   │   ├── src/main.rs
+│   │   └── seed/                   # historical data (vessels, harbours, trips, catches)
+│   └── bitemporal/                 # (M5)
+├── tests/
+│   ├── integration/                # Postgres via testcontainers
+│   ├── snapshots/                  # insta SQL snapshots
+│   └── property/                   # historization invariants
+├── benches/                        # logical load vs. denormalized baseline
+└── .github/workflows/              # CI: fmt, clippy, tests against Postgres
+</code></pre>
+<p>Dependency direction (no cycles): <code>model</code> ← <code>postgres</code> ← <code>orm</code>, <code>migration</code>; <code>macros</code> ← <code>model</code>; <code>seaorm-anchor</code> (facade) depends on all of them. <code>model</code> has no database or SeaORM dependency, which keeps other backends possible later.</p>
+<pre class="mermaid">flowchart TD
+    FAC["seaorm-anchor&lt;br/&gt;facade"] --&gt; ORM["seaorm-anchor-orm"]
+    FAC --&gt; MAC["seaorm-anchor-macros"]
+    FAC --&gt; MIG["seaorm-anchor-migration"]
+    CLI["seaorm-anchor-cli&lt;br/&gt;later"] --&gt; MIG
+    ORM --&gt; PGC["seaorm-anchor-postgres"]
+    MIG --&gt; PGC
+    PGC --&gt; MOD["seaorm-anchor-model&lt;br/&gt;no DB dependency"]
+    MAC --&gt; MOD
+    ORM --&gt; SO["sea-orm"]
+    MIG --&gt; SOM["sea-orm-migration"]
+    PGC --&gt; SQ["sea-query"]
+</pre>
+
+<h3 id="72-examples-tooling-proposed"><a class="header" href="#72-examples-tooling-proposed">7.2 Examples Tooling (proposed)</a></h3>
+<p>Both justfiles use <a href="https://github.com/casey/just"><code>just</code></a>. The root justfile drives the workspace. The examples justfile owns the database lifecycle so examples are one command away.</p>
+<p><code>examples/docker-compose.yml</code>:</p>
+<pre><code class="language-yaml">services:
+  postgres:
+    image: postgres:18.6             # ADR 0006; verified on Docker Hub
+    container_name: seaorm-anchor-pg
+    environment:
+      POSTGRES_USER: anchor
+      POSTGRES_PASSWORD: anchor
+      POSTGRES_DB: maritime
+    ports:
+      - "${PGPORT:-5432}:5432"   # override if 5432 is taken
+    volumes:
+      - pgdata:/var/lib/postgresql   # 18+ images expect the parent directory
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anchor -d maritime"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
+</code></pre>
+<p><code>examples/justfile</code>:</p>
+<pre><code class="language-just">export DATABASE_URL := "postgres://anchor:anchor@localhost:" + env("PGPORT", "5432") + "/maritime"
+
+default:
+    @just --list
+
+db-up:
+    docker compose up -d --wait
+
+db-down:
+    docker compose down
+
+db-reset:
+    docker compose down -v
+    docker compose up -d --wait
+
+migrate:
+    cargo run -p maritime -- migrate
+
+seed: migrate
+    cargo run -p maritime -- seed
+
+run: db-up seed
+    cargo run -p maritime
+</code></pre>
+<p>Root <code>justfile</code> (sketch): <code>build</code>, <code>test</code> (unit and snapshot), <code>test-integration</code> (needs the examples database or testcontainers), <code>lint</code> (<code>cargo fmt --check</code> and <code>clippy -D warnings</code>), <code>db-up</code>/<code>db-down</code> (delegating to <code>examples/</code>), <code>docs-build</code>/<code>docs-serve</code>/<code>docs-test</code> (mdBook, see §7.3), and <code>check</code> (everything CI runs).</p>
+<p>Notes:</p>
+<ul>
+<li>Postgres 18+ images keep data in a version subdirectory, so the volume mounts <code>/var/lib/postgresql</code>, not <code>.../data</code>. Mounting <code>.../data</code> makes the container exit on start.</li>
+<li>Set <code>PGPORT</code> when 5432 is already in use. Compose and both justfiles honour it.</li>
+<li>Minimum Postgres is 18 (ADR 0006). Examples and CI pin <code>postgres:18.6</code>, with a non-blocking CI job on <code>postgres:19rc1</code>. Move to the final 19 tag once it ships.</li>
+<li>Because <code>btree_gist</code> is required for exclusion constraints (§6), the first migration runs <code>CREATE EXTENSION IF NOT EXISTS btree_gist</code>. If PG 19 features replace this, revisit §6.</li>
+</ul>
+<h3 id="73-documentation-mdbook"><a class="header" href="#73-documentation-mdbook">7.3 Documentation (mdBook)</a></h3>
+<p>All project documentation is an <a href="https://rust-lang.github.io/mdBook/">mdBook</a> in <code>../../..</code>, the standard for Rust projects. The API reference stays in <code>rustdoc</code> and is linked from the book. The book is the narrative: concepts, tutorial, design and decisions.</p>
+<p>Structure (<code>src/SUMMARY.md</code>, proposed):</p>
+<pre><code class="language-text"># Summary
+
+[Introduction](introduction.md)
+
+# Concepts
+- [Sixth normal form](concepts/6nf.md)
+- [The Anchor Model](concepts/anchor-model.md)
+- [Temporal modeling](concepts/temporal.md)
+
+# User Guide
+- [Getting started](guide/getting-started.md)
+- [Defining a model: the maritime example](guide/modeling.md)
+- [Reading and filtering](guide/queries.md)
+- [Writing and history](guide/writes.md)
+- [Time travel: as_of, history, diff](guide/temporal-queries.md)
+- [Ties and relations](guide/ties.md)
+- [Migrations and schema evolution](guide/migrations.md)
+- [Escape hatch: physical tables](guide/physical.md)
+
+# Reference
+- [Attribute and role options](reference/attributes.md)
+- [Generated schema](reference/schema.md)
+- [Naming conventions](reference/naming.md)
+- [Query API](reference/query-api.md)
+
+# Design
+- [Architecture](design/architecture.md)
+- [Decision records](design/adr/README.md)
+
+# Project
+- [Scope](project/scope.md)
+- [Roadmap](project/roadmap.md)
+</code></pre>
+<p>Setup:</p>
+<ul>
+<li><strong>Mermaid:</strong> the docs use Mermaid diagrams, which mdBook does not render by default. Use the <code>mdbook-mermaid</code> preprocessor (<code>mdbook-mermaid install docs/book</code> adds the JS and <code>book.toml</code> entries).</li>
+<li><strong><code>book.toml</code> (sketch):</strong></li>
+</ul>
+<pre><code class="language-toml">[book]
+title = "seaorm-anchor"
+authors = ["Mike Schilling"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "../../target/book"
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output.html]
+git-repository-url = "https://example.invalid/seaorm-anchor"   # fill in
+edit-url-template = "https://example.invalid/seaorm-anchor/edit/main/docs/book/{path}"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
+</code></pre>
+<ul>
+<li><strong>Code samples:</strong> the book’s Rust samples start as <code>ignore</code> or <code>no_run</code> because the API is not built yet. Once the crates exist, <code>mdbook test</code> compiles them against the workspace, so the docs cannot drift from the API. The examples crate (<code>examples/maritime</code>) is the source of truth, and book chapters include code from it with <code>{{#include}}</code> and anchors instead of copy-pasting.</li>
+<li><strong>Tasks:</strong> <code>just docs-build</code>, <code>just docs-serve</code> (live reload), and <code>just docs-test</code>.</li>
+<li><strong>CI:</strong> build and test the book on every pull request. Publish to GitHub Pages from the main branch.</li>
+<li><strong>Migration of this document:</strong> <code>scope.local/project_scope.md</code> is the working draft. At M0 it moves into the book as <code>project/scope.md</code>, and its diagrams and samples seed the Concepts and User Guide chapters.</li>
+</ul>
+<p>Milestone mapping: M0 spike lives in <code>examples/</code> and a scratch crate. M1 adds <code>model</code> and <code>postgres</code>. M2 adds <code>macros</code> and <code>orm</code>. M3 fills in <code>temporal.rs</code>, <code>views.rs</code> and the integration tests. M4 adds <code>migration</code> and <code>cli</code>. The book skeleton (§7.3) is created at M0 and grows with each milestone: Concepts at M0, the User Guide chapters as M2 to M4 land.</p>
+<h2 id="8-milestones"><a class="header" href="#8-milestones">8. Milestones</a></h2>
+<pre class="mermaid">flowchart LR
+    M0["M0 Foundations&lt;br/&gt;spike, decisions"] --&gt; M1["M1 Metamodel&lt;br/&gt;and DDL"]
+    M1 --&gt; M2["M2 SeaORM&lt;br/&gt;integration"]
+    M2 --&gt; M3["M3 Temporal&lt;br/&gt;queries"]
+    M3 --&gt; M4["M4 Evolution&lt;br/&gt;and migrations"]
+    M4 --&gt; M5["M5 Bitemporal&lt;br/&gt;and polish"]
+</pre>
+
+<p><strong>M0 — Foundations (spike)</strong></p>
+<ul>
+<li>Hand-write one anchor, one historized attribute, one knot, one tie in Postgres + SeaORM; prove the temporal read/write approach and exclusion constraints.</li>
+<li>Decide valid-time representation and ID strategy.</li>
+</ul>
+<p><strong>M1 — Metamodel + DDL</strong></p>
+<ul>
+<li>Metamodel types and validation (mnemonic uniqueness, role cardinalities, knot references).</li>
+<li>Postgres DDL generation for anchors, static/historized attributes, knots, ties.</li>
+<li>Snapshot tests of generated SQL.</li>
+</ul>
+<p><strong>M2 — SeaORM integration</strong></p>
+<ul>
+<li>Generated <code>Entity</code>/<code>Model</code>/<code>ActiveModel</code> per physical table; relations wired.</li>
+<li>Logical entity read: load anchor with selected attributes (single query via joins or lateral subqueries).</li>
+<li>Logical entity write: create/update in a transaction with historization logic.</li>
+</ul>
+<p><strong>M3 — Temporal queries</strong></p>
+<ul>
+<li><code>latest</code>, <code>as_of</code>, <code>between</code>, <code>diff</code>; generated Postgres views/functions.</li>
+<li>Integration tests against real Postgres (testcontainers).</li>
+</ul>
+<p><strong>M4 — Evolution &amp; migrations</strong></p>
+<ul>
+<li>Model versioning, diff engine (additive-only), emit <code>sea-orm-migration</code> migrations.</li>
+<li>Guardrails: reject destructive changes unless explicitly forced.</li>
+</ul>
+<p><strong>M5 — Bitemporal &amp; polish</strong></p>
+<ul>
+<li>Transaction-time axis, metadata columns, docs, examples, crates.io release.</li>
+</ul>
+<h2 id="9-testing--quality"><a class="header" href="#9-testing--quality">9. Testing &amp; Quality</a></h2>
+<ul>
+<li>Unit tests on metamodel validation and SQL snapshot tests (<code>insta</code>).</li>
+<li>Integration tests on Postgres (docker/testcontainers), including overlap rejection, as-of correctness, and concurrent writers.</li>
+<li>Property tests for historization invariants (no gaps/overlaps, exactly one open row).</li>
+<li>Benchmarks comparing logical-entity load vs. equivalent denormalized table.</li>
+</ul>
+<h2 id="10-risks"><a class="header" href="#10-risks">10. Risks</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+</thead>
+<tbody>
+<tr><td>Transparency leaks (users forced to see attribute/tie tables, N+1 queries, partial-write surprises)</td><td>Make §3.1 the acceptance test; query-rewriting layer and write planner proven in M0; tests that assert generated SQL stays within join/query budgets</td></tr>
+<tr><td>Join explosion / performance on wide anchors</td><td>Generated latest/PIT views, selective attribute loading, lateral joins, benchmark early (M0/M3)</td></tr>
+<tr><td>SeaORM API churn (1.x → 2.x)</td><td>Pin versions; isolate integration in one crate; track upstream</td></tr>
+<tr><td>Derive-macro complexity</td><td>Start with builder DSL + codegen; macros as sugar over the metamodel</td></tr>
+<tr><td>Range types vs. <code>sea-query</code> support</td><td>Use custom column types / raw expressions; contribute upstream if cheap</td></tr>
+<tr><td>Semantics mismatch with classic Anchor (valid_from-only)</td><td>Document divergence; consider supporting both representations</td></tr>
+<tr><td>Concurrent historization races</td><td>Serializable or advisory locks per anchor; exclusion constraint as backstop</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="11-open-questions"><a class="header" href="#11-open-questions">11. Open Questions</a></h2>
+<blockquote>
+<p>Items 1 to 5, 8 and 9 and the strict as-of mode are decided in <code>../../..</code> (accepted 2026-11-07). Postgres 18 is the minimum and replaces the 19rc1 default. Items 6 (bitemporal) and 7 (triggers) remain open.</p>
+</blockquote>
+<ol>
+<li><strong>Valid-time representation</strong>: <code>tstzrange</code> (cleaner constraints) vs. classic <code>valid_from</code> only (closer to Anchor, simpler views)?</li>
+<li><strong>Model definition</strong>: derive macros on Rust structs, a builder DSL, or an external file (TOML/YAML/Anchor XML) with codegen?</li>
+<li><strong>Codegen vs. runtime</strong>: emit checked-in entity source (like <code>sea-orm-cli generate</code>), or generate at compile time via proc-macro?</li>
+<li><strong>IDs</strong>: <code>bigint identity</code> vs. UUIDv7 surrogate keys? Impact on ties and cross-system loading.</li>
+<li><strong>SeaORM version target</strong>: 1.x stable or 2.x?</li>
+<li><strong>Bitemporal in v1</strong> or defer past M4?</li>
+<li><strong>Write path</strong>: ORM-level historization logic only, or also DB triggers/views so non-Rust clients behave correctly?</li>
+<li><strong>Naming</strong>: §5.1 proposes the mnemonic-based <code>Anchor</code> strategy as the default and a mnemonic-free <code>Readable</code> preset as an option. Confirm the default, the tie pattern for n-ary ties, and whether metadata columns use the <code>metadata_</code> prefix.</li>
+<li><strong>Metadata columns</strong>: fixed set (batch id, source, loaded_at) or user-defined per model?</li>
+</ol>
+<h2 id="12-success-criteria-v01"><a class="header" href="#12-success-criteria-v01">12. Success Criteria (v0.1)</a></h2>
+<ul>
+<li>Define a model with ≥3 anchors, historized and static attributes, a knot, and a historized tie in Rust.</li>
+<li>Generate and apply Postgres migrations that create the 6NF schema with temporal constraints.</li>
+<li>Create, update (with history), and read a logical entity via the API, including an <code>as_of</code> query, with passing integration tests.</li>
+<li>Generated tables usable as plain SeaORM entities.</li>
+</ul>
+<h2 id="13-references"><a class="header" href="#13-references">13. References</a></h2>
+<ul>
+<li>Anchor Modeling: https://www.anchormodeling.com — Rönnbäck, Regardt, Bergholtz, Johannesson, Wohed, <em>Anchor Modeling – Agile Information Modeling in Evolving Data Environments</em> (2010).</li>
+<li>SeaORM: https://www.sea-ql.org/SeaORM/ · <code>sea-query</code>, <code>sea-schema</code>, <code>sea-orm-migration</code></li>
+<li>PostgreSQL range types and exclusion constraints; <code>btree_gist</code>.</li>
+<li>SQL:2011 temporal tables (for bitemporal terminology).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="roadmap"><a class="header" href="#roadmap">Roadmap</a></h1>
+<p>The project is experimental. Nothing here is a promise, and any step can change the ones before it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Step</th><th>What</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr><td>0 to 3</td><td>Workspace, design decisions, dev environment, spike</td><td>done</td></tr>
+<tr><td>4</td><td>Metamodel and validation</td><td>done</td></tr>
+<tr><td>5</td><td>Naming strategies</td><td>done</td></tr>
+<tr><td>6</td><td>Postgres DDL generation</td><td>done</td></tr>
+<tr><td>7</td><td>Integration test harness</td><td>done</td></tr>
+<tr><td>8</td><td>Views and functions: latest, point-in-time, difference</td><td>done</td></tr>
+<tr><td>9</td><td>Runtime read path</td><td>done</td></tr>
+<tr><td>10</td><td>Runtime write path and historization</td><td>done</td></tr>
+<tr><td>11</td><td>Ties</td><td>done</td></tr>
+<tr><td>12</td><td>Derive macros</td><td>done</td></tr>
+<tr><td>13</td><td>Temporal query API</td><td>done</td></tr>
+<tr><td>14</td><td>Migrations and schema evolution</td><td>done</td></tr>
+<tr><td>15</td><td>CLI (optional)</td><td>done</td></tr>
+<tr><td>16</td><td>Hardening, docs, release readiness</td><td>done, awaiting review</td></tr>
+</tbody>
+</table>
+</div>
+<p>The reasoning behind each decision is in the <a href="design/adr/README.html">decision records</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="stability-and-releases"><a class="header" href="#stability-and-releases">Stability and releases</a></h1>
+<p>seaorm-anchor is <strong>experimental</strong> (version 0.1, not published). Breaking changes are expected until a stable release.
+This page says what that means.</p>
+<h2 id="versioning"><a class="header" href="#versioning">Versioning</a></h2>
+<ul>
+<li><strong>Before 1.0</strong>: a minor version (<code>0.x</code>) may break the API, the generated schema, the naming rules and the snapshot
+format. A patch version (<code>0.x.y</code>) fixes bugs and adds, and does not break.</li>
+<li><strong>From 1.0</strong>: semantic versioning. The API is what the crates document. Enums that can grow and structs that are
+only read are marked <code>#[non_exhaustive]</code>, so adding a variant or a field is not a breaking change. Match errors and
+model types with a wildcard arm.</li>
+<li>The crates are released together at one version, and depend on each other with exact versions.</li>
+</ul>
+<h2 id="what-counts-as-compatibility"><a class="header" href="#what-counts-as-compatibility">What counts as compatibility</a></h2>
+<p>Names are identity (<a href="#naming-conventions">Naming conventions</a>), so these are part of the compatibility surface and
+change only with a major version, plus a migration note:</p>
+<ol>
+<li><strong>Physical names</strong>: the <code>anchor</code> naming strategy and the <code>readable</code> preset. A change to what they produce would
+rename every table, which migrations refuse to do.</li>
+<li><strong>The generated schema</strong>: constraints, indexes, views and functions, so that an application that queries them
+keeps working.</li>
+<li><strong>The interval rules</strong> for writes (<a href="design/adr/0012-write-path-and-history-rules.html">ADR 0012</a>).</li>
+<li><strong>The model snapshot format</strong> (JSON) and the model history table, so that old databases and files keep reading.</li>
+</ol>
+<h2 id="minimum-supported-rust-version"><a class="header" href="#minimum-supported-rust-version">Minimum supported Rust version</a></h2>
+<p><strong>1.94</strong>, set as <code>rust-version</code> and checked on every release candidate (<code>cargo +1.94 check --workspace --all-targets</code>).
+It follows SeaORM 2.0 (<a href="design/adr/0005-seaorm-version.html">ADR 0005</a>). Raising it is a minor version before 1.0 and
+a minor version after, and is listed in the changelog. The repository itself builds with the pinned toolchain in
+<code>rust-toolchain.toml</code>.</p>
+<h2 id="postgres"><a class="header" href="#postgres">Postgres</a></h2>
+<p>Postgres 18 or later (<a href="design/adr/0006-postgres-version-and-image.html">ADR 0006</a>). Postgres 19 release candidates run
+in CI as a non-blocking job.</p>
+<h2 id="before-a-release"><a class="header" href="#before-a-release">Before a release</a></h2>
+<p>The checklist is in the roadmap. Nothing is published without an explicit decision. The changelog is
+<code>CHANGELOG.md</code>, the license is MIT (<code>LICENSE</code>).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="security-and-robustness-review"><a class="header" href="#security-and-robustness-review">Security and robustness review</a></h1>
+<p>A review of where text becomes SQL, and of panics reachable from user input. It was done for the 0.1 release
+candidate and is repeated before each release.</p>
+<h2 id="where-sql-text-is-built"><a class="header" href="#where-sql-text-is-built">Where SQL text is built</a></h2>
+<p>Application values never become SQL text: every value in a read or write is a bound parameter, and <code>like</code> patterns
+are data.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Place</th><th>What goes into the text</th><th>Why it is safe</th></tr>
+</thead>
+<tbody>
+<tr><td>Table, column, view, function names</td><td>Mnemonics and descriptors from the model, through a naming strategy</td><td>Mnemonics are ASCII letters and digits, descriptors are letters, digits and single underscores. The <code>Namer</code> rejects any name a strategy produces that is not lower-case ASCII letters, digits and underscores. Reserved words are quoted</td></tr>
+<tr><td>Column types</td><td>Types from the data type mapping, and <code>custom(...)</code> text</td><td>A custom type may only contain letters, digits, spaces and <code>_(),.[]"</code>, so it cannot contain <code>;</code>, <code>--</code> or <code>/*</code></td></tr>
+<tr><td>Knot values in seed rows</td><td>Labels</td><td><code>sql_literal</code> doubles quotes and switches to an escape string with doubled backslashes when there is one, so it is the same under any <code>standard_conforming_strings</code>. NUL characters are rejected by model validation</td></tr>
+<tr><td>The model history row</td><td>The model as JSON, the naming id</td><td>The JSON is dollar-quoted with a tag chosen so that it does not occur in the text. The naming id goes through <code>sql_literal</code></td></tr>
+<tr><td>Migration statements</td><td>Names from the plans, knot labels</td><td>The same names and <code>sql_literal</code></td></tr>
+<tr><td>Runtime queries</td><td>Field names, values</td><td>Field names are checked against the entity and mapped to plan names. Values are bound</td></tr>
+<tr><td>Command line</td><td>Files and arguments</td><td>Models are read through <code>from_json</code>, which validates them. The database is only contacted with <code>--database-url</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Tests: hostile text (quotes, backslashes, <code>$$</code>, the registry’s own dollar tag, newlines, Unicode, SQL fragments,
+<code>like</code> wildcards) is pushed through DDL, the model history, writes, reads and filters against a real database
+(<code>crates/seaorm-anchor-migration/tests/hostile.rs</code>), and the literal function has unit and snapshot tests.</p>
+<h2 id="panics-on-user-input"><a class="header" href="#panics-on-user-input">Panics on user input</a></h2>
+<p>Library code has no <code>unwrap</code> or <code>expect</code> that user input can reach. The remaining <code>expect</code>s state invariants that a
+validated model guarantees (the plan is built only from a validated model), and <code>Catalog::find::&lt;T&gt;()</code> documents that
+it panics if <code>T</code> is not part of the model. Two panics that depended on database behaviour were turned into errors.</p>
+<h2 id="concurrency-1"><a class="header" href="#concurrency-1">Concurrency</a></h2>
+<p>Writers to one instance take turns on the anchor row, and the temporal primary key is the backstop
+(<a href="design/adr/0012-write-path-and-history-rules.html">ADR 0012</a>). A test runs 12 concurrent writers.</p>
+<h2 id="not-covered"><a class="header" href="#not-covered">Not covered</a></h2>
+<ul>
+<li>The security of the database itself: roles, grants and network access are the application’s.</li>
+<li>Data written through the escape hatch bypasses the interval rules.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="mermaid-eefea253.min.js"></script>
+        <script src="mermaid-init-53b67c53.js"></script>
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

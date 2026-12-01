@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/), and the
-project follows the policy in `docs/book/src/project/stability.md`: experimental before 1.0, and breaking changes
+project follows the policy in `documentation`: experimental before 1.0, and breaking changes
 can happen in any `0.x` release.
 
 ## [Unreleased] - 0.1.0

@@ -26,7 +26,7 @@ static COUNTER: AtomicU64 = AtomicU64::new(0);
 static EXTENSIONS: OnceCell<()> = OnceCell::const_new();
 
 /// The connection string of the test database: `DATABASE_URL`, or the default described in
-/// the crate docs.
+/// the crate documentation.
 pub fn database_url() -> String {
     std::env::var("DATABASE_URL").unwrap_or_else(|_| {
         let port = std::env::var("PGPORT").unwrap_or_else(|_| "5432".into());

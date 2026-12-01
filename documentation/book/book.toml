@@ -5,7 +5,7 @@ language = "en"
 src = "src"
 
 [build]
-build-dir = "../../target/book"
+build-dir = "../../docs"
 
 [preprocessor.mermaid]
 command = "mdbook-mermaid"

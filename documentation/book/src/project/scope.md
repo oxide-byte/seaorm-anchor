@@ -744,7 +744,7 @@ Notes:
 
 ### 7.3 Documentation (mdBook)
 
-All project documentation is an [mdBook](https://rust-lang.github.io/mdBook/) in `docs/book/`, the standard for Rust projects. The API reference stays in `rustdoc` and is linked from the book. The book is the narrative: concepts, tutorial, design and decisions.
+All project documentation is an [mdBook](https://rust-lang.github.io/mdBook/) in `../../..`, the standard for Rust projects. The API reference stays in `rustdoc` and is linked from the book. The book is the narrative: concepts, tutorial, design and decisions.
 
 Structure (`src/SUMMARY.md`, proposed):
 
@@ -870,7 +870,7 @@ flowchart LR
 
 ## 11. Open Questions
 
-> Items 1 to 5, 8 and 9 and the strict as-of mode are decided in `docs/design/adr/0001..0008` (accepted 2026-11-07). Postgres 18 is the minimum and replaces the 19rc1 default. Items 6 (bitemporal) and 7 (triggers) remain open.
+> Items 1 to 5, 8 and 9 and the strict as-of mode are decided in `../../..` (accepted 2026-11-07). Postgres 18 is the minimum and replaces the 19rc1 default. Items 6 (bitemporal) and 7 (triggers) remain open.
 
 1. **Valid-time representation**: `tstzrange` (cleaner constraints) vs. classic `valid_from` only (closer to Anchor, simpler views)?
 2. **Model definition**: derive macros on Rust structs, a builder DSL, or an external file (TOML/YAML/Anchor XML) with codegen?

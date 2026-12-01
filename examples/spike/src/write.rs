@@ -1,6 +1,6 @@
 //! Hand-written write planner for the spike: per-attribute historization.
 //!
-//! Rules implemented (see docs/design/spike-report.md):
+//! Rules implemented (see documentation/design/spike-report.md):
 //! * `from` inside an existing interval: that interval is closed at `from`.
 //! * `from` equal to an interval's start: that interval is replaced.
 //! * `from` before the first interval: the new interval ends where the first one starts.

@@ -25,5 +25,5 @@ Target `sea-orm` 2.0.x and `sea-orm-migration` 2.0.x. Pin with `~2.0` in `[works
 ## Consequences
 
 - MSRV is at least 1.94, which the pinned toolchain (1.99.1) satisfies.
-- Range values cannot be bound as typed values. The spike proved a workaround: map `tstzrange` as text with `select_as = "text"` and `save_as = "tstzrange"`, and build ranges in SQL for writes. See `docs/design/spike-report.md`.
+- Range values cannot be bound as typed values. The spike proved a workaround: map `tstzrange` as text with `select_as = "text"` and `save_as = "tstzrange"`, and build ranges in SQL for writes. See `../../../..`.
 - Upstream changes within 2.x are tracked in Appendix B risk "SeaORM version churn".

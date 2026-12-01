@@ -1,29 +1,30 @@
 # seaorm-anchor
 
 <p align="center">
-  <img src="docs/images/seaorm-anchor.png" alt="seaorm-anchor logo" width="200">
+  <img src="documentation/images/seaorm-anchor.svg" alt="seaorm-anchor logo" width="200">
 </p>
 
-[Anchor Modeling](https://www.anchormodeling.com) and sixth normal form (6NF) for [SeaORM](https://www.sea-ql.org/SeaORM/), on PostgreSQL.
+[Anchor Modeling](https://en.wikipedia.org/wiki/Anchor_modeling) and sixth normal form (6NF) for [SeaORM](https://www.sea-ql.org/SeaORM/), on PostgreSQL.
 
 You describe a domain as anchors, attributes, knots and ties. The framework generates the 6NF schema with built-in history, and you work with ordinary logical entities. A `Vessel` reads and writes like a plain SeaORM entity, while storage is split into one small table per attribute, each with its own valid-time history. Application code never needs to name an attribute or tie table.
 
 > **Status: experimental, pre-alpha.** This project is not production ready. APIs, generated schemas and naming rules can change without notice, and breaking changes should be expected until a stable release. Do not use it for data you cannot regenerate. Nothing is published yet.
 >
-> Implemented so far: the metamodel with validation, naming strategies, Postgres DDL with latest, point-in-time and difference views, and a runtime for reads (filters, ordering, partial selection) and writes (historization, backdating, close and purge), plus ties as navigation (link, unlink, eager loading). Derive macros, time travel and migrations are not implemented yet.
+> The open release decisions include whether transaction time belongs in v0.1. Known slower query paths are ordering by a historized field and counting by a field; see the [performance notes](documentation/book/src/reference/performance.md).
 
-## Planned features
+## Implemented capabilities
 
-- A declarative model, built with a plain-Rust builder and derive macros on top.
-- Postgres DDL generation: tables, knots, ties, temporal constraints, indexes, and latest, point-in-time and difference views.
-- A logical entity API for reads, filters, inserts, updates and ties, with the write planner handling historization.
-- Temporal queries: `as_of`, `history`, `changed_between`.
-- Add-only schema evolution as `sea-orm-migration` migrations.
-- Generated physical tables stay usable as ordinary SeaORM entities.
+- A validated metamodel, plain-Rust builder, and derive macros for anchors, knots and ties.
+- PostgreSQL 6NF DDL, temporal constraints, naming strategies, and latest, point-in-time and difference read surfaces.
+- A logical SeaORM runtime for filtered and ordered reads, partial selection, historized writes, backdating, close and purge, and tie navigation (including eager loading).
+- Temporal queries: `as_of`, strict `as_of`, `history` and `changed_between`.
+- Add-only schema evolution through `sea-orm-migration`, with explicit handling for forced changes.
+- A CLI with `generate`, `diff`, `check` and `example` commands for JSON model snapshots.
+- A complete maritime example, benchmarks, security review, and a finished mdBook covering concepts, the user guide, reference and design.
 
 ## Design decisions
 
-Valid time is a `tstzrange` with `PRIMARY KEY (…, valid_during WITHOUT OVERLAPS)`. Keys are `bigint` identity. The target is SeaORM 2.0.x and Postgres 18 or later. The full records are in [`docs/design/adr/`](docs/design/adr/README.md).
+Valid time is a `tstzrange` with `PRIMARY KEY (…, valid_during WITHOUT OVERLAPS)`. Keys are `bigint` identity. The target is SeaORM 2.0.x and Postgres 18 or later. The full records are in [`documentation`](documentation/design/adr/README.md).
 
 ## Workspace
 
@@ -35,29 +36,34 @@ Valid time is a `tstzrange` with `PRIMARY KEY (…, valid_during WITHOUT OVERLAP
 | `seaorm-anchor-orm` | Runtime layer over SeaORM |
 | `seaorm-anchor-macros` | Derive macros |
 | `seaorm-anchor-migration` | `sea-orm-migration` integration |
+| `seaorm-anchor-cli` | Command line: generate, diff, check, example |
+| `seaorm-anchor-testing` | Schema-isolated integration test support |
 
-`seaorm-anchor-model`, `seaorm-anchor-postgres` and `seaorm-anchor-orm` have working code. The other crates are still empty skeletons.
+All crates have working code.
 
 ## Development
 
-Requirements: Rust 1.99.1 (pinned in `rust-toolchain.toml`), Docker, [`just`](https://github.com/casey/just), and `mdbook` with `mdbook-mermaid`.
+Requirements: Rust 1.99.1 (pinned; the workspace MSRV is 1.94), Docker, [`just`](https://github.com/casey/just), and `mdbook` with `mdbook-mermaid`.
 
 ```bash
-just check          # fmt, clippy, tests, book build and test
-just db-up          # Postgres 18.6 via examples/docker-compose.yml
-just test-integration   # tests against the real database (needs db-up)
+just lint           # fmt and clippy
+just test           # workspace tests
+docker compose up -d --wait postgres  # from examples/; Postgres 18.6
+just test-integration   # run from the project root after starting Postgres
 just db-down
-PGPORT=55432 just db-up   # if port 5432 is already in use
-just docs-serve     # live-reloading book
+PGPORT=55432 docker compose up -d --wait postgres  # from examples/, if 5432 is in use
+PGPORT=55432 just test-integration  # from the project root
+mdbook build documentation/book && mdbook test documentation/book
+mdbook serve documentation/book --open
 ```
 
-If `cargo` fails while installing the pinned toolchain (a half-installed `1.99.1`), run `rustup toolchain uninstall 1.99.1` and build again. `rust-toolchain.toml` uses the minimal profile, so no docs component is installed.
+Start only the `postgres` Compose service: `postgres-rs` maps the same host port. The book source is in [`documentation/book`](documentation/book/); `docs/` contains the rendered site. If `cargo` fails while installing the pinned toolchain (a half-installed `1.99.1`), run `rustup toolchain uninstall 1.99.1` and build again. `rust-toolchain.toml` uses the minimal profile, so no docs component is installed.
 
 The connection string is `postgres://anchor:anchor@localhost:${PGPORT:-5432}/maritime`.
 
 ## Documentation
 
-The book lives in [`docs/book/`](docs/book/). Most chapters are stubs for now. The project scope is at `docs/book/src/project/scope.md`.
+The complete book source lives in [`documentation/book`](documentation/book/), with decision records in [`documentation/book/src/design/adr`](documentation/book/src/design/adr/).
 
 ## License
 
