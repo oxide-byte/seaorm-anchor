@@ -15,5 +15,6 @@
 | [0011](0011-runtime-read-path.md) | Query rewriting, logical rows and read semantics | accepted |
 | [0012](0012-write-path-and-history-rules.md) | Write path, interval rules and deletion | accepted |
 | [0013](0013-ties-at-runtime.md) | Link semantics, navigation and eager loading | accepted |
+| [0014](0014-derive-macro-syntax.md) | Syntax and generated code of the derive macros | accepted |
 
 Status values: `proposed`, `accepted`, `superseded`.

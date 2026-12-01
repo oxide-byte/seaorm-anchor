@@ -21,9 +21,9 @@ flowchart LR
 | `seaorm-anchor-postgres` | working | Physical plan and DDL for Postgres 18 or later |
 | `seaorm-anchor-testing` | working, not published | One isolated schema per test, for real-database tests |
 | `seaorm-anchor-orm` | reads and writes working | Runtime reads, writes and history rules over SeaORM |
-| `seaorm-anchor-macros` | skeleton | Derive macros that build the model |
+| `seaorm-anchor-macros` | working | `Knot`, `Anchor` and `Tie` derives that describe the model |
 | `seaorm-anchor-migration` | skeleton | `sea-orm-migration` integration |
-| `seaorm-anchor` | skeleton | Facade and prelude |
+| `seaorm-anchor` | working | Facade, prelude and re-exports |
 
 ## From model to SQL
 
@@ -62,3 +62,10 @@ up as the rules predict. See [Writing and history](../guide/writes.md).
 A `Tie` handle links and lists any tie by role name. A `Navigation` (the `navigates` option of a role) turns a
 binary tie into `find_related`, `link`, `unlink` and eager loading. A related query is an ordinary `Select` over
 the partner entity restricted by a subquery on the tie. See [Ties and relations](../guide/ties.md).
+
+## Derive macros
+
+The derives are sugar over the builder: they implement `KnotDef`, `AnchorDef` and `TieDef`, which return the
+same builders. A test requires the macro form of the maritime model to have the same fingerprint, canonical form
+and DDL as the builder form. They also generate `FromRow`, a column module and `LogicalEntity` for typed reads
+and writes. See [Defining a model](../guide/modeling.md).
