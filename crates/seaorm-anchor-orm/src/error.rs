@@ -108,6 +108,24 @@ pub enum ReadError {
         /// The field.
         field: String,
     },
+    /// A history query that reads no historized field.
+    #[error("{entity}: no historized field is read, so there is no history to reconstruct")]
+    NoHistory {
+        /// The entity.
+        entity: String,
+    },
+    /// A strict `as_of` for an instant before the instance has any recorded history.
+    #[error("{entity} {id} has no recorded history before {earliest}, asked for {at}")]
+    BeforeHistory {
+        /// The entity.
+        entity: String,
+        /// The instance key.
+        id: i64,
+        /// The instant that was asked for.
+        at: String,
+        /// The earliest recorded instant and the field that has it, or `nothing recorded`.
+        earliest: String,
+    },
     /// A struct field that is not an `Option` has no stored value.
     #[error("{entity}.{field} has no value, but the Rust field is not an Option")]
     MissingValue {

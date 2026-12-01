@@ -68,7 +68,8 @@ let in_1950 = cast.find().role("actor", actor).linked_at(date(1950, 1, 1)).all(&
 let every_interval = cast.find().history().all(&db).await?;                   // with from and to
 ```
 
-## Not yet
+## Time
 
-`linked_at` reads the *tie* as of a time. The partner's own fields are current. The full `as_of` for whole
-queries arrives in Step 13.
+`as_of` reads the whole query at a time, partners and links included
+([Time travel](temporal-queries.md)). `linked_at` reads only the tie as of a time and leaves the partners'
+fields current.

@@ -63,6 +63,12 @@ A `Tie` handle links and lists any tie by role name. A `Navigation` (the `naviga
 binary tie into `find_related`, `link`, `unlink` and eager loading. A related query is an ordinary `Select` over
 the partner entity restricted by a subquery on the tie. See [Ties and relations](../guide/ties.md).
 
+## Time travel
+
+`as_of` swaps "the open row" for "the row containing the instant" in every join of a query. `history` joins a
+subquery of all interval boundaries of the fields read, and each stretch between two boundaries is a state.
+`changed_between` compares the states at two instants. See [Time travel](../guide/temporal-queries.md).
+
 ## Derive macros
 
 The derives are sugar over the builder: they implement `KnotDef`, `AnchorDef` and `TieDef`, which return the

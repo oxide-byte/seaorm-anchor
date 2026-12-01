@@ -61,5 +61,5 @@ nor `ne("vessel_type", "Trawler")`. To include it, write
 
 ## Not yet
 
-Reads return the latest state. `as_of` and `history` arrive with Step 13, navigation to the partner entity and
-to-many ties with Step 11, typed columns and the `Vessel::find()` form with the derive macros in Step 12.
+Reads return the latest state. For `as_of`, `history` and `changed_between` see
+[Time travel](temporal-queries.md).

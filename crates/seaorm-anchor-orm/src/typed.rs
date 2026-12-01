@@ -5,6 +5,7 @@ use crate::error::ReadError;
 use crate::filter::Filter;
 use crate::row::FromRow;
 use crate::select::Select;
+use crate::temporal::{Change, Changes, History, Versioned};
 use crate::value::Value;
 use crate::write::{Insert, Update};
 use sea_orm::ConnectionTrait;
@@ -125,6 +126,41 @@ impl<'c, E: LogicalEntity> TypedSelect<'c, E> {
         self
     }
 
+    /// Read the state as it was at this instant. See [`Select::as_of`].
+    #[must_use]
+    pub fn as_of(mut self, at: crate::history::Instant) -> Self {
+        self.select = self.select.as_of(at);
+        self
+    }
+
+    /// With `as_of`: fail for an instant before the first recorded value. See
+    /// [`Select::strict`].
+    #[must_use]
+    pub fn strict(mut self) -> Self {
+        self.select = self.select.strict();
+        self
+    }
+
+    /// The states over time, as `E` values with the interval each held in.
+    pub fn history(self) -> TypedHistory<'c, E> {
+        TypedHistory {
+            history: self.select.history(),
+            entity: std::marker::PhantomData,
+        }
+    }
+
+    /// What changed between two instants, as `E` values.
+    pub fn changed_between(
+        self,
+        from: crate::history::Instant,
+        to: crate::history::Instant,
+    ) -> TypedChanges<'c, E> {
+        TypedChanges {
+            changes: self.select.changed_between(from, to),
+            entity: std::marker::PhantomData,
+        }
+    }
+
     /// The untyped query, for navigation, eager loading and SQL inspection.
     pub fn into_select(self) -> Select<'c> {
         self.select
@@ -199,5 +235,33 @@ impl Catalog {
                 E::MNEMONIC
             )
         })
+    }
+}
+
+/// States of `E` over time. See [`TypedSelect::history`].
+#[derive(Clone, Debug)]
+pub struct TypedHistory<'c, E> {
+    history: History<'c>,
+    entity: std::marker::PhantomData<E>,
+}
+
+impl<E: LogicalEntity> TypedHistory<'_, E> {
+    /// Run the query.
+    pub async fn all(&self, db: &impl ConnectionTrait) -> Result<Vec<Versioned<E>>, ReadError> {
+        self.history.all_as(db).await
+    }
+}
+
+/// Changes of `E` between two instants. See [`TypedSelect::changed_between`].
+#[derive(Clone, Debug)]
+pub struct TypedChanges<'c, E> {
+    changes: Changes<'c>,
+    entity: std::marker::PhantomData<E>,
+}
+
+impl<E: LogicalEntity> TypedChanges<'_, E> {
+    /// Run the query.
+    pub async fn all(&self, db: &impl ConnectionTrait) -> Result<Vec<Change<E>>, ReadError> {
+        self.changes.all_as(db).await
     }
 }

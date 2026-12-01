@@ -371,3 +371,95 @@ impl CloseForTest for Catalog {
             .unwrap();
     }
 }
+
+#[tokio::test]
+#[ignore = "needs database"]
+async fn typed_history_as_of_and_changes() {
+    use chrono::TimeZone;
+    let ymd = |y, m, d| Utc.with_ymd_and_hms(y, m, d, 0, 0, 0).unwrap();
+    let (db, c) = database().await;
+    let id = c
+        .insert_entity(&kestrel())
+        .valid_from(ymd(1958, 6, 14))
+        .exec(&db.conn)
+        .await
+        .unwrap();
+    let silver = Vessel {
+        id,
+        name: "Silver Dawn".into(),
+        ..kestrel()
+    };
+    c.update_entity(id, &silver)
+        .valid_from(ymd(1974, 3, 1))
+        .exec(&db.conn)
+        .await
+        .unwrap();
+    let purse = Vessel {
+        vessel_type: VesselType::PurseSeiner,
+        length_m: Some(Decimal::new(540, 1)),
+        ..silver.clone()
+    };
+    c.update_entity(id, &purse)
+        .valid_from(ymd(1981, 9, 20))
+        .exec(&db.conn)
+        .await
+        .unwrap();
+
+    // The life story as typed states.
+    let story = c
+        .find_by_id::<Vessel>(id)
+        .history()
+        .all(&db.conn)
+        .await
+        .unwrap();
+    assert_eq!(story.len(), 3);
+    assert_eq!(
+        (story[0].value.name.as_str(), story[0].value.vessel_type),
+        ("Kestrel", VesselType::Trawler)
+    );
+    assert_eq!(
+        (story[1].value.name.as_str(), story[1].valid_from),
+        ("Silver Dawn", ymd(1974, 3, 1))
+    );
+    assert_eq!(
+        (story[2].value.vessel_type, story[2].valid_to),
+        (VesselType::PurseSeiner, None)
+    );
+
+    // The same struct as it was in 1975, and as of an instant before it existed.
+    let in_1975 = c
+        .find_by_id::<Vessel>(id)
+        .as_of(ymd(1975, 1, 1))
+        .one(&db.conn)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        (in_1975.name.as_str(), in_1975.vessel_type),
+        ("Silver Dawn", VesselType::Trawler)
+    );
+    assert_eq!(in_1975.length_m, Some(Decimal::new(482, 1)));
+    let err = c
+        .find_by_id::<Vessel>(id)
+        .as_of(ymd(1950, 1, 1))
+        .strict()
+        .one(&db.conn)
+        .await
+        .unwrap_err();
+    assert!(
+        err.to_string().contains("no recorded history before"),
+        "{err}"
+    );
+
+    // What changed across the 1970s.
+    let changes = c
+        .find::<Vessel>()
+        .changed_between(ymd(1970, 1, 1), ymd(1980, 1, 1))
+        .all(&db.conn)
+        .await
+        .unwrap();
+    assert_eq!(changes.len(), 1);
+    assert_eq!(changes[0].changed, ["name"]);
+    assert_eq!(changes[0].before.as_ref().unwrap().name, "Kestrel");
+    assert_eq!(changes[0].after.as_ref().unwrap().name, "Silver Dawn");
+}

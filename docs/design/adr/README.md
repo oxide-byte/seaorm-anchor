@@ -16,5 +16,6 @@
 | [0012](0012-write-path-and-history-rules.md) | Write path, interval rules and deletion | accepted |
 | [0013](0013-ties-at-runtime.md) | Link semantics, navigation and eager loading | accepted |
 | [0014](0014-derive-macro-syntax.md) | Syntax and generated code of the derive macros | accepted |
+| [0015](0015-temporal-queries.md) | as_of, strict, history and changed_between | accepted |
 
 Status values: `proposed`, `accepted`, `superseded`.

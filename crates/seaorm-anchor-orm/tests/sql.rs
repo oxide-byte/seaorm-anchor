@@ -341,3 +341,69 @@ fn navigation_metadata() {
         ]
     );
 }
+
+#[test]
+fn as_of_reads_the_row_containing_the_instant() {
+    use chrono::TimeZone;
+    let c = catalog();
+    let at = chrono::Utc.with_ymd_and_hms(1975, 1, 1, 0, 0, 0).unwrap();
+    let sql = c
+        .entity("Vessel")
+        .unwrap()
+        .find()
+        .select(["name"])
+        .as_of(at)
+        .sql()
+        .unwrap();
+    assert!(sql.contains("@>") && sql.contains("1975-01-01"), "{sql}");
+    assert!(!sql.contains("upper_inf"), "{sql}");
+    // Static fields have no valid time to test, so as_of costs them nothing.
+    let sql = c
+        .entity("Vessel")
+        .unwrap()
+        .find()
+        .select(["year_built"])
+        .as_of(at)
+        .sql()
+        .unwrap();
+    assert!(!sql.contains("@>"), "{sql}");
+}
+
+#[test]
+fn history_joins_the_boundaries_of_the_fields_it_reads() {
+    let c = catalog();
+    let h = c
+        .entity("Vessel")
+        .unwrap()
+        .find_by_id(1)
+        .select(["name", "vessel_type"])
+        .history();
+    let sql = h.sql().unwrap();
+    assert!(
+        sql.contains("lead(t) over (partition by k order by t)"),
+        "{sql}"
+    );
+    assert!(
+        sql.contains("vs_nam_vessel_name") && sql.contains("vs_typ_vessel_vessel_type"),
+        "{sql}"
+    );
+    assert!(
+        !sql.contains("vs_len"),
+        "fields that are not read add no boundaries: {sql}"
+    );
+    insta::assert_snapshot!(sql);
+}
+
+#[test]
+fn history_of_static_fields_alone_is_rejected() {
+    let c = catalog();
+    let err = c
+        .entity("Vessel")
+        .unwrap()
+        .find()
+        .select(["year_built"])
+        .history()
+        .sql()
+        .unwrap_err();
+    assert!(err.to_string().contains("no historized field"), "{err}");
+}
