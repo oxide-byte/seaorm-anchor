@@ -15,8 +15,8 @@ The project is experimental. Nothing here is a promise, and any step can change 
 | 11 | Ties | done |
 | 12 | Derive macros | done |
 | 13 | Temporal query API | done |
-| 14 | Migrations and schema evolution | in progress |
-| 15 | CLI (optional) | planned |
+| 14 | Migrations and schema evolution | done |
+| 15 | CLI (optional) | in progress |
 | 16 | Hardening, docs, release readiness | planned |
 
 The reasoning behind each decision is in the [decision records](../design/adr/README.md).

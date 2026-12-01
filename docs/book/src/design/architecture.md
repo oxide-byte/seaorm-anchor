@@ -22,7 +22,7 @@ flowchart LR
 | `seaorm-anchor-testing` | working, not published | One isolated schema per test, for real-database tests |
 | `seaorm-anchor-orm` | reads and writes working | Runtime reads, writes and history rules over SeaORM |
 | `seaorm-anchor-macros` | working | `Knot`, `Anchor` and `Tie` derives that describe the model |
-| `seaorm-anchor-migration` | skeleton | `sea-orm-migration` integration |
+| `seaorm-anchor-migration` | working | Model diff, evolution plan, `sea-orm-migration` integration |
 | `seaorm-anchor` | working | Facade, prelude and re-exports |
 
 ## From model to SQL
@@ -75,3 +75,10 @@ The derives are sugar over the builder: they implement `KnotDef`, `AnchorDef` an
 same builders. A test requires the macro form of the maritime model to have the same fingerprint, canonical form
 and DDL as the builder form. They also generate `FromRow`, a column module and `LogicalEntity` for typed reads
 and writes. See [Defining a model](../guide/modeling.md).
+
+## Evolution
+
+`diff` compares two model versions and classifies each change (additive, derived, forced, rejected). `evolve`
+turns them into steps built from the two physical plans: drop the changed views, drop removed tables, create new
+ones, rewrite historization, edit knot values, recreate the views, record the version. `AnchorMigration` runs the
+steps inside a `sea-orm-migration` `Migrator`. See [Migrations](../guide/migrations.md).

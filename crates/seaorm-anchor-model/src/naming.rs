@@ -104,6 +104,85 @@ pub trait NamingStrategy {
     }
 }
 
+/// Lets a strategy be used by reference or boxed, so code can choose one at run time.
+macro_rules! forward_naming {
+    ($($ty:ty),*) => {$(
+        impl<S: NamingStrategy + ?Sized> NamingStrategy for $ty {
+            fn id(&self) -> &str {
+                (**self).id()
+            }
+            fn anchor_table(&self, anchor: &Anchor) -> String {
+                (**self).anchor_table(anchor)
+            }
+            fn attribute_table(&self, anchor: &Anchor, attribute: &Attribute) -> String {
+                (**self).attribute_table(anchor, attribute)
+            }
+            fn knot_table(&self, knot: &Knot) -> String {
+                (**self).knot_table(knot)
+            }
+            fn tie_table(&self, model: &AnchorModel, tie: &Tie) -> String {
+                (**self).tie_table(model, tie)
+            }
+            fn anchor_key(&self, anchor: &Anchor) -> String {
+                (**self).anchor_key(anchor)
+            }
+            fn knot_key(&self, knot: &Knot) -> String {
+                (**self).knot_key(knot)
+            }
+            fn role_column(&self, model: &AnchorModel, tie: &Tie, index: usize) -> String {
+                (**self).role_column(model, tie, index)
+            }
+            fn value_column(&self) -> String {
+                (**self).value_column()
+            }
+            fn valid_time_column(&self) -> String {
+                (**self).valid_time_column()
+            }
+            fn latest_view(&self, anchor: &Anchor) -> String {
+                (**self).latest_view(anchor)
+            }
+            fn point_in_time_function(&self, anchor: &Anchor) -> String {
+                (**self).point_in_time_function(anchor)
+            }
+            fn difference_function(&self, anchor: &Anchor) -> String {
+                (**self).difference_function(anchor)
+            }
+            fn attribute_column(&self, attribute: &Attribute) -> String {
+                (**self).attribute_column(attribute)
+            }
+            fn navigation_column(&self, navigation: &Descriptor) -> String {
+                (**self).navigation_column(navigation)
+            }
+            fn before_column(&self, column: &str) -> String {
+                (**self).before_column(column)
+            }
+            fn after_column(&self, column: &str) -> String {
+                (**self).after_column(column)
+            }
+            fn primary_key(&self, table: &str) -> String {
+                (**self).primary_key(table)
+            }
+            fn foreign_key(&self, table: &str, column: &str) -> String {
+                (**self).foreign_key(table, column)
+            }
+            fn exclusion(&self, table: &str) -> String {
+                (**self).exclusion(table)
+            }
+            fn index(&self, table: &str, columns: &[&str]) -> String {
+                (**self).index(table, columns)
+            }
+            fn check_constraint(&self, table: &str, what: &str) -> String {
+                (**self).check_constraint(table, what)
+            }
+            fn unique(&self, table: &str, what: &str) -> String {
+                (**self).unique(table, what)
+            }
+        }
+    )*};
+}
+
+forward_naming!(&S, Box<S>);
+
 /// Role target as a lower-case mnemonic.
 fn target_mnemonic(role: &Role) -> String {
     role.target.mnemonic().lower()

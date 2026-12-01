@@ -1,0 +1,73 @@
+---
+source: crates/seaorm-anchor-migration/tests/diff.rs
+expression: script
+---
+-- model version 1 to 2
+
+-- drop the view and functions of vs_vessel
+drop function maritime.dvs_vessel(timestamptz, timestamptz);
+drop function maritime.pvs_vessel(timestamptz);
+drop view maritime.lvs_vessel;
+
+-- add history to table vs_imo_vessel_imo_number
+alter table "maritime"."vs_imo_vessel_imo_number" drop constraint "pk_vs_imo_vessel_imo_number";
+drop index maritime.ix_vs_imo_vessel_imo_number_value;
+alter table "maritime"."vs_imo_vessel_imo_number" add column "valid_during" tstzrange;
+update "maritime"."vs_imo_vessel_imo_number" set "valid_during" = tstzrange("metadata_loaded_at", null);
+alter table "maritime"."vs_imo_vessel_imo_number" alter column "valid_during" set not null;
+alter table "maritime"."vs_imo_vessel_imo_number" add constraint "ck_vs_imo_vessel_imo_number_valid" check (not isempty(valid_during) and not lower_inf(valid_during));
+alter table "maritime"."vs_imo_vessel_imo_number" add constraint "pk_vs_imo_vessel_imo_number" primary key ("vs_id", "valid_during" without overlaps);
+create unique index ux_vs_imo_vessel_imo_number_open on maritime.vs_imo_vessel_imo_number (vs_id) where upper_inf(valid_during);
+create index ix_vs_imo_vessel_imo_number_value on maritime.vs_imo_vessel_imo_number (value) where upper_inf(valid_during);
+
+-- create the view and functions of vs_vessel
+create view maritime.lvs_vessel as
+select a.vs_id,
+       t0.value as year_built,
+       t1.value as flag,
+       t2.value as imo_number,
+       t3.value as length_m,
+       t4.value as name,
+       k5.value as vessel_type,
+       t6.hb_id as home_port_id
+from maritime.vs_vessel a
+left join maritime.vs_blt_vessel_year_built t0 on t0.vs_id = a.vs_id
+left join maritime.vs_flg_vessel_flag t1 on t1.vs_id = a.vs_id and upper_inf(t1.valid_during)
+left join maritime.vs_imo_vessel_imo_number t2 on t2.vs_id = a.vs_id and upper_inf(t2.valid_during)
+left join maritime.vs_len_vessel_length_m t3 on t3.vs_id = a.vs_id and upper_inf(t3.valid_during)
+left join maritime.vs_nam_vessel_name t4 on t4.vs_id = a.vs_id and upper_inf(t4.valid_during)
+left join maritime.vs_typ_vessel_vessel_type t5 on t5.vs_id = a.vs_id and upper_inf(t5.valid_during)
+left join maritime.vty_vessel_type k5 on k5.vty_id = t5.vty_id
+left join maritime.vs_is_home_port_of_hb t6 on t6.vs_id = a.vs_id and upper_inf(t6.valid_during);
+create function maritime.pvs_vessel(ts timestamptz)
+returns table (vs_id bigint, year_built smallint, flag text, imo_number text, length_m numeric, name text, vessel_type text, home_port_id bigint)
+language sql stable as $$
+select a.vs_id,
+       t0.value as year_built,
+       t1.value as flag,
+       t2.value as imo_number,
+       t3.value as length_m,
+       t4.value as name,
+       k5.value as vessel_type,
+       t6.hb_id as home_port_id
+from maritime.vs_vessel a
+left join maritime.vs_blt_vessel_year_built t0 on t0.vs_id = a.vs_id
+left join maritime.vs_flg_vessel_flag t1 on t1.vs_id = a.vs_id and t1.valid_during @> $1
+left join maritime.vs_imo_vessel_imo_number t2 on t2.vs_id = a.vs_id and t2.valid_during @> $1
+left join maritime.vs_len_vessel_length_m t3 on t3.vs_id = a.vs_id and t3.valid_during @> $1
+left join maritime.vs_nam_vessel_name t4 on t4.vs_id = a.vs_id and t4.valid_during @> $1
+left join maritime.vs_typ_vessel_vessel_type t5 on t5.vs_id = a.vs_id and t5.valid_during @> $1
+left join maritime.vty_vessel_type k5 on k5.vty_id = t5.vty_id
+left join maritime.vs_is_home_port_of_hb t6 on t6.vs_id = a.vs_id and t6.valid_during @> $1
+$$;
+create function maritime.dvs_vessel(t1 timestamptz, t2 timestamptz)
+returns table (vs_id bigint, year_built_before smallint, year_built_after smallint, flag_before text, flag_after text, imo_number_before text, imo_number_after text, length_m_before numeric, length_m_after numeric, name_before text, name_after text, vessel_type_before text, vessel_type_after text, home_port_id_before bigint, home_port_id_after bigint)
+language sql stable as $$
+select b.vs_id, b.year_built, a.year_built, b.flag, a.flag, b.imo_number, a.imo_number, b.length_m, a.length_m, b.name, a.name, b.vessel_type, a.vessel_type, b.home_port_id, a.home_port_id
+from maritime.pvs_vessel($1) b
+join maritime.pvs_vessel($2) a on a.vs_id = b.vs_id
+where (b.year_built, b.flag, b.imo_number, b.length_m, b.name, b.vessel_type, b.home_port_id) is distinct from (a.year_built, a.flag, a.imo_number, a.length_m, a.name, a.vessel_type, a.home_port_id)
+$$;
+
+-- record model version 2
+insert into "maritime"."anchor_model_history" (version, model_fingerprint, naming, naming_fingerprint, model) values (2, '3b96de2cce7932ae7f315176228a94dc85cc9ae03dc00fc1d70332b40a10a633', 'anchor', '340189f2f44301e2408f167b812cf41f6f31693d18b56670959d917d2c46ebd2', $anchor${"schema":"maritime","version":2,"knots":[{"mnemonic":"VTY","descriptor":"VesselType","values":[{"id":1,"value":"Trawler"},{"id":2,"value":"Longliner"},{"id":3,"value":"Purse seiner"},{"id":4,"value":"Drifter"},{"id":5,"value":"Ferry"},{"id":6,"value":"Cargo"},{"id":7,"value":"Sailing"}]},{"mnemonic":"GTY","descriptor":"GearType","values":[{"id":1,"value":"Trawl"},{"id":2,"value":"Longline"},{"id":3,"value":"Purse seine"},{"id":4,"value":"Pot"},{"id":5,"value":"Gillnet"}]}],"anchors":[{"mnemonic":"VS","descriptor":"Vessel","attributes":[{"mnemonic":"NAM","descriptor":"name","kind":"Historized","value":{"Data":"Text"},"required":true},{"mnemonic":"TYP","descriptor":"vessel_type","kind":"Historized","value":{"Knot":"VTY"},"required":true},{"mnemonic":"FLG","descriptor":"flag","kind":"Historized","value":{"Data":"Text"},"required":false},{"mnemonic":"LEN","descriptor":"length_m","kind":"Historized","value":{"Data":{"Decimal":{"precision":null,"scale":null}}},"required":false},{"mnemonic":"BLT","descriptor":"year_built","kind":"Static","value":{"Data":"SmallInt"},"required":false},{"mnemonic":"IMO","descriptor":"imo_number","kind":"Historized","value":{"Data":"Text"},"required":false}]},{"mnemonic":"HB","descriptor":"Harbour","attributes":[{"mnemonic":"NAM","descriptor":"name","kind":"Historized","value":{"Data":"Text"},"required":true},{"mnemonic":"LOC","descriptor":"locode","kind":"Static","value":{"Data":"Text"},"required":false},{"mnemonic":"DEP","descriptor":"depth_m","kind":"Historized","value":{"Data":{"Decimal":{"precision":null,"scale":null}}},"required":false},{"mnemonic":"POS","descriptor":"position","kind":"Static","value":{"Data":{"Custom":"point"}},"required":false}]},{"mnemonic":"SP","descriptor":"Species","attributes":[{"mnemonic":"NAM","descriptor":"common_name","kind":"Historized","value":{"Data":"Text"},"required":true},{"mnemonic":"LAT","descriptor":"latin_name","kind":"Static","value":{"Data":"Text"},"required":false}]},{"mnemonic":"TR","descriptor":"Trip","attributes":[{"mnemonic":"DEP","descriptor":"departed_at","kind":"Static","value":{"Data":"Timestamp"},"required":true},{"mnemonic":"RET","descriptor":"returned_at","kind":"Static","value":{"Data":"Timestamp"},"required":false},{"mnemonic":"GER","descriptor":"gear","kind":"Static","value":{"Knot":"GTY"},"required":false}]},{"mnemonic":"CT","descriptor":"Catch","attributes":[{"mnemonic":"WGT","descriptor":"weight_kg","kind":"Historized","value":{"Data":{"Decimal":{"precision":null,"scale":null}}},"required":true}]}],"ties":[{"descriptor":"isHomePortOf","historized":true,"roles":[{"target":{"Anchor":"VS"},"name":null,"identifier":true,"navigates":"home_port"},{"target":{"Anchor":"HB"},"name":null,"identifier":false,"navigates":"home_fleet"}]},{"descriptor":"wasMadeBy","historized":false,"roles":[{"target":{"Anchor":"TR"},"name":null,"identifier":true,"navigates":"vessel"},{"target":{"Anchor":"VS"},"name":null,"identifier":false,"navigates":"trips"}]},{"descriptor":"landedAt","historized":false,"roles":[{"target":{"Anchor":"TR"},"name":null,"identifier":true,"navigates":"landing_harbour"},{"target":{"Anchor":"HB"},"name":null,"identifier":false,"navigates":"landings"}]},{"descriptor":"wasCaughtOn","historized":false,"roles":[{"target":{"Anchor":"CT"},"name":null,"identifier":true,"navigates":"trip"},{"target":{"Anchor":"TR"},"name":null,"identifier":false,"navigates":"catches"}]},{"descriptor":"isOf","historized":false,"roles":[{"target":{"Anchor":"CT"},"name":null,"identifier":true,"navigates":"species"},{"target":{"Anchor":"SP"},"name":null,"identifier":false,"navigates":"catches"}]}]}$anchor$::jsonb);

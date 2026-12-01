@@ -197,6 +197,89 @@ impl Plan {
         out
     }
 
+    /// The statements that create the extensions and the schema.
+    pub fn schema_statements(&self) -> Vec<String> {
+        let mut out: Vec<String> = self
+            .extensions
+            .iter()
+            .map(|e| format!("create extension if not exists {};", ident(e)))
+            .collect();
+        out.push(format!(
+            "create schema if not exists {};",
+            ident(&self.schema)
+        ));
+        out
+    }
+
+    /// The statements that create one table: the table, its seed rows and its indexes.
+    ///
+    /// # Panics
+    /// If the plan has no table with this name.
+    pub fn create_table_statements(&self, table: &str) -> Vec<String> {
+        let t = self.table(table).expect("the plan has this table");
+        let mut out = vec![self.create_table(t)];
+        if !t.seed_rows.is_empty() {
+            out.push(self.seed(t));
+        }
+        out.extend(t.indexes.iter().map(|i| self.create_index(t, i)));
+        out
+    }
+
+    /// `drop table` for a table, which also drops its indexes and constraints.
+    pub fn drop_table_statement(&self, table: &str) -> String {
+        format!("drop table {};", self.qualified(table))
+    }
+
+    /// The statement that creates one index of a table.
+    pub fn create_index_statement(&self, table: &Table, index: &Index) -> String {
+        self.create_index(table, index)
+    }
+
+    /// `drop index` for an index.
+    pub fn drop_index_statement(&self, index: &str) -> String {
+        format!("drop index {};", self.qualified(index))
+    }
+
+    /// The statements that create the latest view and the functions of one anchor.
+    ///
+    /// # Panics
+    /// If the plan has no read surface for this anchor table.
+    pub fn create_read_statements(&self, anchor_table: &str) -> Vec<String> {
+        let r = self
+            .reads
+            .iter()
+            .find(|r| r.anchor_table == anchor_table)
+            .expect("the plan has this anchor");
+        vec![
+            self.create_view(r),
+            self.create_pit_function(r),
+            self.create_diff_function(r),
+        ]
+    }
+
+    /// The statements that drop the view and functions of one anchor, in dependency order.
+    ///
+    /// # Panics
+    /// If the plan has no read surface for this anchor table.
+    pub fn drop_read_statements(&self, anchor_table: &str) -> Vec<String> {
+        let r = self
+            .reads
+            .iter()
+            .find(|r| r.anchor_table == anchor_table)
+            .expect("the plan has this anchor");
+        vec![
+            format!(
+                "drop function {}(timestamptz, timestamptz);",
+                self.qualified(&r.diff_function)
+            ),
+            format!(
+                "drop function {}(timestamptz);",
+                self.qualified(&r.pit_function)
+            ),
+            format!("drop view {};", self.qualified(&r.view)),
+        ]
+    }
+
     /// The plan as one SQL script: statements separated by a blank line, ending in a newline.
     pub fn to_sql(&self) -> String {
         self.statements().join("\n\n") + "\n"
