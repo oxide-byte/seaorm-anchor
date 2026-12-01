@@ -18,5 +18,6 @@
 | [0014](0014-derive-macro-syntax.md) | Syntax and generated code of the derive macros | accepted |
 | [0015](0015-temporal-queries.md) | as_of, strict, history and changed_between | accepted |
 | [0016](0016-schema-evolution.md) | Add-only evolution, forced changes and migrations | accepted |
+| [0017](0017-command-line-tool.md) | JSON snapshots, commands and exit codes of the CLI | accepted |
 
 Status values: `proposed`, `accepted`, `superseded`.

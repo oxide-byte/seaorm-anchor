@@ -36,6 +36,20 @@ impl AnchorModel {
         }
     }
 
+    /// The model as pretty-printed JSON, the format of model snapshots (for example in the
+    /// migration history and the command line tool).
+    pub fn to_json(&self) -> String {
+        serde_json::to_string_pretty(self).expect("a model serializes")
+    }
+
+    /// Read a model from its JSON form and [`validate`](Self::validate) it.
+    pub fn from_json(json: &str) -> Result<Self, ModelJsonError> {
+        let model: Self =
+            serde_json::from_str(json).map_err(|e| ModelJsonError::Parse(e.to_string()))?;
+        model.validate().map_err(ModelJsonError::Invalid)?;
+        Ok(model)
+    }
+
     /// The anchor with this mnemonic.
     pub fn anchor(&self, mnemonic: &Mnemonic) -> Option<&Anchor> {
         self.anchors.iter().find(|a| &a.mnemonic == mnemonic)
@@ -45,6 +59,17 @@ impl AnchorModel {
     pub fn knot(&self, mnemonic: &Mnemonic) -> Option<&Knot> {
         self.knots.iter().find(|k| &k.mnemonic == mnemonic)
     }
+}
+
+/// Why a model could not be read from JSON.
+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+pub enum ModelJsonError {
+    /// The text is not a model: malformed JSON, a wrong field, an invalid name.
+    #[error("not a model: {0}")]
+    Parse(String),
+    /// The model was read but breaks the model rules.
+    #[error("invalid model: {0}")]
+    Invalid(ValidationErrors),
 }
 
 /// Builder for an [`AnchorModel`].

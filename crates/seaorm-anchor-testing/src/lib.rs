@@ -25,7 +25,9 @@ pub const SCHEMA_PREFIX: &str = "it_";
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 static EXTENSIONS: OnceCell<()> = OnceCell::const_new();
 
-fn url() -> String {
+/// The connection string of the test database: `DATABASE_URL`, or the default described in
+/// the crate docs.
+pub fn database_url() -> String {
     std::env::var("DATABASE_URL").unwrap_or_else(|_| {
         let port = std::env::var("PGPORT").unwrap_or_else(|_| "5432".into());
         format!("postgres://anchor:anchor@localhost:{port}/maritime")
@@ -33,7 +35,7 @@ fn url() -> String {
 }
 
 async fn connect() -> DatabaseConnection {
-    let mut opts = ConnectOptions::new(url());
+    let mut opts = ConnectOptions::new(database_url());
     opts.max_connections(2).sqlx_logging(false);
     Database::connect(opts)
         .await
@@ -146,7 +148,7 @@ impl Drop for TestDb {
                 .build()
                 .expect("runtime");
             rt.block_on(async {
-                if let Ok(conn) = Database::connect(ConnectOptions::new(url())).await {
+                if let Ok(conn) = Database::connect(ConnectOptions::new(database_url())).await {
                     let _ = conn.execute_unprepared(&sql).await;
                 }
             });

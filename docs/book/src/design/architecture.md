@@ -23,6 +23,7 @@ flowchart LR
 | `seaorm-anchor-orm` | reads and writes working | Runtime reads, writes and history rules over SeaORM |
 | `seaorm-anchor-macros` | working | `Knot`, `Anchor` and `Tie` derives that describe the model |
 | `seaorm-anchor-migration` | working | Model diff, evolution plan, `sea-orm-migration` integration |
+| `seaorm-anchor-cli` | working | `generate`, `diff` and `check` on JSON model snapshots |
 | `seaorm-anchor` | working | Facade, prelude and re-exports |
 
 ## From model to SQL

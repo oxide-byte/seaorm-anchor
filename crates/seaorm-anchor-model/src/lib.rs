@@ -37,7 +37,7 @@ pub use datatype::DataType;
 pub use defs::{AnchorDef, KnotDef, TieDef};
 pub use ident::{Descriptor, IdentError, Mnemonic};
 pub use knot::{Knot, KnotBuilder, KnotValue};
-pub use model::{AnchorModel, ModelBuilder};
+pub use model::{AnchorModel, ModelBuilder, ModelJsonError};
 pub use naming::{
     AnchorNaming, MAX_IDENTIFIER_BYTES, METADATA_COLUMNS, NamedObject, Namer, NamingError,
     NamingErrors, NamingStrategy, ObjectKind, ReadableNaming, shorten,

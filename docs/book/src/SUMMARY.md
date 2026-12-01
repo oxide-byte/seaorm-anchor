@@ -22,6 +22,7 @@
 - [Generated schema](reference/schema.md)
 - [Naming conventions](reference/naming.md)
 - [Query API](reference/query-api.md)
+- [Command line](reference/cli.md)
 
 # Design
 - [Architecture](design/architecture.md)
