@@ -45,3 +45,43 @@ jobs:
       - run: cargo install mdbook@0.5.4 mdbook-mermaid --locked
       - run: mdbook build docs/book
       - run: mdbook test docs/book
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.94.0
+      - uses: Swatinem/rust-cache@v2
+      # The minimum supported Rust version, see docs/book/src/project/stability.md.
+      - run: RUSTUP_TOOLCHAIN=1.94.0 cargo check --workspace --all-targets
+
+  postgres-19:
+    # Non-blocking: Postgres 19 release candidates, see ADR 0006.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    services:
+      postgres:
+        image: postgres:19rc1
+        env:
+          POSTGRES_USER: anchor
+          POSTGRES_PASSWORD: anchor
+          POSTGRES_DB: maritime
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U anchor -d maritime"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://anchor:anchor@localhost:5432/maritime
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace -- --ignored
+

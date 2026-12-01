@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// The Postgres mapping lives in `seaorm-anchor-postgres` (Step 6).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum DataType {
     /// Variable-length text.
     Text,

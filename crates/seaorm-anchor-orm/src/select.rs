@@ -794,9 +794,9 @@ impl<'c> Select<'c> {
             .query_one_raw(self.statement(&q))
             .await
             .map_err(|e| self.db_error(e))?
-            .expect("count returns a row");
+            .ok_or_else(|| self.db_error(sea_orm::DbErr::Custom("count returned no row".into())))?;
         let n: i64 = row.try_get_by_index(0).map_err(|e| self.db_error(e))?;
-        Ok(u64::try_from(n).expect("a count is not negative"))
+        Ok(u64::try_from(n).unwrap_or_default())
     }
 
     /// Run the query for exactly the fields `T` needs and build a `T` from each row.
@@ -869,5 +869,10 @@ pub(crate) fn decode_value(
         ReadType::Data(DataType::Bytes) => get!(Vec<u8>),
         ReadType::Reference(seaorm_anchor_model::RoleTarget::Anchor(_)) => get!(i64),
         ReadType::Reference(seaorm_anchor_model::RoleTarget::Knot(_)) => get!(i16),
+        _ => {
+            return Err(sea_orm::DbErr::Custom(
+                "the field has a type this version cannot read".into(),
+            ));
+        }
     })
 }

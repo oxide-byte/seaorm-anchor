@@ -453,3 +453,16 @@ fn error_messages_read_well() {
         "{text}"
     );
 }
+
+#[test]
+fn a_nul_character_in_a_knot_value_is_rejected() {
+    let err = AnchorModel::builder("m")
+        .knot(Knot::builder("KND", "Kind").values(["fine", "bad\0value"]))
+        .anchor(Anchor::builder("AB", "Thing"))
+        .build()
+        .unwrap_err();
+    assert!(
+        err.to_string().contains("contains a NUL character"),
+        "{err}"
+    );
+}

@@ -169,7 +169,7 @@ impl<S: NamingStrategy> Builder<'_, S> {
             indexes: vec![],
             seed_rows: seeds
                 .iter()
-                .map(|v| vec![v.id.to_string(), quote_literal(&v.value)])
+                .map(|v| vec![v.id.to_string(), crate::render::sql_literal(&v.value)])
                 .collect(),
             name,
         }
@@ -489,9 +489,4 @@ impl<S: NamingStrategy> Builder<'_, S> {
             name,
         }
     }
-}
-
-/// A single-quoted SQL string literal.
-pub(crate) fn quote_literal(s: &str) -> String {
-    format!("'{}'", s.replace('\'', "''"))
 }

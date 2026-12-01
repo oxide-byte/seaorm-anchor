@@ -42,6 +42,9 @@ pub fn pg_type(ty: &DataType) -> String {
         DataType::Json => "jsonb".into(),
         DataType::Bytes => "bytea".into(),
         DataType::Custom(t) => t.trim().to_owned(),
+        // `DataType` can grow. The crates of this workspace are released together, so a new
+        // variant is mapped here before it can reach a user.
+        other => unreachable!("no Postgres type for {other:?}"),
     }
 }
 

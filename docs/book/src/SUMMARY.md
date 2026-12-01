@@ -23,6 +23,7 @@
 - [Naming conventions](reference/naming.md)
 - [Query API](reference/query-api.md)
 - [Command line](reference/cli.md)
+- [Performance](reference/performance.md)
 
 # Design
 - [Architecture](design/architecture.md)
@@ -31,3 +32,5 @@
 # Project
 - [Scope](project/scope.md)
 - [Roadmap](project/roadmap.md)
+- [Stability and releases](project/stability.md)
+- [Security review](project/security.md)

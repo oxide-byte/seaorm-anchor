@@ -1,0 +1,13 @@
+---
+source: crates/seaorm-anchor-postgres/tests/ddl.rs
+expression: seed
+---
+insert into m.knd_kind (knd_id, value) values
+    (1, 'it''s'),
+    (2, E'back\\slash'),
+    (3, E'\\'''),
+    (4, '$$; drop schema x; --'),
+    (5, 'line
+break'),
+    (6, 'ünï ✓'),
+    (7, '''; --');

@@ -1,12 +1,17 @@
 [workspace]
 resolver = "3"
-members = ["crates/*", "examples/spike"]
+members = ["crates/*", "examples/spike", "examples/maritime"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
 publish = false
+rust-version = "1.94"
+authors = ["Mike Schilling"]
+keywords = ["anchor-modeling", "temporal", "sea-orm", "postgres", "6nf"]
+categories = ["database"]
+# repository = "..."   (set when the repository URL is decided)
 
 [workspace.dependencies]
 seaorm-anchor-model = { path = "crates/seaorm-anchor-model" }

@@ -48,11 +48,11 @@ pub(crate) fn record(
     let t = tag(&json);
     format!(
         "insert into {} (version, model_fingerprint, naming, naming_fingerprint, model) values \
-         ({}, '{}', '{}', '{}', {t}{json}{t}::jsonb);",
+         ({}, '{}', {}, '{}', {t}{json}{t}::jsonb);",
         qualified(schema),
         model.version,
         model.fingerprint(),
-        naming.replace('\'', "''"),
+        seaorm_anchor_postgres::sql_literal(naming),
         naming_fingerprint,
     )
 }
@@ -66,6 +66,7 @@ pub(crate) fn forget(schema: &str, version: u32) -> String {
 
 /// A model version as recorded in the database.
 #[derive(Clone, Debug)]
+#[non_exhaustive]
 pub struct Recorded {
     /// The model version label.
     pub version: u32,

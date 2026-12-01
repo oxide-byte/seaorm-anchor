@@ -1,0 +1,20 @@
+[package]
+name = "maritime"
+description = "The maritime example of seaorm-anchor: migrate, seed historical data, run the scenarios."
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+seaorm-anchor = { path = "../../crates/seaorm-anchor" }
+sea-orm = { version = "~2.0.4", features = ["sqlx-postgres", "runtime-tokio-rustls", "macros", "with-chrono", "with-rust_decimal"] }
+sea-orm-migration = { version = "2.0.4", default-features = false, features = ["runtime-tokio-rustls", "sqlx-postgres"] }
+chrono = "0.4"
+rust_decimal = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[dev-dependencies]
+seaorm-anchor-testing = { path = "../../crates/seaorm-anchor-testing" }
+
+[lints]
+workspace = true

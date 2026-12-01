@@ -91,6 +91,14 @@ pub enum ValidationError {
         /// The repeated value.
         value: String,
     },
+    /// A knot value contains a NUL character, which Postgres text cannot hold.
+    #[error("knot {knot}: the value {value:?} contains a NUL character")]
+    InvalidKnotValue {
+        /// The knot descriptor.
+        knot: String,
+        /// The offending value.
+        value: String,
+    },
     /// A decimal's precision or scale is out of range.
     #[error("{at}: invalid decimal: {reason}")]
     InvalidDecimal {
@@ -329,6 +337,12 @@ impl AnchorModel {
                     errs.push(ValidationError::DuplicateKnotId {
                         knot: name.clone(),
                         id: v.id,
+                    });
+                }
+                if v.value.contains('\0') {
+                    errs.push(ValidationError::InvalidKnotValue {
+                        knot: name.clone(),
+                        value: v.value.clone(),
                     });
                 }
                 if !values.insert(v.value.as_str()) {

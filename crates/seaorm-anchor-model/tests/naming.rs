@@ -218,7 +218,7 @@ fn colliding_names_are_rejected() {
         .build()
         .unwrap();
     let err = Namer::new(&model, AnchorNaming).unwrap_err();
-    assert!(err.0.iter().any(|e| e.name == "ab_tie_cd"), "{err}");
+    assert!(err.0.iter().any(|e| e.name() == "ab_tie_cd"), "{err}");
     assert!(err.to_string().contains("ab_tie_cd"));
 }
 
@@ -305,4 +305,52 @@ fn golden_maritime_naming_fingerprint() {
             .to_hex(),
         "7df0a2146a272aafcec7f94e0647db8922fd799310e954e8aee6e0383b022d8c"
     );
+}
+
+#[test]
+fn names_that_are_not_plain_are_rejected() {
+    // A strategy is code, but its output goes into SQL, so it is checked.
+    #[derive(Debug)]
+    struct Quoting;
+    impl NamingStrategy for Quoting {
+        fn id(&self) -> &str {
+            "quoting"
+        }
+        fn anchor_table(&self, a: &Anchor) -> String {
+            format!("{}\"; drop table x; --", a.descriptor.snake_case())
+        }
+        fn attribute_table(&self, a: &Anchor, at: &Attribute) -> String {
+            AnchorNaming.attribute_table(a, at)
+        }
+        fn knot_table(&self, k: &Knot) -> String {
+            AnchorNaming.knot_table(k)
+        }
+        fn tie_table(&self, m: &AnchorModel, t: &Tie) -> String {
+            AnchorNaming.tie_table(m, t)
+        }
+        fn anchor_key(&self, a: &Anchor) -> String {
+            "Key With Spaces".to_owned() + &a.mnemonic.lower()
+        }
+        fn knot_key(&self, k: &Knot) -> String {
+            AnchorNaming.knot_key(k)
+        }
+        fn role_column(&self, m: &AnchorModel, t: &Tie, i: usize) -> String {
+            AnchorNaming.role_column(m, t, i)
+        }
+        fn latest_view(&self, a: &Anchor) -> String {
+            AnchorNaming.latest_view(a)
+        }
+        fn point_in_time_function(&self, a: &Anchor) -> String {
+            AnchorNaming.point_in_time_function(a)
+        }
+        fn difference_function(&self, a: &Anchor) -> String {
+            AnchorNaming.difference_function(a)
+        }
+    }
+    let err = Namer::new(&maritime(), Quoting).unwrap_err();
+    let msg = err.to_string();
+    assert!(msg.contains("must be lower-case ASCII letters"), "{msg}");
+    assert!(msg.contains("drop table x"), "{msg}");
+    assert!(msg.contains("Key With Spaces"), "{msg}");
+    assert!(Namer::new(&maritime(), AnchorNaming).is_ok());
 }

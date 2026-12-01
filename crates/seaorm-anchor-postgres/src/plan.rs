@@ -4,6 +4,7 @@ use std::collections::{HashMap, HashSet};
 
 /// A column.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Column {
     /// Column name.
     pub name: String,
@@ -19,6 +20,7 @@ pub struct Column {
 
 /// A primary key, optionally temporal (`valid_during WITHOUT OVERLAPS`).
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct PrimaryKey {
     /// Constraint name.
     pub name: String,
@@ -30,6 +32,7 @@ pub struct PrimaryKey {
 
 /// A unique constraint.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Unique {
     /// Constraint name.
     pub name: String,
@@ -39,6 +42,7 @@ pub struct Unique {
 
 /// A foreign key to the primary key column of another table in the same schema.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ForeignKey {
     /// Constraint name.
     pub name: String,
@@ -52,6 +56,7 @@ pub struct ForeignKey {
 
 /// A check constraint.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Check {
     /// Constraint name.
     pub name: String,
@@ -61,6 +66,7 @@ pub struct Check {
 
 /// An index created after the table.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Index {
     /// Index name.
     pub name: String,
@@ -74,6 +80,7 @@ pub struct Index {
 
 /// What a table stores, for readers of the plan.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum TableKind {
     /// A knot.
     Knot,
@@ -87,6 +94,7 @@ pub enum TableKind {
 
 /// A table with everything attached to it.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Table {
     /// Table name, unqualified.
     pub name: String,
@@ -110,6 +118,7 @@ pub struct Table {
 
 /// Where a read-surface column comes from: one attribute or tie table joined to the anchor.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ReadSource {
     /// Attribute or tie table.
     pub table: String,
@@ -125,6 +134,7 @@ pub struct ReadSource {
 
 /// Resolve a knot key to its value.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct KnotLookup {
     /// Knot table.
     pub table: String,
@@ -136,6 +146,7 @@ pub struct KnotLookup {
 
 /// What a read-surface column holds, in model terms.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ReadType {
     /// A plain attribute value.
     Data(DataType),
@@ -147,6 +158,7 @@ pub enum ReadType {
 
 /// One column of an anchor's read surface.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ReadColumn {
     /// Column name in the view and functions.
     pub name: String,
@@ -169,6 +181,7 @@ pub struct ReadColumn {
 /// where no value exists. "Latest" is the open row (`upper_inf(valid_during)`), a
 /// point in time is the row whose range contains it.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct ReadSurface {
     /// Mnemonic of the anchor.
     pub anchor: Mnemonic,
@@ -194,6 +207,7 @@ pub struct ReadSurface {
 
 /// One role of a tie, as the runtime sees it.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct TieRoleSurface {
     /// The role's name: its explicit name, or the snake_case descriptor of its target.
     pub name: String,
@@ -209,6 +223,7 @@ pub struct TieRoleSurface {
 
 /// A tie as the runtime sees it: its table and roles in declared order.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct TieSurface {
     /// The tie descriptor as written (`isHomePortOf`).
     pub tie: seaorm_anchor_model::Descriptor,
@@ -224,6 +239,7 @@ pub struct TieSurface {
 
 /// A complete physical plan for one model, in creation order.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Plan {
     /// Schema all tables live in.
     pub schema: String,
@@ -240,6 +256,7 @@ pub struct Plan {
 /// A name used twice in the plan.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
 #[error("{what} {name:?} is defined twice ({first} and {second})")]
+#[non_exhaustive]
 pub struct NameClash {
     /// Kind of object (`relation`, or `constraint on table x`).
     pub what: String,

@@ -87,6 +87,7 @@ pub(crate) fn coerce_column(
             .expect("range checked"),
         )),
         ReadType::Data(t) => coerce_data(name, field, t, v),
+        _ => Err(mismatch(name, field, "a supported field type", v)),
     }
 }
 
@@ -136,5 +137,6 @@ fn type_label(t: &DataType) -> &'static str {
         DataType::Uuid => "a uuid",
         DataType::Json => "json",
         DataType::Bytes => "bytes",
+        _ => "a supported type",
     }
 }

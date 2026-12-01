@@ -358,6 +358,7 @@ pub fn shorten(name: &str) -> String {
 
 /// What kind of object a name belongs to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[non_exhaustive]
 pub enum ObjectKind {
     /// Anchor, attribute, knot or tie table.
     Table,
@@ -388,6 +389,7 @@ impl ObjectKind {
 
 /// One generated object and its final physical name.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[non_exhaustive]
 pub struct NamedObject {
     /// What it is.
     pub kind: ObjectKind,
@@ -399,20 +401,55 @@ pub struct NamedObject {
     pub table: String,
 }
 
-/// Two objects that would get the same name.
+/// A problem with the names a strategy produces.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
-#[error("{first_kind} for {first} and {second_kind} for {second} would both be named {name:?}")]
-pub struct NamingError {
-    /// The shared physical name.
-    pub name: String,
-    /// Kind of the first object.
-    pub first_kind: &'static str,
-    /// Model owner of the first object.
-    pub first: String,
-    /// Kind of the second object.
-    pub second_kind: &'static str,
-    /// Model owner of the second object.
-    pub second: String,
+pub enum NamingError {
+    /// Two objects that would get the same name.
+    #[error("{first_kind} for {first} and {second_kind} for {second} would both be named {name:?}")]
+    Collision {
+        /// The shared physical name.
+        name: String,
+        /// Kind of the first object.
+        first_kind: &'static str,
+        /// Model owner of the first object.
+        first: String,
+        /// Kind of the second object.
+        second_kind: &'static str,
+        /// Model owner of the second object.
+        second: String,
+    },
+    /// A name that cannot be used unquoted in generated SQL.
+    #[error(
+        "{kind} for {owner} is named {name:?}, but a name must be lower-case ASCII letters, digits \
+         and underscores, and start with a letter or an underscore"
+    )]
+    InvalidName {
+        /// The offending name.
+        name: String,
+        /// Kind of object.
+        kind: &'static str,
+        /// Model owner of the object.
+        owner: String,
+    },
+}
+
+impl NamingError {
+    /// The name the problem is about.
+    pub fn name(&self) -> &str {
+        match self {
+            Self::Collision { name, .. } | Self::InvalidName { name, .. } => name,
+        }
+    }
+}
+
+/// Whether a name is safe to put into generated SQL: lower-case ASCII letters, digits and
+/// underscores, not starting with a digit.
+fn is_plain_name(name: &str) -> bool {
+    let mut chars = name.chars();
+    chars
+        .next()
+        .is_some_and(|c| c.is_ascii_lowercase() || c == '_')
+        && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
 }
 
 /// Every naming problem found in a model.
@@ -736,8 +773,15 @@ impl<'m, S: NamingStrategy> Namer<'m, S> {
         let mut seen: HashMap<(String, &str), &NamedObject> = HashMap::new();
         let mut errors = Vec::new();
         for o in &self.catalog {
+            if !is_plain_name(&o.name) {
+                errors.push(NamingError::InvalidName {
+                    name: o.name.clone(),
+                    kind: o.kind.label(),
+                    owner: o.owner.clone(),
+                });
+            }
             if let Some(first) = seen.insert((scope(o), &o.name), o) {
-                errors.push(NamingError {
+                errors.push(NamingError::Collision {
                     name: o.name.clone(),
                     first_kind: first.kind.label(),
                     first: first.owner.clone(),
@@ -752,7 +796,7 @@ impl<'m, S: NamingStrategy> Namer<'m, S> {
             for i in 0..tie.roles.len() {
                 let name = self.role_column(tie, i);
                 if let Some(j) = cols.insert(name.clone(), i) {
-                    errors.push(NamingError {
+                    errors.push(NamingError::Collision {
                         name,
                         first_kind: "role column",
                         first: format!("tie {} role {}", tie.descriptor, j + 1),
@@ -760,6 +804,61 @@ impl<'m, S: NamingStrategy> Namer<'m, S> {
                         second: format!("tie {} role {}", tie.descriptor, i + 1),
                     });
                 }
+            }
+        }
+        // Column names are not in the catalog, check them here.
+        let mut columns: Vec<(&'static str, String, String)> = vec![
+            (
+                "value column",
+                self.value_column(),
+                "every attribute".into(),
+            ),
+            (
+                "valid-time column",
+                self.valid_time_column(),
+                "every historized table".into(),
+            ),
+        ];
+        for k in &self.model.knots {
+            columns.push((
+                "knot key column",
+                self.knot_key(k),
+                format!("knot {}", k.descriptor),
+            ));
+        }
+        for a in &self.model.anchors {
+            columns.push((
+                "anchor key column",
+                self.anchor_key(a),
+                format!("anchor {}", a.descriptor),
+            ));
+            for at in &a.attributes {
+                columns.push((
+                    "attribute column",
+                    self.attribute_column(at),
+                    format!("attribute {}.{}", a.descriptor, at.descriptor),
+                ));
+            }
+        }
+        for tie in &self.model.ties {
+            for i in 0..tie.roles.len() {
+                columns.push((
+                    "role column",
+                    self.role_column(tie, i),
+                    format!("tie {} role {}", tie.descriptor, i + 1),
+                ));
+                if let Some(nav) = &tie.roles[i].navigates {
+                    columns.push((
+                        "navigation column",
+                        self.navigation_column(nav),
+                        format!("tie {} role {}", tie.descriptor, i + 1),
+                    ));
+                }
+            }
+        }
+        for (kind, name, owner) in columns {
+            if !is_plain_name(&name) {
+                errors.push(NamingError::InvalidName { name, kind, owner });
             }
         }
         if errors.is_empty() {

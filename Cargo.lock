@@ -1411,6 +1411,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "maritime"
+version = "0.0.0"
+dependencies = [
+ "chrono",
+ "rust_decimal",
+ "sea-orm",
+ "sea-orm-migration",
+ "seaorm-anchor",
+ "seaorm-anchor-testing",
+ "tokio",
+]
+
+[[package]]
 name = "matchers"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

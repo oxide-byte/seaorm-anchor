@@ -148,6 +148,21 @@ const RESERVED: &[&str] = &[
     "with",
 ];
 
+/// A SQL string literal for any text.
+///
+/// Quotes are doubled. If the text has a backslash the literal is an escape string (`E'...'`)
+/// with the backslashes doubled, so it means the same whether or not the server treats
+/// backslashes in plain strings as escapes (`standard_conforming_strings`). Without that, a
+/// `\'` in the text could end the literal early.
+pub fn sql_literal(text: &str) -> String {
+    let quoted = text.replace('\'', "''");
+    if text.contains('\\') {
+        format!("E'{}'", quoted.replace('\\', "\\\\"))
+    } else {
+        format!("'{quoted}'")
+    }
+}
+
 /// An identifier, quoted only when it is a reserved word.
 pub(crate) fn ident(name: &str) -> String {
     if RESERVED.contains(&name) {

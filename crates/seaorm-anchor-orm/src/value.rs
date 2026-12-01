@@ -4,6 +4,7 @@ use uuid::Uuid;
 
 /// A field value. `Null` means no row exists for the field.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum Value {
     /// No value.
     Null,

@@ -10,6 +10,7 @@ use std::fmt;
 
 /// An explicit permission to run a destructive or lossy change.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[non_exhaustive]
 pub enum ForceKind {
     /// Drop tables, and the data and history in them.
     Drop,
@@ -31,6 +32,7 @@ impl fmt::Display for ForceKind {
 
 /// What a change does to a deployed database.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Class {
     /// Adds objects. Runs automatically, and can be undone by dropping what it added.
     Additive,
@@ -44,6 +46,7 @@ pub enum Class {
 
 /// The thing whose history a change converts.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Target {
     /// An attribute of an anchor.
     Attribute {
@@ -58,6 +61,7 @@ pub enum Target {
 
 /// One difference between two model versions.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ChangeKind {
     /// A new knot.
     AddKnot(Mnemonic),
@@ -168,6 +172,7 @@ pub enum ChangeKind {
 
 /// A difference between two model versions, classified.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Change {
     /// What changed.
     pub kind: ChangeKind,

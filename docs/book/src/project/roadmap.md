@@ -17,6 +17,6 @@ The project is experimental. Nothing here is a promise, and any step can change 
 | 13 | Temporal query API | done |
 | 14 | Migrations and schema evolution | done |
 | 15 | CLI (optional) | done |
-| 16 | Hardening, docs, release readiness | in progress |
+| 16 | Hardening, docs, release readiness | done, awaiting review |
 
 The reasoning behind each decision is in the [decision records](../design/adr/README.md).

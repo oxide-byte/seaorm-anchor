@@ -441,7 +441,9 @@ impl<'c> Insert<'c> {
                 .query_one_raw(stmt(sql, values))
                 .await
                 .map_err(|e| ctx.db_err(None, e))?
-                .expect("insert returns the key");
+                .ok_or_else(|| {
+                    ctx.db_err(None, DbErr::Custom("the insert returned no key".into()))
+                })?;
             let id: i64 = row
                 .try_get("", &s.key_column)
                 .map_err(|e| ctx.db_err(None, e))?;

@@ -129,6 +129,7 @@ pub struct Irreversible {
 
 /// One group of statements of a migration.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Step {
     /// What the step does.
     pub description: String,
@@ -140,6 +141,7 @@ pub struct Step {
 
 /// A migration from one model version to the next.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Evolution {
     /// The version it starts from, `None` for the first deployment.
     pub from_version: Option<u32>,
@@ -276,6 +278,7 @@ fn kind_name(k: TableKind) -> &'static str {
         TableKind::Anchor => "anchor",
         TableKind::Attribute => "attribute",
         TableKind::Tie => "tie",
+        _ => "table",
     }
 }
 
@@ -425,6 +428,7 @@ pub fn evolve(
         TableKind::Attribute => 1,
         TableKind::Anchor => 2,
         TableKind::Knot => 3,
+        _ => 4,
     };
     removed.sort_by_key(|t| rank(t.kind));
     for t in removed {
@@ -571,7 +575,7 @@ fn quoted(p: &Plan, table: &str) -> String {
 }
 
 fn literal(s: &str) -> String {
-    format!("'{}'", s.replace('\'', "''"))
+    seaorm_anchor_postgres::sql_literal(s)
 }
 
 fn insert_value(p: &Plan, t: &str, key: &str, value: &str, id: i16, label: &str) -> String {

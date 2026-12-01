@@ -324,3 +324,41 @@ fn naming_collisions_surface_as_plan_errors() {
         Err(PlanError::Naming(_))
     ));
 }
+
+#[test]
+fn sql_literals_cannot_be_broken_out_of() {
+    use seaorm_anchor_postgres::sql_literal;
+    assert_eq!(sql_literal("plain"), "'plain'");
+    assert_eq!(sql_literal("it's"), "'it''s'");
+    // A backslash makes it an escape string with the backslashes doubled, so a trailing
+    // backslash-quote cannot end the literal early under any `standard_conforming_strings`.
+    assert_eq!(sql_literal(r"a\b"), r"E'a\\b'");
+    assert_eq!(
+        sql_literal(r"x\'; drop table t; --"),
+        r"E'x\\''; drop table t; --'"
+    );
+    assert_eq!(sql_literal(""), "''");
+}
+
+#[test]
+fn knot_values_with_hostile_text_become_one_literal_each() {
+    let nasty = [
+        "it's",
+        r"back\slash",
+        r"\'",
+        "$$; drop schema x; --",
+        "line\nbreak",
+        "ünï ✓",
+        "'; --",
+    ];
+    let model = AnchorModel::builder("m")
+        .knot(Knot::builder("KND", "Kind").values(nasty))
+        .anchor(Anchor::builder("AB", "Thing").attribute(Attribute::stat_knot("KN", "kind", "KND")))
+        .build()
+        .unwrap();
+    let sql = plan(&model, AnchorNaming).unwrap().to_sql();
+    // The seed statement: from `insert into` to its terminating semicolon.
+    let start = sql.find("insert into").unwrap();
+    let seed = &sql[start..=start + sql[start..].find(";\n").unwrap()];
+    insta::assert_snapshot!(seed);
+}

@@ -5,10 +5,16 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [[bin]]
 name = "seaorm-anchor"
 path = "src/main.rs"
+# The library documents the tool. A bin page would collide with the `seaorm_anchor` facade.
+doc = false
 
 [dependencies]
 seaorm-anchor-model = { workspace = true, features = ["fixtures"] }
