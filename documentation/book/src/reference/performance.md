@@ -46,6 +46,9 @@ prepared with bound parameters. Numbers are relative cost, not capacity.
 
 ## Known limits
 
+These tradeoffs are accepted for the current proof of concept; the measurements are not a production-scale performance
+guarantee.
+
 - **Ordering the whole table by a field** (`50 names only`: 16 ms against 0.2 ms) needs the field of every instance
   before it can sort, because the anchor table drives the join. Filter first, or page by key.
 - **Counting by a field** is a join and an aggregate (4.8 ms against 0.6 ms). Keep the filter selective, or count

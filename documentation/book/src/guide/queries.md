@@ -59,7 +59,7 @@ Comparisons follow SQL, as in plain SeaORM. A vessel with no type matches neithe
 nor `ne("vessel_type", "Trawler")`. To include it, write
 `Filter::ne("vessel_type", "Trawler").or(Filter::is_null("vessel_type"))`.
 
-## Not yet
+## Temporal reads
 
-Reads return the latest state. For `as_of`, `history` and `changed_between` see
-[Time travel](temporal-queries.md).
+The query shown above returns the latest state. For point-in-time reads and history, use `as_of`, `history` and
+`changed_between` as described in [Time travel](temporal-queries.md).

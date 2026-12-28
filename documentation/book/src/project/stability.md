@@ -26,10 +26,14 @@ change only with a major version, plus a migration note:
 
 ## Minimum supported Rust version
 
-**1.94**, set as `rust-version` and checked on every release candidate (`cargo +1.94 check --workspace --all-targets`).
-It follows SeaORM 2.0 ([ADR 0005](../design/adr/0005-seaorm-version.md)). Raising it is a minor version before 1.0 and
-a minor version after, and is listed in the changelog. The repository itself builds with the pinned toolchain in
-`rust-toolchain.toml`.
+**1.94.0**, set as `rust-version` and checked by a separate CI job (`cargo +1.94.0 check --workspace --all-targets`).
+The local toolchain and main CI job use Rust **1.99.1**, pinned in `rust-toolchain.toml`. The MSRV follows SeaORM 2.0
+([ADR 0005](../design/adr/0005-seaorm-version.md)); raising it is recorded in the changelog.
+
+## Continuous integration
+
+CI runs formatting, Clippy, workspace tests and the mdBook build and tests. The main validation uses PostgreSQL 18.6;
+PostgreSQL 19 release-candidate checks run ignored tests as a non-blocking job.
 
 ## Postgres
 
@@ -38,5 +42,6 @@ in CI as a non-blocking job.
 
 ## Before a release
 
-The checklist is in the roadmap. Nothing is published without an explicit decision. The changelog is
-`CHANGELOG.md`, the license is MIT (`LICENSE`).
+The checkpoint is still under review: publication has not been approved, and whether transaction time belongs in v0.1
+is undecided. See the [roadmap](roadmap.md). The changelog is `CHANGELOG.md`, and the declared license is MIT
+(`LICENSE`).

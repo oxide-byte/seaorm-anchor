@@ -27,14 +27,23 @@ db-down:
 db-reset:
     just --justfile examples/justfile --working-directory examples db-reset
 
+pgrust-up:
+    just --justfile examples/justfile --working-directory examples pgrust-up
+
+pgrust-down:
+    just --justfile examples/justfile --working-directory examples pgrust-down
+
+pgrust-reset:
+    just --justfile examples/justfile --working-directory examples pgrust-reset
+
 docs-build:
-    mdbook build docs/book
+    mdbook build documentation/book
 
 docs-serve:
-    mdbook serve docs/book --open
+    mdbook serve documentation/book --open
 
 docs-test:
-    mdbook test docs/book
+    mdbook test documentation/book
 
 # Everything CI runs
 check: lint test docs-build docs-test

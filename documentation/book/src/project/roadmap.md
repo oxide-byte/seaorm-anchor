@@ -17,6 +17,11 @@ The project is experimental. Nothing here is a promise, and any step can change 
 | 13 | Temporal query API | done |
 | 14 | Migrations and schema evolution | done |
 | 15 | CLI (optional) | done |
-| 16 | Hardening, docs, release readiness | done, awaiting review |
+| 16 | Hardening, docs, release readiness | implementation complete; checkpoint decisions pending |
 
 The reasoning behind each decision is in the [decision records](../design/adr/README.md).
+
+Step 16 implementation does not mean a release is approved. Publication is undecided, and transaction time is not
+implemented; [ADR 0018](../design/adr/0018-bitemporal-transaction-time.md) remains proposed. Other checkpoint items
+include whether to remove the superseded `examples/spike` and how to handle stale test schemas after a crashed run.
+The measured slower query paths are accepted for the current proof of concept; see [Performance](../reference/performance.md).

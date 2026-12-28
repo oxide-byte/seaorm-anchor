@@ -11,7 +11,5 @@ build-dir = "../../docs"
 command = "mdbook-mermaid"
 
 [output.html]
-# TODO(checkpoint 2): set the real repository URL.
-git-repository-url = "https://example.invalid/seaorm-anchor"
-edit-url-template = "https://example.invalid/seaorm-anchor/edit/main/docs/book/{path}"
+git-repository-url = "https://github.com/oxide-byte/seaorm-anchor"
 additional-js = ["mermaid.min.js", "mermaid-init.js"]

@@ -1,4 +1,5 @@
 export DATABASE_URL := "postgres://anchor:anchor@localhost:" + env("PGPORT", "5432") + "/maritime"
+pgrust_volume := env("PGRUST_VOLUME", "examples_pgdata_rs")
 
 default:
     @just --list
@@ -12,6 +13,17 @@ db-down:
 db-reset:
     docker compose down -v
     docker compose up -d --wait
+
+pgrust-up:
+    docker compose -p examples-pgrust -f docker-compose.pgrust.yml up -d --wait
+
+pgrust-down:
+    docker compose -p examples-pgrust -f docker-compose.pgrust.yml down
+
+pgrust-reset:
+    docker compose -p examples-pgrust -f docker-compose.pgrust.yml down
+    if docker volume inspect {{pgrust_volume}} >/dev/null 2>&1; then docker volume rm {{pgrust_volume}}; fi
+    docker compose -p examples-pgrust -f docker-compose.pgrust.yml up -d --wait
 
 # Available once examples/maritime exists (Step 16).
 migrate:
